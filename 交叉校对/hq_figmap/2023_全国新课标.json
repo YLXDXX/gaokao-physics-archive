@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "year": 2023,
+  "region": "全国新课标",
+  "generated": "2026-11-27",
+  "entries": [
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm10.pdf",
+      "hq_stem": "2023_全国新课标_Fm10",
+      "page": 0,
+      "fm": 10,
+      "hq_w_cm": 4.41,
+      "hq_h_cm": 3.74,
+      "target": "试卷/2023/全国新课标/figs/06.png",
+      "target_stem": "06",
+      "score": 0.26,
+      "status": "review",
+      "crop": null,
+      "note": "交叉校对：自动匹配存疑（图形/标注不一致或为复合图），保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm11.pdf",
+      "hq_stem": "2023_全国新课标_Fm11",
+      "page": 0,
+      "fm": 11,
+      "hq_w_cm": 2.47,
+      "hq_h_cm": 2.61,
+      "target": "试卷/2023/全国新课标/figs/10a.png",
+      "target_stem": "10a",
+      "score": 0.207,
+      "status": "review",
+      "crop": null,
+      "note": "交叉校对：自动匹配存疑（图形/标注不一致或为复合图），保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm12.pdf",
+      "hq_stem": "2023_全国新课标_Fm12",
+      "page": 0,
+      "fm": 12,
+      "hq_w_cm": 5.75,
+      "hq_h_cm": 2.61,
+      "target": "试卷/2023/全国新课标/figs/13b.png",
+      "target_stem": "13b",
+      "score": 0.136,
+      "status": "review",
+      "crop": null,
+      "note": "交叉校对：自动匹配存疑（图形/标注不一致或为复合图），保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm13.pdf",
+      "hq_stem": "2023_全国新课标_Fm13",
+      "page": 0,
+      "fm": 13,
+      "hq_w_cm": 3.24,
+      "hq_h_cm": 5.68,
+      "target": "试卷/2023/全国新课标/figs/10c.png",
+      "target_stem": "10c",
+      "score": 0.36,
+      "status": "review",
+      "crop": null,
+      "note": "交叉校对：自动匹配存疑（图形/标注不一致或为复合图），保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm18.pdf",
+      "hq_stem": "2023_全国新课标_Fm18",
+      "page": 1,
+      "fm": 18,
+      "hq_w_cm": 4.06,
+      "hq_h_cm": 1.76,
+      "target": "试卷/2023/全国新课标/figs/12.png",
+      "target_stem": "12",
+      "score": 0.699,
+      "status": "applied",
+      "crop": null,
+      "note": "交叉校对逐张核对：图形/标注一致，HQ 矢量替换"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm19.pdf",
+      "hq_stem": "2023_全国新课标_Fm19",
+      "page": 1,
+      "fm": 19,
+      "hq_w_cm": 3.28,
+      "hq_h_cm": 3.63,
+      "target": "试卷/2023/全国新课标/figs/13a.png",
+      "target_stem": "13a",
+      "score": 0.093,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.83
+      ],
+      "note": "交叉校对：crop 去除图内“图(a)”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm20.pdf",
+      "hq_stem": "2023_全国新课标_Fm20",
+      "page": 1,
+      "fm": 20,
+      "hq_w_cm": 5.22,
+      "hq_h_cm": 3.24,
+      "target": null,
+      "target_stem": null,
+      "score": null,
+      "status": "unmatched",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm5.pdf",
+      "hq_stem": "2023_全国新课标_Fm5",
+      "page": 0,
+      "fm": 5,
+      "hq_w_cm": 2.96,
+      "hq_h_cm": 3.21,
+      "target": "试卷/2023/全国新课标/figs/05.png",
+      "target_stem": "05",
+      "score": 0.612,
+      "status": "applied",
+      "crop": null,
+      "note": "交叉校对逐张核对：图形/标注一致，HQ 矢量替换"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm6.pdf",
+      "hq_stem": "2023_全国新课标_Fm6",
+      "page": 0,
+      "fm": 6,
+      "hq_w_cm": 6.0,
+      "hq_h_cm": 0.95,
+      "target": "试卷/2023/全国新课标/figs/09b.png",
+      "target_stem": "09b",
+      "score": 0.266,
+      "status": "review",
+      "crop": null,
+      "note": "交叉校对：自动匹配存疑（图形/标注不一致或为复合图），保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm7.pdf",
+      "hq_stem": "2023_全国新课标_Fm7",
+      "page": 0,
+      "fm": 7,
+      "hq_w_cm": 5.5,
+      "hq_h_cm": 3.67,
+      "target": "试卷/2023/全国新课标/figs/07.png",
+      "target_stem": "07",
+      "score": 0.302,
+      "status": "review",
+      "crop": null,
+      "note": "交叉校对：自动匹配存疑（图形/标注不一致或为复合图），保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm8.pdf",
+      "hq_stem": "2023_全国新课标_Fm8",
+      "page": 0,
+      "fm": 8,
+      "hq_w_cm": 5.15,
+      "hq_h_cm": 1.66,
+      "target": "试卷/2023/全国新课标/figs/08.png",
+      "target_stem": "08",
+      "score": 0.612,
+      "status": "applied",
+      "crop": null,
+      "note": "交叉校对逐张核对：图形/标注一致，HQ 矢量替换"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2023/2023_全国新课标/2023_全国新课标_Fm9.pdf",
+      "hq_stem": "2023_全国新课标_Fm9",
+      "page": 0,
+      "fm": 9,
+      "hq_w_cm": 3.21,
+      "hq_h_cm": 4.09,
+      "target": "试卷/2023/全国新课标/figs/09a.png",
+      "target_stem": "09a",
+      "score": 0.386,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.84
+      ],
+      "note": "交叉校对：crop 去除图内“图(a)”标号"
+    }
+  ],
+  "unmatched_figs": [
+    {
+      "kind": "question",
+      "target": "试卷/2023/全国新课标/figs/10b.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2023/全国新课标/figs/06_an.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2023/全国新课标/figs/13_an.png"
+    }
+  ]
+}

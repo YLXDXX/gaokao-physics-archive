@@ -10,7 +10,7 @@
 | `json_to_tex.py` | 由平台 JSON 生成某卷 LaTeX **初稿** + 图片素材（复制到 `试卷/…/figs/`；HTML/公式经 `html2latex.py` 转换）。支持：缺 memo 占位、非选择题自动 `\jdanswer`、同题多图 `\twopicture`、图片选项 `\fourchoices[ispicture=true]`、`--paper-type` 卷级标记；`--renumber` 重编号并写 `%% sourceNumbers`（`check_meta`/`check_review` 据此映射回原题号） | `python3 tools/json_to_tex.py JSON/2026/2026_湖北.json` |
 | `html2latex.py` | HTML（含 MathJax 公式）→ LaTeX 的 **DOM 转换器**（由 `json_to_tex.py` 调用；移植自 texgen，正确处理上下标、表格、公式片段合并与字符映射） | 见 `test_html2latex.py` |
 | `check_paper.py` | 试卷**规范自查**：文档骨架（含两版开关 `\gkver`）、13 项元数据顺序、图片命令、引用标签、图片存在、每题基本详解 | `python3 tools/check_paper.py 试卷/2025/湖北/湖北.tex` |
-| `check_meta.py` | **元数据 ↔ 平台 JSON 逐字段一致**（防转换漂移，含选择题 `%% answer`；`% pdf-only: true` 的 PDF 补充题跳过比对） | `python3 tools/check_meta.py 试卷/2000/上海/上海.tex` |
+| `check_meta.py` | **元数据 ↔ 平台 JSON 逐字段一致**（防转换漂移，含选择题 `%% answer`；`% pdf-only: true` 的 PDF 补充题跳过比对；合并同号项支持 JSON 末条 `_mergedScore`，`--merged-score` 可审查未标注项并提示各条 score 合计；该提示仅为线索：平台同题 A/B 变体重复项不应简单求和，异题误挂同号（如 2024 北京 Q3/Q4）应拆分而非合并） | `python3 tools/check_meta.py 试卷/2000/上海/上海.tex` |
 | `check_formula_numbers.py` | **解析公式编号检查**：只识别公式编号（过滤 `①过程`、`图象为②`、小问标签），要求 ①–⑳ 从 ① 起连续、无悬空引用 | `python3 tools/check_formula_numbers.py 试卷/` |
 | `check_answers.py` | **非选择题答案对应**：必须有 `\jdanswer`/`\tkanswer`；计算题比对小问数与 `\jdanswer` 项数，实验题（typeId=4）免项数比对（答案可手动编号） | `python3 tools/check_answers.py 试卷/` |
 | `check_units.py` | **PhyUnit 宏检查**：`\Uxxx` 是否均已定义；`--suggest` 给出裸单位建议宏 | `python3 tools/check_units.py 试卷/` |

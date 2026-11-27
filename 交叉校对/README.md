@@ -79,6 +79,11 @@ make hq-check
 - **选项/答案**：源若重排选项而集合相同，不要盲从其字母；以原卷/平台选项顺序与官方答案字母
   自洽为准，保留自洽顺序并登记。原卷明显笔误而朱/刘+物理一致时，按源订正并登记。
 - **分值/题号**：平台 `score/paperName/number/typeId` 均可能错；按朱/刘/原卷订正并同步 `.tex`/JSON。
+- **合并同号项**：`score` 取各条之和（不是末条）；JSON 末条可加 `_mergedScore`，
+  收尾可用 `python3 tools/check_meta.py --merged-score 试卷/<年>` 审查未标注的历史卷。
+- **平台整题缺失/题号错位**（如 2023 福建）：不要按字母序号盲判答案错；经维护者授权后
+  用 `% pdf-only: true` 补题、按官方题号重编 + 卷级 `%% sourceNumbers`，并同步
+  `paperName`、图片名、`figures.manifest/map`、`hq_figmap`、`hq_apply_log` 与全卷总分（详见 `规范.md` §3.5）。
 - **异常**：先处理 `异常记录/<年>.md` 中该卷未闭合条目；能解决改 `已解决`，不能解决写明原因。
 - **源 JSON**：确认平台 JSON 有误时可修改，但必须同步 `.tex`、记录依据，并重跑
   `check_meta.py`/`make check`。
