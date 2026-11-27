@@ -67,7 +67,8 @@ make proofread-ocr-batch    # 全量识别（极耗时，最后再启动；ARGS 
 | `hqpics.py rename` | HQ 文件夹/文件规范化（`--apply` 执行，`--revert` 回滚），写 `hq_rename_manifest.json` | `make hq-rename-apply` |
 | `hqpics.py match` | 渲染 HQ 与现有 `figs/`，一对一匹配，写 `hq_figmap/<年>_<地区>.json` 与对照图（本地忽略） | `make hq-match UNIT=1978/全国` |
 | `hqpics.py apply` | 按 figmap 中 `status: "apply"` 替换图片：备份旧图、复制 HQ PDF、回填 `.tex` 尺寸、更新 manifest/map、记 `hq_apply_log.json`，并清理被替换图的过时 `.recrop.json` 条目 | `make hq-apply UNIT=1978/全国 ARGS=--write` |
-| `hqpics.py check` | 校验 mapping/表/figmap/重命名清单/apply 日志；**双向**校验 figmap `applied` ↔ 日志（含回退后日志残留） | `make hq-check` |
+| `hqpics.py check` | 校验 mapping/表/figmap/重命名清单/apply 日志；**双向**校验 figmap `applied` ↔ 日志（含回退后日志残留），并检查 HQ 是否属于本卷、同一 HQ 是否被多图无 crop 复用 | `make hq-check` |
+| `memo_coverage.py` | 统计 `\memoanswer` 占位，并检查朱/刘/天利答案册是否含【解析】，给出补全建议 | `make memo-coverage ARGS="2015"` |
 
 - 支持 `\onepicture` 与 `\twopicture`…`\ninepicture`、`\fourchoices[ispicture=true]`
   的自动路径/尺寸更新；其他图片命令会跳过并提示人工处理。

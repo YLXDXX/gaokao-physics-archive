@@ -895,6 +895,25 @@ def _update_manifest(unit_dir: Path, old_stem: str, new_stem: str, hq_path: Path
         _save(mf, data)
 
 
+def _figmap_hq_issues(figmap_units: dict[str, dict]) -> list[str]:
+    """检查 figmap 中 HQ 源是否属于本卷、同一 HQ 是否被多图无 crop 复用。"""
+    warns: list[str] = []
+    for key, d in figmap_units.items():
+        year, region = d.get("year"), d.get("region")
+        prefix = f"/{year}/{year}_{region}"
+        uses: dict[str, list] = {}
+        for e in d.get("entries", []):
+            hq = e.get("hq", "")
+            if hq and prefix not in hq:
+                warns.append(f"{key} 的 HQ 不属于本卷：{hq}")
+            if e.get("status") in ("applied", "apply") and hq:
+                uses.setdefault(hq, []).append(e)
+        for hq, es in uses.items():
+            if len(es) > 1 and not all(e.get("crop") for e in es):
+                warns.append(f"{key} 的同一 HQ 被多图引用且未全部 crop：{hq}")
+    return warns
+
+
 def _apply_log_consistency(figmap_units: dict[str, dict], log_entries: list[dict]) -> list[str]:
     """校验 figmap `applied` 条目与 `hq_apply_log.json` 双向一致。
 
@@ -1106,6 +1125,7 @@ def cmd_check(args) -> int:
                     new = PAPERS / str(d.get("year")) / str(d.get("region")) / "figs" / f"{e['target_stem']}.pdf"
                     if not new.exists():
                         warns.append(f"{key} 已标记 applied 但新图不存在：{new}")
+    warns.extend(_figmap_hq_issues(figmap_units))
     warns.extend(_apply_log_consistency(figmap_units, apply_log))
 
     # HQ 重命名清单

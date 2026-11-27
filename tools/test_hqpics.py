@@ -121,6 +121,32 @@ class TestRewrite(unittest.TestCase):
         self.assertIn("wA=4.00cm", out)
 
 
+class TestFigmapHqIssues(unittest.TestCase):
+    def test_cross_unit_hq(self):
+        fm = {"k": {"year": 2015, "region": "上海", "entries": [
+            {"status": "applied", "target_stem": "07",
+             "hq": "ProofreadPDF/HighQualityPic/2015/2015_北京理综/Fm1.pdf"}]}}
+        warns = h._figmap_hq_issues(fm)
+        self.assertTrue(any("不属于本卷" in w for w in warns))
+
+    def test_same_hq_with_crop_ok(self):
+        fm = {"k": {"year": 2005, "region": "上海", "entries": [
+            {"status": "applied", "target_stem": "13a", "crop": [0, 0, 0.5, 1],
+             "hq": "ProofreadPDF/HighQualityPic/2005/2005_上海/Fm19.pdf"},
+            {"status": "applied", "target_stem": "13b", "crop": [0.5, 0, 1, 1],
+             "hq": "ProofreadPDF/HighQualityPic/2005/2005_上海/Fm19.pdf"}]}}
+        self.assertEqual(h._figmap_hq_issues(fm), [])
+
+    def test_same_hq_without_crop_warns(self):
+        fm = {"k": {"year": 2015, "region": "上海", "entries": [
+            {"status": "applied", "target_stem": "07",
+             "hq": "ProofreadPDF/HighQualityPic/2015/2015_上海/Fm1.pdf"},
+            {"status": "applied", "target_stem": "08",
+             "hq": "ProofreadPDF/HighQualityPic/2015/2015_上海/Fm1.pdf"}]}}
+        warns = h._figmap_hq_issues(fm)
+        self.assertTrue(any("多图引用" in w for w in warns))
+
+
 class TestApplyLogConsistency(unittest.TestCase):
     def _figmap(self, status, hq, stem="07"):
         return {"2020_测试": {"year": 2020, "region": "测试", "entries": [

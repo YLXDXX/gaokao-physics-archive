@@ -69,12 +69,15 @@
    `tools/`、`*.sty`、`*.cls`、文档。
 4. **共享日志串行**：必须运行 `hq-apply` 时用
    `flock /tmp/opencode/hq_apply.lock make hq-apply UNIT=<年>/<地区> ARGS=--write`。
-5. **详解处理**：**先查朱/刘答案册 `merged.md` 是否含【解析】**；有则据以补全（校正 OCR、
-   `\frac`、单位、公式编号），全源均无才保留占位并登记。不要因为“本仓库材料无解析”就一律占位。
-6. **HQ 核对**：`hq-match` 后逐张看 `hq_compare/` 对照图；选项 A–D 顺序、纸带/表格数据、
-   答案图归属、**数值/单位/极性/开关-接线柱标号**必须确认；与源图不符者保留原图并写 note；
+5. **详解处理**：**先查朱/刘答案册 `merged.md` 是否含【解析】**（可先跑
+   `make memo-coverage ARGS="<年>"`）；有则据以补全（校正 OCR、`\frac`、单位、公式编号），
+   全源均无才保留占位并登记。不要因为“本仓库材料无解析”就一律占位。
+6. **选项/答案/元数据**：源重排选项时不要盲从其字母，以原卷/平台与官方答案字母自洽为准；
+   原卷明显笔误而朱/刘+物理一致时按源订正；`score/paperName/number/typeId` 错误一并修 JSON+`.tex`。
+7. **HQ 核对**：`hq-match` 后逐张看 `hq_compare/` 对照图；选项 A–D 顺序、纸带/表格数据、
+   答案图归属、**数值/单位/极性/开关-接线柱标号、同卷跨题错配**必须确认；与源图不符者保留原图并写 note；
    无法确认的保持 `review`/`unmatched`。回退某张 HQ 时同时清理日志/残留 PDF。
-7. **收尾命令**：双版编译、`make check`、`proofread-precheck … ARGS=--strict-refs`、
+8. **收尾命令**：双版编译、`make check`、`proofread-precheck … ARGS=--strict-refs`、
    `figsize_check`、`make hq-check`、`ocrpipe check-recrop`。
-8. **报告格式**：结论与底本、改动清单（题号|字段|原→新|依据）、HQ 替换/跳过、旧异常结论、
+9. **报告格式**：结论与底本、改动清单（题号|字段|原→新|依据）、HQ 替换/跳过、旧异常结论、
    建议新增异常行（六列）、实际验证结果。子任务不改共享记录，由主会话汇总落表。

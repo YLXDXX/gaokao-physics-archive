@@ -182,7 +182,7 @@ pr-check:
 ci:
 	@echo "===== 工具单元测试 + 文档校验 ====="
 	@python3 -m unittest tools.textfix.test_textfix tools.test_check_content tools.test_check_review tools.test_gen_index tools.test_json_to_tex tools.test_html2latex tools.test_check_formula_numbers tools.test_review_to_ledger \
-    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics
+    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage
 	@python3 tools/check_docs.py
 	@echo "===== 抽样编译（首份试卷） ====="
 	@d=$$(ls -d 试卷/*/* 2>/dev/null | head -1); \
@@ -200,7 +200,7 @@ check-recrop:
 tools-test:
 	@echo "===== tools 单元测试 ====="
 	@python3 -m unittest tools.textfix.test_textfix tools.test_check_content tools.test_check_review tools.test_gen_index tools.test_json_to_tex tools.test_html2latex tools.test_check_formula_numbers tools.test_review_to_ledger \
-    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics
+    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage
 
 # 材料处理管线（外部独立程序 OCRPipeLine；需 Conda 环境 / PaddleOCR-VL 服务）
 material:
@@ -311,6 +311,12 @@ proofread-check:
 proofread-show:
 	@test -n "$(UNIT)" || { echo "用法：make proofread-show UNIT=2024/辽宁"; exit 2; }
 	@python3 tools/proofread.py show "$(UNIT)"
+
+# 统计 \memoanswer 占位，并检查朱/刘/天利答案册是否含【解析】。
+# 例：make memo-coverage ARGS="2015"（或 ARGS="2015/上海 --only-placeholders"）
+memo-coverage:
+	@test -n "$(ARGS)" || { echo "用法：make memo-coverage ARGS=\"2015\""; exit 2; }
+	@python3 tools/memo_coverage.py $(ARGS)
 
 # 交叉校对预检：先看源/状态/未闭合异常，再查引用风格与全卷规范。
 # 默认引用风格只提示；完成前用 ARGS=--strict-refs 作为门禁。
