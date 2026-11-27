@@ -69,6 +69,8 @@
    `tools/`、`*.sty`、`*.cls`、文档。
 4. **共享日志串行**：必须运行 `hq-apply` 时用
    `flock /tmp/opencode/hq_apply.lock make hq-apply UNIT=<年>/<地区> ARGS=--write`。
+   **不要**运行 `make hq-plan`/`make hq-check`/`make index`/`make proofread-table`
+   （会重写共享文件）；这些由主会话收尾统一执行。回退某张 HQ 时同时清理日志条目。
 5. **详解处理**：**先查朱/刘答案册 `merged.md` 是否含【解析】**（可先跑
    `make memo-coverage ARGS="<年>"`）；有则据以补全（校正 OCR、`\frac`、单位、公式编号），
    全源均无才保留占位并登记。不要因为“本仓库材料无解析”就一律占位。
@@ -78,6 +80,8 @@
    答案图归属、**数值/单位/极性/开关-接线柱标号、同卷跨题错配**必须确认；与源图不符者保留原图并写 note；
    无法确认的保持 `review`/`unmatched`。回退某张 HQ 时同时清理日志/残留 PDF。
 8. **收尾命令**：双版编译、`make check`、`proofread-precheck … ARGS=--strict-refs`、
-   `figsize_check`、`make hq-check`、`ocrpipe check-recrop`。
-9. **报告格式**：结论与底本、改动清单（题号|字段|原→新|依据）、HQ 替换/跳过、旧异常结论、
+   `figsize_check`、`ocrpipe check-recrop`；`make hq-plan`/`make hq-check` 由主会话执行。
+9. **源内容级核验**：进入逐题前先跑 `make proofread-source-content-check ARGS="--year <年>"`；
+   对 `[title-region]/[marker]/[answer-key]` 候选回源确认，复原版/异卷/错置答案册登记报告。
+10. **报告格式**：结论与底本、改动清单（题号|字段|原→新|依据）、HQ 替换/跳过、旧异常结论、
    建议新增异常行（六列）、实际验证结果。子任务不改共享记录，由主会话汇总落表。

@@ -82,7 +82,7 @@ endef
         figsize-check-ext figsize-apply-ext figsize-status-ext tools-test \
         ocr-plan ocr-status ocr-batch \
         proofread-plan proofread-rename proofread-rename-apply proofread-rename-revert proofread-table \
-        proofread-check proofread-source-check proofread-show proofread-precheck proofread-ocr-plan proofread-ocr-batch \
+        proofread-check proofread-source-check proofread-source-content-check proofread-show proofread-precheck proofread-ocr-plan proofread-ocr-batch \
         hq-plan hq-rename hq-rename-apply hq-rename-revert hq-match hq-apply hq-check \
         index progress check-docs check-changed ci fetch-pr pr-check
 
@@ -311,6 +311,13 @@ proofread-check:
 
 proofread-source-check:
 	@python3 tools/proofread.py source-check
+
+# 内容级源预检：同地区异卷 / 复原版·模拟卷·回忆版 / 答案速查错配（候选提示）
+#   make proofread-source-content-check            # 全部年份
+#   make proofread-source-content-check ARGS="--year 2026"
+#   make proofread-source-content-check ARGS="--year 2026 --strict"
+proofread-source-content-check:
+	@python3 tools/proofread.py source-content-check $(ARGS)
 
 proofread-show:
 	@test -n "$(UNIT)" || { echo "用法：make proofread-show UNIT=2024/辽宁"; exit 2; }

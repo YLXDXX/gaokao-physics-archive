@@ -59,6 +59,7 @@ make -C 试卷/<年>/<地区> check                                # 4 自查（
 ```bash
 make proofread-plan                 # 扫描源 PDF + 本仓库 → mapping.json（并刷新总表）
 make proofread-source-check         # 预检天利/朱源试卷↔答案年份/首题错配（已并入 proofread-check）
+make proofread-source-content-check ARGS="--year 2026"  # 同地区异卷/复原版/答案速查（候选）
 make proofread-show UNIT=2024/辽宁   # 查看该卷源文件、状态与未闭合异常
 make proofread-precheck UNIT=2024/辽宁  # 预检：引用风格 + 全卷 check（ARGS=--strict-refs 门禁）
 make proofread-table                # 改完 status.json 后刷新总表
@@ -91,6 +92,9 @@ make proofread-ocr-plan && make proofread-ocr-batch
 - **源答案可能整册错配或为“上年 + 赠N 本年”合订**（如天利 2025 广东答案册含 2024 与 2025 赠2）：先跑 `make proofread-source-check`；
   纯错配确认后隔离到 `ProofreadPDF/_misfiled/`、OCR 材料移到 `交叉校对/材料/_misfiled/`，改用次优先源；合订本则定位当年“赠N”部分核对，
   在 `status.json`/异常记录登记；禁止改名冒充对应年份。
+- **年份/地区一致也可能异卷或复原版（2026 实践）**：先跑 `make proofread-source-content-check ARGS="--year <年>"`，
+  对 `[title-region]`（福建答案册实为海南）、`[marker]`（上海/广西天利复原版）、`[answer-key]`（江苏天利异卷）
+  候选回源确认；天利优先级只在确认同卷后成立，确认后隔离/降级并登记。
 - **多卷同年批量校对**（可派子任务）：子任务只改本卷 `.tex`/`figs`/`JSON`/`hq_figmap`，
   `status.json`、`异常记录/<年>.md`、`进度记录.md`、总表与 `hq_apply_log.json` 由主会话统一维护；
   并行 `hq-apply` 必须串行（`flock /tmp/opencode/hq_apply.lock make hq-apply …`），

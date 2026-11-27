@@ -14438,17 +14438,15 @@
       "by_source": {
         "tian": {
           "token": "福建",
-          "kind": "试卷+答案",
+          "kind": "仅试卷",
           "confidence": "exact",
           "note": "",
           "original": "2026/2026_福建.pdf",
           "files": [
-            "2026/2026_福建.pdf",
-            "2026/2026_福建_答案.pdf"
+            "2026/2026_福建.pdf"
           ],
           "normalized": {
-            "paper": "2026/2026_福建.pdf",
-            "answer": "2026/2026_福建_答案.pdf"
+            "paper": "2026/2026_福建.pdf"
           },
           "target_name": "福建"
         },

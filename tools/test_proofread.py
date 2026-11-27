@@ -155,3 +155,43 @@ class TestSupplementBooklet(unittest.TestCase):
         result = p.classify_source_pair(2025, "2025年广东卷", answer)
         self.assertIsNotNone(result)
         self.assertEqual(result[0], "answer-year")
+
+
+class TestSourceContentCheck(unittest.TestCase):
+    def test_parse_key_text(self):
+        seq = p._parse_key_text("答案速查\n1—5 ABDCA 6—10 BDACB 11 A")
+        self.assertEqual([seq[i] for i in sorted(seq)], list("ABDCABDACBA"))
+
+    def test_title_head_ignores_body_mentions(self):
+        text = ("---\ntitle: 2026_四川_答案\n---\n# 主数据源\n\n参考答案\n\n"
+                "1.C 动量 真题互鉴 本题与2025年河南卷第3题相似\n")
+        head = p._title_head(text)
+        self.assertNotIn("河南", head)
+        self.assertEqual(p._title_region_tokens(text, {"河南", "四川"}), [])
+
+    def test_title_region_mismatch(self):
+        text = "# 2026年普通高中学业水平选择性考试（海南卷）\n\n参考答案\n"
+        known = {"海南", "福建"}
+        hits = p._title_region_tokens(text, known)
+        self.assertIn("海南", hits)
+        self.assertFalse(p._region_compatible("海南", "福建", 2026, {}, "福建"))
+        self.assertTrue(p._region_compatible("福建", "福建", 2026, {}, "福建"))
+
+    def test_title_region_combined_token(self):
+        text = "# 2026年普通高等学校招生选择性考试（辽吉黑内蒙古卷）\n"
+        hits = p._title_region_tokens(text, {"内蒙古", "黑吉辽"})
+        self.assertIn("内蒙古", hits)
+        self.assertTrue(p._region_compatible("内蒙古", "黑吉辽", 2026, {}, "辽吉黑蒙"))
+
+    def test_national_variant(self):
+        self.assertTrue(p._national_variant_compatible("全国Ⅰ", "全国理综Ⅰ"))
+        self.assertTrue(p._national_variant_compatible("新课标Ⅱ", "全国课标Ⅱ"))
+        self.assertFalse(p._national_variant_compatible("全国Ⅰ", "全国理综Ⅱ"))
+
+    def test_best_key_match(self):
+        repo = {1: "A", 2: "B", 3: "D", 4: "C", 5: "A"}
+        src = {14: "A", 15: "B", 16: "D", 17: "C", 18: "A"}
+        hit, total, off, rv, sv = p._best_key_match(repo, src)
+        self.assertEqual((hit, total, off), (5, 5, 0))
+        self.assertEqual("".join(rv), "ABDCA")
+        self.assertEqual("".join(sv), "ABDCA")

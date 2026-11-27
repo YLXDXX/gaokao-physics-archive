@@ -41,6 +41,7 @@
 | `proofread.py table` | 由 `mapping.json` + `status.json` 生成 `交叉校对/交叉校对表.md`（按年份分组；含“无源可校”“源有而我无”清单） | `make proofread-table` |
 | `proofread.py check` | 校验 mapping↔试卷、源文件存在、status 取值/键、总表是否最新；并调用 `source-check` | `make proofread-check` |
 | `proofread.py source-check` | 扫描天利/朱分离式源，比较**文件名年份、试卷首年份、答案首年份**，检出答案册/试卷年份错配（如 2025 广东答案册为 2024+2025 合订，需定位“赠2”2025 部分；含“赠N 本年”的合订本不误报）；`--warn` 只提示，`--verbose` 列出正常项 | `make proofread-source-check` |
+| `proofread.py source-content-check` | 内容级同卷预检（候选提示）：`[title-region]` 卷首地区与仓库不符、`[marker]` 复原版/模拟卷/回忆版标记、`[answer-key]` 答案速查与仓库选择答案一致率过低；支持 `--year/--source/--strict` | `make proofread-source-content-check ARGS="--year 2026"` |
 | `proofread.py show` | 查看某卷对应天利/朱/刘源文件、置信度、备注、校对状态、源 JSON 路径，以及 `异常记录/<年>.md` 中该卷未闭合/已解决条目 | `make proofread-show UNIT=2024/辽宁` |
 | `proofread.py tokens` | 打印源文件名解析出的年份/地区 token（调试别名） | `python3 tools/proofread.py tokens` |
 | `make proofread-precheck` | 交叉校对预检：`proofread-show` + `check_review.py --ref-audit`（`\ref` 间距、手写图号）+ 全卷 `make check`；`ARGS=--strict-refs` 作完成前门禁 | `make proofread-precheck UNIT=2024/辽宁` |

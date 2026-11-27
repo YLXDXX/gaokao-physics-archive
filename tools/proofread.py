@@ -10,13 +10,16 @@
 - `zhu`：朱玉亮《1978 年至今 高考物理真题分类全汇编》，1978–2024，
   试卷与答案分离（`<年>_<地区>.pdf` + `<年>_<地区>_答案.pdf`），出版物矢量源。
 - `liu`：刘芳项目，1978–2026，教师版合订（`<年>_<地区>.pdf`），含简略答案、无详解。
-冲突裁定优先级：天利 > 朱玉亮 > 刘芳 > 本仓库现有材料；详见 `交叉校对/规范.md`。
+冲突裁定优先级：天利 > 朱玉亮 > 刘芳 > 本仓库现有材料（**仅在确认同卷后成立**；
+可用 `source-content-check` 预检异卷/复原版/错置答案册）；详见 `交叉校对/规范.md`。
 
 命令：
     python3 tools/proofread.py plan               # 扫描 → 交叉校对/mapping.json
     python3 tools/proofread.py rename [--apply|--revert]  # 源树内规范化重命名 / 回滚
     python3 tools/proofread.py table [--check]    # 生成 交叉校对/交叉校对表.md
     python3 tools/proofread.py check              # 校验 mapping/源文件/仓库卷/status
+    python3 tools/proofread.py source-check       # 检查源试卷/答案年份错配
+    python3 tools/proofread.py source-content-check  # 检查同地区异卷/复原版/答案速查错配
     python3 tools/proofread.py show 2024/辽宁      # 查看源文件、状态、源 JSON 与未闭合异常
     python3 tools/proofread.py tokens             # 打印解析出的年份/地区 token（调试）
 
@@ -1206,6 +1209,329 @@ def cmd_source_check(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+# 源内容级检查（同地区异卷 / 复原版 / 答案速查错配）
+#
+# 年份一致不代表“同卷”：2026 实践出现
+#   1) 福建答案册实为海南卷答案（同地区、同年份，内容错置）；
+#   2) 上海、广西天利自标“考场试题信息复原版”（复原/模拟，系统性差异）；
+#   3) 江苏天利与刘源/平台是两套不同试卷（同地区异卷）。
+# 本检查只做“候选提示”，最终仍须回源 PDF 目视确认。
+# ---------------------------------------------------------------------------
+_CONTENT_OCR_ROOTS = {
+    "tian": "交叉校对/材料/2025-2026",
+    "zhu": "交叉校对/材料/1978-2024",
+    "liu": "交叉校对/材料/1978-2026",
+}
+_MARKER_RE = re.compile(r"复原版|试题信息复原|模拟卷|模拟试题|网络回忆版|回忆版")
+# 标题里可能出现的“XX卷”token（不足的由仓库地区名/别名补齐）
+_EXTRA_REGION_TOKENS = {
+    "全国", "新课标", "课标", "海南", "福建", "江苏", "上海", "北京", "天津", "重庆",
+    "浙江", "山东", "广东", "广西", "河北", "河南", "湖北", "湖南", "江西", "安徽",
+    "四川", "贵州", "云南", "甘肃", "陕西", "山西", "青海", "宁夏", "辽宁", "吉林",
+    "黑龙江", "内蒙古", "新疆", "西藏",
+}
+
+
+def _base_region_names(region: str) -> set[str]:
+    region = (region or "").strip()
+    return {x for x in (region, re.sub(r"^\d+月", "", region)) if x}
+
+
+def _load_alias_map() -> dict:
+    return _load_json(OVERRIDES, {}).get("aliases", {}) or {}
+
+
+_NATIONAL_KEYWORDS = ("全国", "课标", "新课标", "大纲")
+_ROMAN_CANON = {
+    "Ⅰ": "1", "Ⅱ": "2", "Ⅲ": "3", "Ⅳ": "4",
+    "I": "1", "II": "2", "III": "3", "IV": "4",
+    "1": "1", "2": "2", "3": "3", "4": "4",
+}
+
+
+def _national_numbers(text: str) -> set[str]:
+    return {
+        _ROMAN_CANON[m.group(0)]
+        for m in re.finditer(r"Ⅰ|Ⅱ|Ⅲ|Ⅳ|III|II|IV|I|[1-4]", text or "")
+        if m.group(0) in _ROMAN_CANON
+    }
+
+
+def _national_variant_compatible(token: str, target: str) -> bool:
+    """“全国Ⅰ卷/新课标Ⅱ卷”与“全国理综Ⅰ/全国课标Ⅱ”视为同一卷。"""
+    if not any(k in token for k in _NATIONAL_KEYWORDS):
+        return False
+    if not any(k in target for k in _NATIONAL_KEYWORDS):
+        return False
+    return _national_numbers(token) == _national_numbers(target)
+
+
+_PROVINCE_ABBR = {
+    "内蒙古": "蒙", "辽宁": "辽", "吉林": "吉", "黑龙江": "黑", "陕西": "陕",
+    "山西": "晋", "青海": "青", "宁夏": "宁", "河北": "冀", "河南": "豫",
+    "山东": "鲁", "江苏": "苏", "浙江": "浙", "福建": "闽", "江西": "赣",
+    "湖北": "鄂", "湖南": "湘", "广东": "粤", "广西": "桂", "海南": "琼",
+    "四川": "川", "贵州": "黔", "云南": "滇", "甘肃": "甘",
+}
+
+
+def _region_compatible(token: str, target: str, year: int, aliases: dict,
+                       source_token: str = "") -> bool:
+    """判断源标题 token 是否可视为目标地区（别名/月份前缀/包含/省份简称）。"""
+    token = (token or "").strip()
+    if not token or not target:
+        return True
+    cands = {token}
+    for scope in (str(year), "*"):
+        scope_map = aliases.get(scope)
+        if not isinstance(scope_map, dict):
+            continue
+        val = scope_map.get(token)
+        if isinstance(val, str):
+            cands.add(val)
+        elif isinstance(val, dict) and val.get("region"):
+            cands.add(val["region"])
+    # 合卷标题（如“辽吉黑内蒙古卷”“陕晋宁青卷”）与源 token 的包含/简称关系
+    if source_token:
+        if token in source_token or source_token in token:
+            return True
+        abbr = _PROVINCE_ABBR.get(token)
+        if abbr and abbr in source_token:
+            return True
+    if _national_variant_compatible(token, target):
+        return True
+    target_bases = _base_region_names(target)
+    for cand in cands:
+        for base in _base_region_names(cand):
+            if base == target or base in target or target in base:
+                return True
+            if base in target_bases or target in _base_region_names(cand):
+                return True
+    return False
+
+
+def _title_head(text: str) -> str:
+    """截取卷首“标题区”：去掉参考答案/答案解析之后的正文，避免正文提及他省卷。"""
+    if not text:
+        return ""
+    cut = len(text)
+    for pat in ("参考答案", "答案速查", "名师解析", "## 答案速查"):
+        idx = text.find(pat)
+        if idx != -1:
+            cut = min(cut, idx)
+    head = text[:min(cut, 3000)]
+    lines: list[str] = []
+    for ln in head.splitlines()[:25]:
+        s = ln.strip()
+        if s.startswith("#") or "卷" in s or "考试" in s:
+            lines.append(ln)
+    return "\n".join(lines)
+
+
+def _title_region_tokens(text: str, known: set[str]) -> list[str]:
+    """从卷首标题提取“XX卷”中的地区 token（长 token 优先，去包含项）。"""
+    head = _title_head(text)
+    hits: list[str] = []
+    for tok in sorted(known, key=len, reverse=True):
+        if tok and re.search(re.escape(tok) + r"\s*卷", head):
+            if not any(tok in h for h in hits):
+                hits.append(tok)
+    return hits
+
+
+def _parse_key_text(text: str) -> dict[int, str]:
+    """解析“答案速查”（1—5 ABDCA 6—10 ... / 14—18 DADBC 19 AC ...）。"""
+    seq: dict[int, str] = {}
+    if not text:
+        return seq
+    for m in re.finditer(r"(\d+)\s*[—–\-~]\s*(\d+)\s*([A-D]+)", text):
+        start, end, letters = int(m.group(1)), int(m.group(2)), m.group(3)
+        for i, ch in enumerate(letters):
+            if 1 <= start + i <= 40:
+                seq[start + i] = ch
+    stripped = re.sub(r"\d+\s*[—–\-~]\s*\d+\s*[A-D]+", " ", text)
+    for m in re.finditer(r"(?<![\dA-D])(\d+)\s*([A-D]{1,4})(?![\dA-D])", stripped):
+        n = int(m.group(1))
+        if 1 <= n <= 40:
+            seq.setdefault(n, m.group(2))
+    return seq
+
+
+def _source_answer_text(text: str) -> str:
+    """取“答案速查/参考答案”附近的一段文本，避免把整册解析都当答案。"""
+    if not text:
+        return ""
+    m = re.search(r"答案速查", text)
+    if not m:
+        m = re.search(r"参考答案", text)
+    if not m:
+        return text[:4000]
+    return text[m.start():m.start() + 4000]
+
+
+def _repo_choice_answers(year: int, region: str) -> dict[int, str]:
+    tex = PAPERS / str(year) / region / f"{region}.tex"
+    if not tex.exists():
+        return {}
+    text = tex.read_text(encoding="utf-8", errors="ignore")
+    out: dict[int, str] = {}
+    for item in re.split(r"\n\\item\n", text):
+        num = re.search(r"%% number:\s*(\d+)", item)
+        typ = re.search(r"%% type:\s*(\S+)", item)
+        if not num or not typ:
+            continue
+        if "单选" not in typ.group(1) and "多选" not in typ.group(1):
+            continue
+        ans = re.search(r"%% answer:\s*([A-D]+)\s*$", item, re.M)
+        if not ans:
+            ans = re.search(r"\\xzanswer\{([A-D]+)\}", item) or re.search(
+                r"\\fourchoices\[[^\]]*answer=([A-D]+)", item)
+        if ans:
+            out[int(num.group(1))] = ans.group(1)
+    return out
+
+
+def _best_key_match(repo: dict[int, str], src: dict[int, str]):
+    """返回 (一致数, 比较长度, 偏移, 仓库序列, 源序列)；无法比较时 None。"""
+    rv = [repo[k] for k in sorted(repo)]
+    sv = [src[k] for k in sorted(src)]
+    if not rv or not sv:
+        return None
+    compare_len = min(len(rv), len(sv))
+    best = (0, None)
+    for off in range(-5, 6):
+        hit = 0
+        for i in range(compare_len):
+            j = i + off
+            if 0 <= j < len(sv) and rv[i] == sv[j]:
+                hit += 1
+        if best[1] is None or hit > best[0]:
+            best = (hit, off)
+    return best[0], compare_len, best[1], rv, sv
+
+
+def _read_ocr_text(source: str, year: str, stem: str) -> str:
+    tree = _CONTENT_OCR_ROOTS.get(source)
+    if not tree:
+        return ""
+    merged = ROOT / tree / year / stem / "merged.md"
+    if merged.exists():
+        try:
+            return merged.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            return ""
+    return ""
+
+
+def check_source_content(source_filter: str | None = None,
+                         year_filter: int | None = None) -> list[dict]:
+    """扫描映射中的源文件，返回内容级疑似问题（标题地区/复原标记/答案速查）。"""
+    mapping = build_mapping()
+    aliases = _load_alias_map()
+    repo_sets = scan_repo_sets()
+    known: set[str] = set(_EXTRA_REGION_TOKENS)
+    for (_y, region) in repo_sets:
+        known |= _base_region_names(region)
+    for scope_map in aliases.values():
+        if isinstance(scope_map, dict):
+            known |= {k for k in scope_map if isinstance(k, str)}
+    known = {k for k in known if k}
+
+    problems: list[dict] = []
+    for row in mapping["rows"]:
+        year, region = row["year"], row["region"]
+        if year_filter and year != year_filter:
+            continue
+        for source, entry in row.get("by_source", {}).items():
+            if source_filter and source != source_filter:
+                continue
+            files = entry.get("files") or []
+            if not files:
+                continue
+            papers: list[str] = []
+            answers: list[str] = []
+            answer_file = ""
+            source_token = entry.get("token", "")
+            for rel in files:
+                stem = Path(rel).stem
+                year_dir = Path(rel).parent.name
+                text = _read_ocr_text(source, year_dir, stem)
+                if not text:
+                    pdf = ROOT / SOURCES[source]["root"] / rel
+                    text = _read_source_head(pdf, None)
+                if not text:
+                    continue
+                if stem.endswith("_答案"):
+                    answers.append(text)
+                    answer_file = answer_file or rel
+                else:
+                    papers.append(text)
+                # 1) 复原版/模拟卷/回忆版标记（扫描全文，标记常在文末）
+                marks = _MARKER_RE.findall(text)
+                if marks:
+                    problems.append({
+                        "source": source, "year": year, "region": region,
+                        "file": rel, "kind": "marker",
+                        "detail": f"含“{marks[0]}”标记，优先级需降级并回源确认",
+                    })
+                # 2) 卷首“XX卷”地区与目标地区不符
+                hits = _title_region_tokens(text, known)
+                compatible = [h for h in hits
+                              if _region_compatible(h, region, year, aliases, source_token)]
+                if hits and not compatible:
+                    problems.append({
+                        "source": source, "year": year, "region": region,
+                        "file": rel, "kind": "title-region",
+                        "detail": f"卷首作“{hits[0]}卷”，目标地区为“{region}”",
+                    })
+            # 3) 答案速查 vs 本仓库选择题答案（仅对“试卷+答案”分离源比较；
+            #    合订本整册含解析，抽“答案速查”易误判，改为人工核对）
+            if answers:
+                key_text = _source_answer_text("\n".join(answers))
+                src_key = _parse_key_text(key_text)
+                repo_key = _repo_choice_answers(year, region)
+                match = _best_key_match(repo_key, src_key)
+                if match:
+                    hit, total, off, rv, sv = match
+                    # 源答案速查若只有一个字母（OCR/版式误抽），不作为判断依据
+                    if len(set(sv)) < 2:
+                        continue
+                    if total >= 5 and hit / total < 0.9:
+                        problems.append({
+                            "source": source, "year": year, "region": region,
+                            "file": answer_file or files[0],
+                            "kind": "answer-key",
+                            "detail": (f"答案速查与仓库选择答案仅 {hit}/{total} 一致"
+                                       f"（仓库 {''.join(rv)} / 源 {''.join(sv)}，偏移 {off}）"),
+                        })
+    # 去重
+    seen: set[tuple[str, str, str]] = set()
+    unique: list[dict] = []
+    for p in problems:
+        key = (p["file"], p["kind"], p["detail"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(p)
+    return unique
+
+
+def cmd_source_content_check(args) -> int:
+    problems = check_source_content(
+        source_filter=getattr(args, "source", None),
+        year_filter=getattr(args, "year", None),
+    )
+    if not problems:
+        print("[source-content-check] 未发现同地区异卷/复原版/答案速查错配的候选。")
+        return 0
+    print(f"[source-content-check] 发现 {len(problems)} 条内容级候选（须回源 PDF 目视确认）：")
+    for p in problems:
+        print(f"  - [{p['kind']}] {p['year']}/{p['region']} {p['file']}：{p['detail']}")
+    print("[source-content-check] 说明：本检查只提示；确认后按规范隔离/降级，并用 --strict 作为门禁。")
+    return 1 if getattr(args, "strict", False) else 0
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 def main(argv=None) -> int:
@@ -1230,6 +1556,12 @@ def main(argv=None) -> int:
     p_src.add_argument("--verbose", action="store_true", help="同时列出正常条目")
     p_src.add_argument("--warn", action="store_true", help="只提示，不返回失败")
     p_src.set_defaults(func=cmd_source_check)
+    p_ct = sub.add_parser("source-content-check",
+                          help="检查同地区异卷/复原版/答案速查错配（候选提示）")
+    p_ct.add_argument("--source", choices=sorted(SOURCES), help="只查某个源")
+    p_ct.add_argument("--year", type=int, help="只查某年，例如 2026")
+    p_ct.add_argument("--strict", action="store_true", help="有候选时返回非零")
+    p_ct.set_defaults(func=cmd_source_content_check)
     p_tok = sub.add_parser("tokens", help="打印解析出的年份/地区 token（调试）")
     p_tok.set_defaults(func=cmd_tokens)
     args = parser.parse_args(argv)

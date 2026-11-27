@@ -107,3 +107,46 @@ class TestGenIndex(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAnomalyCategoryAndStatus(unittest.TestCase):
+    def test_invalid_category_is_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _make_repo(root)
+            (root / "异常记录" / "2020.md").write_text(
+                "# 异常记录 · 2020 年\n\n"
+                "| 地区 | 题号 | 类别 | 问题 | 处理建议 | 状态 |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 测试 | 1 | 乱写 | 类别不在枚举内 | 改为缺图/其它 | 已解决 |\n",
+                encoding="utf-8")
+            errs = gen_index.check(root, verbose=False)
+            self.assertTrue(any("类别非法" in e and "乱写" in e for e in errs))
+
+    def _write_status(self, root: Path, status: str) -> None:
+        (root / "交叉校对").mkdir(exist_ok=True)
+        (root / "交叉校对" / "status.json").write_text(
+            '{"sets": {"2020/测试": {"status": "%s", "date": "", "note": ""}}}' % status,
+            encoding="utf-8")
+
+    def test_pending_without_open_row_is_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _make_repo(root)
+            self._write_status(root, "待人工核验")
+            errs = gen_index.check(root, verbose=False)
+            self.assertTrue(any("待人工核验" in e and "无该地区未闭合条目" in e for e in errs))
+
+    def test_done_with_open_row_is_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _make_repo(root)
+            (root / "异常记录" / "2020.md").write_text(
+                "# 异常记录 · 2020 年\n\n"
+                "| 地区 | 题号 | 类别 | 问题 | 处理建议 | 状态 |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 测试 | 1 | 公式 | 示例 | 待改 | 待人工核验 |\n",
+                encoding="utf-8")
+            self._write_status(root, "已完成")
+            errs = gen_index.check(root, verbose=False)
+            self.assertTrue(any("已完成" in e and "未闭合条目" in e for e in errs))

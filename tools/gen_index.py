@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -188,7 +189,7 @@ def parse_overview(path: Path = PROGRESS) -> dict[str, str]:
 def parse_anomaly(path: Path) -> dict:
     """返回 {status_values, headers, has_category, title_ok, rows}"""
     res = {"status_values": [], "headers": [], "has_category": False,
-           "title_ok": False, "rows": []}
+           "title_ok": False, "rows": [], "invalid_categories": []}
     if not path.exists():
         return res
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -204,19 +205,37 @@ def parse_anomaly(path: Path) -> dict:
                 res["has_category"] = True
         elif cells and cells[-1] in ANOM_OK:
             res["status_values"].append(cells[-1])
+            category = cells[2] if len(cells) > 2 else ""
+            if category and not _category_valid(category):
+                res["invalid_categories"].append({
+                    "region": cells[0] if cells else "",
+                    "question": cells[1] if len(cells) > 1 else "",
+                    "category": category,
+                })
+                category = ""
             res["rows"].append({
                 "region": cells[0] if len(cells) > 0 else "",
                 "question": cells[1] if len(cells) > 1 else "",
-                "category": cells[2] if len(cells) > 2 and cells[2] in ANOM_CATEGORIES else "",
+                "category": category,
                 "status": cells[-1],
                 "problem": cells[3] if len(cells) > 3 else "",
             })
     return res
 
 
-# 异常类别枚举（与 异常记录/_模板.md 一致）
+# 异常类别枚举（与 异常记录/_模板.md 一致；允许用 `/` 组合，如“文字/公式”）
 ANOM_CATEGORIES = ["缺题", "缺图", "缺详解", "详解", "来源", "公式", "单位", "文字", "答案",
-                   "元数据", "图片编号", "复合图", "理综", "回忆版", "平台数据", "其它"]
+                   "元数据", "图片编号", "图片尺寸", "复合图", "理综", "回忆版",
+                   "平台数据", "其它"]
+# 历史遗留但可理解的类别（不因枚举收紧而批量报错）
+ANOM_CATEGORY_LEGACY = {"图片", "图片格式", "版面", "同号题"}
+
+
+def _category_valid(category: str) -> bool:
+    if not category:
+        return False
+    return all(part in ANOM_CATEGORIES or part in ANOM_CATEGORY_LEGACY
+               for part in category.split("/"))
 
 
 def anomaly_tally(root: Path = ROOT) -> dict[str, dict]:
@@ -290,6 +309,10 @@ def check(root: Path = ROOT, verbose: bool = True) -> list[str]:
                     errs.append(f"异常记录/{year}.md 状态非法：{cells[-1]}")
         if not info["has_category"]:
             errs.append(f"异常记录/{year}.md 的表头缺少“类别”列")
+        for bad in info["invalid_categories"]:
+            errs.append(
+                f"异常记录/{year}.md 类别非法：{bad['category']}"
+                f"（{bad['region']} 第 {bad['question']} 题；应为 {ANOM_CATEGORIES}）")
         # 统一结构：制作说明 + 状态分区（待补充→待处理/处理中→待人工核验→已解决，已解决置末）
         heads = [ln.strip()[3:].strip() for ln in p.read_text(encoding="utf-8").splitlines()
                  if ln.startswith("## ")]
@@ -305,6 +328,28 @@ def check(root: Path = ROOT, verbose: bool = True) -> list[str]:
                         "待补充→待处理/处理中→待人工核验→已解决")
                 if status_heads[-1] != "已解决":
                     errs.append(f"异常记录/{year}.md 「已解决」小节应置于文末")
+
+    # 2c. status.json 与未闭合异常双向一致
+    status_path = root / "交叉校对" / "status.json"
+    if status_path.exists():
+        try:
+            status_sets = json.loads(status_path.read_text(encoding="utf-8")).get("sets", {})
+        except (OSError, json.JSONDecodeError):
+            status_sets = {}
+        tally = anomaly_tally(root)
+        for key, entry in status_sets.items():
+            if "/" not in key:
+                continue
+            year, region = key.split("/", 1)
+            open_regions = {r["region"] for r in tally.get(year, {}).get("open", [])}
+            has_open = region in open_regions
+            st = entry.get("status", "")
+            if st == "待人工核验" and not has_open:
+                errs.append(
+                    f"{key} 状态为待人工核验，但异常记录/{year}.md 无该地区未闭合条目")
+            if st == "已完成" and has_open:
+                errs.append(
+                    f"{key} 状态为已完成，但异常记录/{year}.md 仍有未闭合条目")
 
     # 2b. 年份索引 试卷/<年>/README.md
     for year in sorted(papers):
