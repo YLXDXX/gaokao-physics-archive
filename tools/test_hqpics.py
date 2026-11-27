@@ -1,7 +1,10 @@
 """tools/test_hqpics.py —— HighQualityPic 命名/重写纯函数测试。"""
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from tools import hqpics as h
 
@@ -116,6 +119,42 @@ class TestRewrite(unittest.TestCase):
         self.assertIn("descA={甲, 乙}", out)
         self.assertNotIn("wA=3cm", out)
         self.assertIn("wA=4.00cm", out)
+
+
+class TestPruneRecrop(unittest.TestCase):
+    def test_prunes_only_replaced_stem_and_keeps_siblings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            unit = Path(tmp)
+            (unit / ".recrop.json").write_text(json.dumps({
+                "entries": [
+                    {"source": "a", "crops": [{"target": "x/figs/09.png"}]},
+                    {"source": "b", "crops": [{"target": "x/figs/10.png"},
+                                              {"target": "x/figs/10b.png"}]},
+                    {"source": "c", "crops": [{"target": "x/figs/11.png"}]},
+                ]
+            }, ensure_ascii=False), encoding="utf-8")
+            removed = h._prune_recrop(unit, "10")
+            self.assertEqual(removed, 1)
+            data = json.loads((unit / ".recrop.json").read_text(encoding="utf-8"))
+            targets = [c["target"] for e in data["entries"] for c in e["crops"]]
+            self.assertEqual(targets, ["x/figs/09.png", "x/figs/10b.png", "x/figs/11.png"])
+
+    def test_drops_entry_when_all_crops_removed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            unit = Path(tmp)
+            (unit / ".recrop.json").write_text(json.dumps({
+                "entries": [{"source": "a", "crops": [{"target": "x/figs/10a.png"}]},
+                            {"source": "b", "crops": [{"target": "x/figs/11.png"}]}]
+            }, ensure_ascii=False), encoding="utf-8")
+            removed = h._prune_recrop(unit, "10a")
+            self.assertEqual(removed, 2)  # crop + 被清空的 entry
+            data = json.loads((unit / ".recrop.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(data["entries"]), 1)
+            self.assertEqual(data["entries"][0]["crops"][0]["target"], "x/figs/11.png")
+
+    def test_no_recrop_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(h._prune_recrop(Path(tmp), "10"), 0)
 
 
 if __name__ == "__main__":

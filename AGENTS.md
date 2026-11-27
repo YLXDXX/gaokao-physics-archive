@@ -82,6 +82,12 @@ make proofread-ocr-plan && make proofread-ocr-batch
   `d>5%`/`manual` 条目逐张对照源 PDF；JSON `body` 与 `.tex` 不一致时按 `.tex`/原 PDF 同步
   （只改正文、不动元数据；`check_meta.py` 不查 body）。
 - 映射不一致改 `交叉校对/overrides.json` 后重跑 `make proofread-plan`，不要手改 `mapping.json`。
+- **多卷同年批量校对**（可派子任务）：子任务只改本卷 `.tex`/`figs`/`JSON`/`hq_figmap`，
+  `status.json`、`异常记录/<年>.md`、`进度记录.md`、总表与 `hq_apply_log.json` 由主会话统一维护；
+  并行 `hq-apply` 必须串行（`flock /tmp/opencode/hq_apply.lock make hq-apply …`），
+  收尾跑 `make hq-plan && make hq-check` 与 `ocrpipe check-recrop`，避免日志丢失/recrop 失效。
+- 平台 JSON 把计算/实验题标成单选（`typeId=1`）等确有错误时，按 `交叉校对/规范.md` 3.2
+  修改 JSON 并同步 `.tex`，不要只保留错误字段；同批次口径要统一。
 - HQ 矢量配图（`ProofreadPDF/HighQualityPic/`，朱玉亮 1978–2024 + 天利 2025–2026，规范第十节）：
   `make hq-plan` → `make hq-match UNIT=<年>/<地区>` → 看 `交叉校对/hq_compare/` →
   在 `交叉校对/hq_figmap/<年>_<地区>.json` 标 `status: "apply"`（必要时 `crop`）→
@@ -89,6 +95,8 @@ make proofread-ocr-plan && make proofread-ocr-batch
   `python3 tools/figsize_check.py 试卷/<年>/<地区>`。旧图备份到 `figs/.ocr_before/`，
   尺寸取 HQ PDF 物理尺寸，并同步 `figures.manifest.json`/`figures.map.json`。
   不能替换的图片命令、复杂版面或 HQ 缺图，记入 `异常记录/<年>.md`。
+  `hq-apply` 会自动清理被替换图的过时 `.recrop.json` 条目；收尾仍须 `make hq-plan`、
+  `make hq-check`、`ocrpipe check-recrop`，并逐张确认选项 A–D 顺序、纸带数据与答案图归属。
 
 ## 硬性规则（会被 `make check` 检查）
 

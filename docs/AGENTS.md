@@ -54,3 +54,24 @@
 - 根目录 `ChoiceQuestion.sty`、`ChoiceQuestion-manual.md`、`PhyUnit.sty`、`PhyUnit-manual.md`
   是指向 `../ChoiceQuestion/`、`../PhyUnit/` 的相对软链接；读取可正常进行，修改等同于修改
   外部项目，须经用户明确要求，并同步对方手册/README 与提交。
+
+## 6. 批量交叉校对子任务派发模板（2020 实践）
+
+整年多卷并行时，主会话派发子任务应在 prompt 中明确：
+
+1. **工作目录**：仓库根；禁止 `cd`/`..`；用 `make -C 试卷/<年>/<地区> …`。
+2. **临时文件**：只写 `/tmp/opencode/`；不得访问仓库外路径；若某命令因权限被拒，
+   改用仓库内等价做法继续，不要放弃。
+3. **只改本卷文件**：`试卷/<年>/<地区>/`（`.tex`/`figs`/`figures.*.json`/`.recrop.json`）、
+   `JSON/<年>/<年_地区>.json`、`交叉校对/hq_figmap/<年>_<地区>.json`。
+   **不改** `交叉校对/status.json`、`交叉校对/交叉校对表.md`、`mapping.json`、`hq_mapping.json`、
+   `hq_apply_log.json`、`HighQualityPic表.md`、`异常记录/<年>.md`、`进度记录.md`、`试卷/<年>/README.md`、
+   `tools/`、`*.sty`、`*.cls`、文档。
+4. **共享日志串行**：必须运行 `hq-apply` 时用
+   `flock /tmp/opencode/hq_apply.lock make hq-apply UNIT=<年>/<地区> ARGS=--write`。
+5. **HQ 核对**：`hq-match` 后逐张看 `hq_compare/` 对照图；选项 A–D 顺序、纸带/表格数据、
+   答案图归属必须确认；无法确认的保持 `review`/`unmatched` 并写 note。
+6. **收尾命令**：双版编译、`make check`、`proofread-precheck … ARGS=--strict-refs`、
+   `figsize_check`、`make hq-check`、`ocrpipe check-recrop`。
+7. **报告格式**：结论与底本、改动清单（题号|字段|原→新|依据）、HQ 替换/跳过、旧异常结论、
+   建议新增异常行（六列）、实际验证结果。子任务不改共享记录，由主会话汇总落表。

@@ -68,6 +68,27 @@ make hq-check
   自检时同时跑 `python3 tools/figsize_review.py 试卷/<年>/<地区> --only-issues`，逐张核对
   `d>5%`/`manual` 条目；JSON `body` 与 `.tex` 不一致时按 `.tex`/原 PDF 同步。
 
+## 批量校对（整年，多子任务）
+
+整年多地区可拆给子任务并行，但共享文件必须由主会话统一维护（详见 `规范.md` 第十一节）：
+
+- 子任务只改本卷 `.tex`/`figs`/`figures.*.json`/`.recrop.json`、`JSON/<年>/<年_地区>.json`、
+  `hq_figmap/<年>_<地区>.json`；**不改** `status.json`、`异常记录/<年>.md`、`进度记录.md`、
+  `mapping.json`、总表、`hq_apply_log.json`。
+- 并行 `hq-apply` 必须串行：
+  `flock /tmp/opencode/hq_apply.lock make hq-apply UNIT=<年>/<地区> ARGS=--write`。
+- HQ 自动匹配必须**逐张看对照图**：选项 A–D 顺序、纸带/表格数据、答案图归属尤要核对。
+- 主会话收尾：
+
+```bash
+make proofread-table && make proofread-check
+make hq-plan && make hq-check
+make index && make check-docs
+```
+
+`hq-check` 现已校验 figmap `applied` 条目与 `hq_apply_log.json` 是否一致；`hq-apply` 会自动
+清理被替换图的过时 `.recrop.json` 条目，收尾仍跑 `ocrpipe check-recrop 试卷/<年>/<地区>`。
+
 ## 更新校对进度
 
 编辑 `status.json` 中对应 `"<年>/<地区>"` 条目：

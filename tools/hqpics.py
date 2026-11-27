@@ -895,6 +895,35 @@ def _update_manifest(unit_dir: Path, old_stem: str, new_stem: str, hq_path: Path
         _save(mf, data)
 
 
+def _prune_recrop(unit_dir: Path, old_stem: str) -> int:
+    """HQ 替换后删除 `.recrop.json` 中指向被替换图的过时裁剪条目。
+
+    返回删除的 crop 数（含因此被清空的 entry）。仅处理 target 的 stem 恰为
+    `old_stem` 的 crop；若同一 entry 还有其它仍存在的 crop 则保留该 entry。
+    """
+    rp = unit_dir / ".recrop.json"
+    if not rp.exists():
+        return 0
+    data = _load(rp, {"entries": []})
+    kept_entries, removed = [], 0
+    for e in data.get("entries", []):
+        keep = []
+        for c in e.get("crops", []):
+            if Path(c.get("target", "")).stem == old_stem:
+                removed += 1
+            else:
+                keep.append(c)
+        if keep:
+            e["crops"] = keep
+            kept_entries.append(e)
+        elif e.get("crops"):
+            removed += 1  # entry 被清空，按一次删除计
+    if removed:
+        data["entries"] = kept_entries
+        _save(rp, data)
+    return removed
+
+
 def _has_unrewritten_refs(text: str, old_stem: str, new_stem: str) -> bool:
     """rewrite 后是否仍残留对旧图的未支持引用。
 
@@ -971,6 +1000,7 @@ def cmd_apply(args) -> int:
             else:
                 shutil.copy2(hq_path, new_pdf)
             _update_manifest(unit_dir, old_stem, new_stem, hq_path, w, h)
+            _prune_recrop(unit_dir, old_stem)
             new_rel = f"{_rel(unit_dir)}/figs/{new_stem}.pdf"
             # 同一目标只保留最新一条日志，避免重复 apply 产生重复记录
             log["applied"] = [x for x in log.get("applied", [])
@@ -1028,6 +1058,9 @@ def cmd_check(args) -> int:
         warns.append("HighQualityPic表.md 未刷新（make hq-plan）")
 
     # 匹配草表
+    apply_log = _load(HQ_APPLY_LOG, {"applied": []}).get("applied", [])
+    log_index = {(x.get("year"), x.get("region"), Path(x.get("new", "")).stem): x
+                 for x in apply_log}
     status_ok = {"auto", "review", "unmatched", "apply", "applied"}
     if HQ_FIGMAP_DIR.is_dir():
         for f in sorted(HQ_FIGMAP_DIR.glob("*.json")):
@@ -1042,6 +1075,13 @@ def cmd_check(args) -> int:
                     new = PAPERS / str(d.get("year")) / str(d.get("region")) / "figs" / f"{e['target_stem']}.pdf"
                     if not new.exists():
                         warns.append(f"{key} 已标记 applied 但新图不存在：{new}")
+                    lx = log_index.get((d.get("year"), d.get("region"), e["target_stem"]))
+                    if lx is None:
+                        warns.append(f"{key} 的 applied 条目缺少 apply 日志：{e['target_stem']}")
+                    elif Path(lx.get("hq", "")).name != Path(e.get("hq", "")).name:
+                        warns.append(f"{key} 的 {e['target_stem']} 日志 HQ 与 figmap 不一致")
+                elif e.get("status") == "applied":
+                    warns.append(f"{key} 的 applied 条目缺少 target_stem")
 
     # HQ 重命名清单
     if HQ_ROOT.is_dir():
