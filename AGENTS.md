@@ -74,6 +74,8 @@ make proofread-ocr-plan && make proofread-ocr-batch
 - 逐题核对须覆盖：图片选项/子图**逐张拆分**、图内去图题/标号、正文用 `\ref` 自动引用且前后留空格；
   行内/行间统一 `\frac`；单位一律 PhyUnit（缺宏在外部项目新增）；答案与公式编号一一对应；
   题目/答案/解析图齐全。详见 `交叉校对/规范.md` 第五节 3.1。
+- **缺详解先查朱/刘答案册** `merged.md` 是否含【解析】：有则据以补全（校正 OCR，不臆造），
+  全源均无才写占位并登记；补全后同步更新异常记录与“制作说明”的占位题数（规范 3.3）。
 - 确认平台 JSON 有误时可修改 `JSON/<年>/<年_地区>.json`，但须同步 `.tex`、在异常记录写明依据，
   并重跑 `check_meta.py`/`make check`。
 - **无源卷也须自检**：无天利/朱/刘源的卷，用本仓库 `材料处理/`、`OriginPDF/`、JSON 按同一标准
@@ -95,6 +97,7 @@ make proofread-ocr-plan && make proofread-ocr-batch
   `python3 tools/figsize_check.py 试卷/<年>/<地区>`。旧图备份到 `figs/.ocr_before/`，
   尺寸取 HQ PDF 物理尺寸，并同步 `figures.manifest.json`/`figures.map.json`。
   不能替换的图片命令、复杂版面或 HQ 缺图，记入 `异常记录/<年>.md`。
+  HQ 图除形状外还须核对**数值、单位、极性、开关/接线柱标号**；与源图不符者保留原图。
   `hq-apply` 会自动清理被替换图的过时 `.recrop.json` 条目；收尾仍须 `make hq-plan`、
   `make hq-check`、`ocrpipe check-recrop`，并逐张确认选项 A–D 顺序、纸带数据与答案图归属。
 

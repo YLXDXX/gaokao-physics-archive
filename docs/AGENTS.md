@@ -55,7 +55,7 @@
   是指向 `../ChoiceQuestion/`、`../PhyUnit/` 的相对软链接；读取可正常进行，修改等同于修改
   外部项目，须经用户明确要求，并同步对方手册/README 与提交。
 
-## 6. 批量交叉校对子任务派发模板（2020 实践）
+## 6. 批量交叉校对子任务派发模板（2020/2005 实践）
 
 整年多卷并行时，主会话派发子任务应在 prompt 中明确：
 
@@ -69,9 +69,12 @@
    `tools/`、`*.sty`、`*.cls`、文档。
 4. **共享日志串行**：必须运行 `hq-apply` 时用
    `flock /tmp/opencode/hq_apply.lock make hq-apply UNIT=<年>/<地区> ARGS=--write`。
-5. **HQ 核对**：`hq-match` 后逐张看 `hq_compare/` 对照图；选项 A–D 顺序、纸带/表格数据、
-   答案图归属必须确认；无法确认的保持 `review`/`unmatched` 并写 note。
-6. **收尾命令**：双版编译、`make check`、`proofread-precheck … ARGS=--strict-refs`、
+5. **详解处理**：**先查朱/刘答案册 `merged.md` 是否含【解析】**；有则据以补全（校正 OCR、
+   `\frac`、单位、公式编号），全源均无才保留占位并登记。不要因为“本仓库材料无解析”就一律占位。
+6. **HQ 核对**：`hq-match` 后逐张看 `hq_compare/` 对照图；选项 A–D 顺序、纸带/表格数据、
+   答案图归属、**数值/单位/极性/开关-接线柱标号**必须确认；与源图不符者保留原图并写 note；
+   无法确认的保持 `review`/`unmatched`。回退某张 HQ 时同时清理日志/残留 PDF。
+7. **收尾命令**：双版编译、`make check`、`proofread-precheck … ARGS=--strict-refs`、
    `figsize_check`、`make hq-check`、`ocrpipe check-recrop`。
-7. **报告格式**：结论与底本、改动清单（题号|字段|原→新|依据）、HQ 替换/跳过、旧异常结论、
+8. **报告格式**：结论与底本、改动清单（题号|字段|原→新|依据）、HQ 替换/跳过、旧异常结论、
    建议新增异常行（六列）、实际验证结果。子任务不改共享记录，由主会话汇总落表。

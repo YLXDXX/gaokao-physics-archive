@@ -895,6 +895,37 @@ def _update_manifest(unit_dir: Path, old_stem: str, new_stem: str, hq_path: Path
         _save(mf, data)
 
 
+def _apply_log_consistency(figmap_units: dict[str, dict], log_entries: list[dict]) -> list[str]:
+    """校验 figmap `applied` 条目与 `hq_apply_log.json` 双向一致。
+
+    - figmap applied 必须有对应日志，且 HQ 文件名一致；
+    - 有 figmap 的卷，日志条目必须有对应 applied 条目（否则可能已回退/残留）。
+    """
+    warns: list[str] = []
+    log_index = {(x.get("year"), x.get("region"), Path(x.get("new", "")).stem): x
+                 for x in log_entries}
+    applied = {}
+    for key, d in figmap_units.items():
+        for e in d.get("entries", []):
+            if e.get("status") != "applied":
+                continue
+            if e.get("target_stem"):
+                applied[(d.get("year"), d.get("region"), e["target_stem"])] = e
+            else:
+                warns.append(f"{key} 的 applied 条目缺少 target_stem")
+    for k, e in applied.items():
+        lx = log_index.get(k)
+        if lx is None:
+            warns.append(f"{k[0]}_{k[1]} 的 applied 条目缺少 apply 日志：{k[2]}")
+        elif Path(lx.get("hq", "")).name != Path(e.get("hq", "")).name:
+            warns.append(f"{k[0]}_{k[1]} 的 {k[2]} 日志 HQ 与 figmap 不一致")
+    fm_units = {(d.get("year"), d.get("region")) for d in figmap_units.values()}
+    for k in log_index:
+        if (k[0], k[1]) in fm_units and k not in applied:
+            warns.append(f"{k[0]}_{k[1]} 的 apply 日志无对应 applied 条目（可能已回退/残留）：{k[2]}")
+    return warns
+
+
 def _prune_recrop(unit_dir: Path, old_stem: str) -> int:
     """HQ 替换后删除 `.recrop.json` 中指向被替换图的过时裁剪条目。
 
@@ -1059,13 +1090,13 @@ def cmd_check(args) -> int:
 
     # 匹配草表
     apply_log = _load(HQ_APPLY_LOG, {"applied": []}).get("applied", [])
-    log_index = {(x.get("year"), x.get("region"), Path(x.get("new", "")).stem): x
-                 for x in apply_log}
     status_ok = {"auto", "review", "unmatched", "apply", "applied"}
+    figmap_units: dict[str, dict] = {}
     if HQ_FIGMAP_DIR.is_dir():
         for f in sorted(HQ_FIGMAP_DIR.glob("*.json")):
             d = _load(f, {})
             key = f.stem
+            figmap_units[key] = d
             for e in d.get("entries", []):
                 if e.get("status") not in status_ok:
                     warns.append(f"{key} 的 figmap 状态非法：{e.get('status')!r}")
@@ -1075,13 +1106,7 @@ def cmd_check(args) -> int:
                     new = PAPERS / str(d.get("year")) / str(d.get("region")) / "figs" / f"{e['target_stem']}.pdf"
                     if not new.exists():
                         warns.append(f"{key} 已标记 applied 但新图不存在：{new}")
-                    lx = log_index.get((d.get("year"), d.get("region"), e["target_stem"]))
-                    if lx is None:
-                        warns.append(f"{key} 的 applied 条目缺少 apply 日志：{e['target_stem']}")
-                    elif Path(lx.get("hq", "")).name != Path(e.get("hq", "")).name:
-                        warns.append(f"{key} 的 {e['target_stem']} 日志 HQ 与 figmap 不一致")
-                elif e.get("status") == "applied":
-                    warns.append(f"{key} 的 applied 条目缺少 target_stem")
+    warns.extend(_apply_log_consistency(figmap_units, apply_log))
 
     # HQ 重命名清单
     if HQ_ROOT.is_dir():

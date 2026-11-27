@@ -121,6 +121,40 @@ class TestRewrite(unittest.TestCase):
         self.assertIn("wA=4.00cm", out)
 
 
+class TestApplyLogConsistency(unittest.TestCase):
+    def _figmap(self, status, hq, stem="07"):
+        return {"2020_测试": {"year": 2020, "region": "测试", "entries": [
+            {"status": status, "hq": hq, "target_stem": stem}]}}
+
+    def test_consistent(self):
+        fm = self._figmap("applied", "a/Fm1.pdf")
+        log = [{"year": 2020, "region": "测试", "hq": "a/Fm1.pdf", "new": "x/figs/07.pdf"}]
+        self.assertEqual(h._apply_log_consistency(fm, log), [])
+
+    def test_applied_without_log(self):
+        fm = self._figmap("applied", "a/Fm1.pdf")
+        warns = h._apply_log_consistency(fm, [])
+        self.assertTrue(any("缺少 apply 日志" in w for w in warns))
+
+    def test_hq_mismatch(self):
+        fm = self._figmap("applied", "a/Fm1.pdf")
+        log = [{"year": 2020, "region": "测试", "hq": "a/Fm2.pdf", "new": "x/figs/07.pdf"}]
+        warns = h._apply_log_consistency(fm, log)
+        self.assertTrue(any("HQ 与 figmap 不一致" in w for w in warns))
+
+    def test_log_without_applied(self):
+        fm = self._figmap("review", "a/Fm1.pdf")
+        log = [{"year": 2020, "region": "测试", "hq": "a/Fm1.pdf", "new": "x/figs/07.pdf"}]
+        warns = h._apply_log_consistency(fm, log)
+        self.assertTrue(any("可能已回退/残留" in w for w in warns))
+
+    def test_applied_missing_target_stem(self):
+        fm = {"k": {"year": 2020, "region": "测试", "entries": [
+            {"status": "applied", "hq": "a/Fm1.pdf"}]}}
+        warns = h._apply_log_consistency(fm, [])
+        self.assertTrue(any("缺少 target_stem" in w for w in warns))
+
+
 class TestPruneRecrop(unittest.TestCase):
     def test_prunes_only_replaced_stem_and_keeps_siblings(self):
         with tempfile.TemporaryDirectory() as tmp:

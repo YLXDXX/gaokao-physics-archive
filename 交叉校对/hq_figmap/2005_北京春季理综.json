@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "year": 2005,
+  "region": "北京春季理综",
+  "generated": "2026-11-27",
+  "entries": [
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm10.pdf",
+      "hq_stem": "2005_北京春季理综_Fm10",
+      "page": 0,
+      "fm": 10,
+      "hq_w_cm": 6.98,
+      "hq_h_cm": 4.41,
+      "target": "试卷/2005/北京春季理综/figs/22c.png",
+      "target_stem": "22c",
+      "score": 0.139,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.84
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm11.pdf",
+      "hq_stem": "2005_北京春季理综_Fm11",
+      "page": 0,
+      "fm": 11,
+      "hq_w_cm": 6.98,
+      "hq_h_cm": 4.41,
+      "target": "试卷/2005/北京春季理综/figs/22d.png",
+      "target_stem": "22d",
+      "score": 0.22,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.84
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm12.pdf",
+      "hq_stem": "2005_北京春季理综_Fm12",
+      "page": 0,
+      "fm": 12,
+      "hq_w_cm": 4.83,
+      "hq_h_cm": 2.68,
+      "target": "试卷/2005/北京春季理综/figs/23.png",
+      "target_stem": "23",
+      "score": 0.49,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm17.pdf",
+      "hq_stem": "2005_北京春季理综_Fm17",
+      "page": 1,
+      "fm": 17,
+      "hq_w_cm": 3.46,
+      "hq_h_cm": 5.75,
+      "target": "试卷/2005/北京春季理综/figs/25.png",
+      "target_stem": "25",
+      "score": 0.348,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm5.pdf",
+      "hq_stem": "2005_北京春季理综_Fm5",
+      "page": 0,
+      "fm": 5,
+      "hq_w_cm": 6.14,
+      "hq_h_cm": 2.75,
+      "target": "试卷/2005/北京春季理综/figs/19.png",
+      "target_stem": "19",
+      "score": 0.374,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm6.pdf",
+      "hq_stem": "2005_北京春季理综_Fm6",
+      "page": 0,
+      "fm": 6,
+      "hq_w_cm": 1.23,
+      "hq_h_cm": 2.22,
+      "target": "试卷/2005/北京春季理综/figs/20.png",
+      "target_stem": "20",
+      "score": 0.597,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm7.pdf",
+      "hq_stem": "2005_北京春季理综_Fm7",
+      "page": 0,
+      "fm": 7,
+      "hq_w_cm": 6.95,
+      "hq_h_cm": 2.4,
+      "target": "试卷/2005/北京春季理综/figs/21.png",
+      "target_stem": "21",
+      "score": 0.119,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm8.pdf",
+      "hq_stem": "2005_北京春季理综_Fm8",
+      "page": 0,
+      "fm": 8,
+      "hq_w_cm": 2.68,
+      "hq_h_cm": 2.47,
+      "target": "试卷/2005/北京春季理综/figs/22a.png",
+      "target_stem": "22a",
+      "score": 0.291,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.8
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2005/2005_北京春季理综/2005_北京春季理综_Fm9.pdf",
+      "hq_stem": "2005_北京春季理综_Fm9",
+      "page": 0,
+      "fm": 9,
+      "hq_w_cm": 4.09,
+      "hq_h_cm": 4.3,
+      "target": "试卷/2005/北京春季理综/figs/22b.png",
+      "target_stem": "22b",
+      "score": 0.453,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.89
+      ],
+      "note": ""
+    }
+  ]
+}
