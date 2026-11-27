@@ -79,6 +79,10 @@
 规范：[`../交叉校对/规范.md`](../交叉校对/规范.md)；总表：[`../交叉校对/交叉校对表.md`](../交叉校对/交叉校对表.md)。
 
 1. `make proofread-plan`（扫描 `ProofreadPDF/` → `交叉校对/mapping.json`，刷新总表）。
+1b. `make proofread-source-check`：预检天利/朱源**试卷 ↔ 答案**年份/首题是否错配
+   （2025 广东答案册实为 2024 答案）。发现错配时按 `规范.md` 3.4 隔离到
+   `ProofreadPDF/_misfiled/`，OCR 材料移到 `交叉校对/材料/_misfiled/`，改用刘源并登记；
+   不要直接改名冒充对应年份，也不要继续使用错配答案的 OCR。
 2. `make proofread-show UNIT=<年>/<地区>` 确认天利/朱/刘源文件与映射；映射错改
    `交叉校对/overrides.json` 后重跑 `make proofread-plan`。
 3. 以 **天利（2025–2026）> 朱玉亮 > 刘芳 > 本仓库材料** 为优先级逐题核对题干/选项/答案/公式/单位/配图，
@@ -95,9 +99,11 @@
    **无源卷**（状态 `无源`）也须用本仓库 `材料处理/`、`OriginPDF/`、JSON 按同一标准自检，
    尤其逐张核对图片裁切完整性；状态仍记 `无源`，在 note 写“已无源自检”，不得写成已交叉校对。
    若该卷有 `ProofreadPDF/HighQualityPic/` 矢量配图：`make hq-match UNIT=<年>/<地区>` →
-   看 `交叉校对/hq_compare/` → 在 `hq_figmap/<年>_<地区>.json` 标 `status: "apply"`
+   **逐张看** `交叉校对/hq_compare/`（重点：选项 A–D 顺序、数值/单位/极性/开关-接线柱、
+   答案图归属、同卷跨题错配）→ 在 `hq_figmap/<年>_<地区>.json` 标 `status: "apply"`
    （必要时 `crop`）→ `make hq-apply UNIT=<年>/<地区> ARGS=--write`，并按 HQ PDF 尺寸
    同步 `.tex`/`figures.manifest.json`/`figures.map.json`（规范第十节）。
+   HQ 复合图拆成多幅时，不能单幅替换原合图；与源图不符者保留原图并登记。
 4. 更新 `交叉校对/status.json`（`未开始/素材就绪/校对中/已完成/待人工核验/无源`）；
    先处理 `异常记录/<年>.md` 中该卷未闭合条目（**能解决的尽量改到“已解决”**，解决不了的
    保留原状态并写明交叉校对结论）；新冲突/异常记入 `异常记录/<年>.md`（类别取现有枚举，

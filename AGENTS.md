@@ -58,6 +58,7 @@ make -C 试卷/<年>/<地区> check                                # 4 自查（
 
 ```bash
 make proofread-plan                 # 扫描源 PDF + 本仓库 → mapping.json（并刷新总表）
+make proofread-source-check         # 预检天利/朱源试卷↔答案年份/首题错配（已并入 proofread-check）
 make proofread-show UNIT=2024/辽宁   # 查看该卷源文件、状态与未闭合异常
 make proofread-precheck UNIT=2024/辽宁  # 预检：引用风格 + 全卷 check（ARGS=--strict-refs 门禁）
 make proofread-table                # 改完 status.json 后刷新总表
@@ -87,6 +88,9 @@ make proofread-ocr-plan && make proofread-ocr-batch
   `d>5%`/`manual` 条目逐张对照源 PDF；JSON `body` 与 `.tex` 不一致时按 `.tex`/原 PDF 同步
   （只改正文、不动元数据；`check_meta.py` 不查 body）。
 - 映射不一致改 `交叉校对/overrides.json` 后重跑 `make proofread-plan`，不要手改 `mapping.json`。
+- **源答案可能整册错配**（如天利 2025 广东答案实为 2024）：先跑 `make proofread-source-check`；
+  确认后隔离到 `ProofreadPDF/_misfiled/`、OCR 材料移到 `交叉校对/材料/_misfiled/`，改用次优先源，
+  在 `status.json`/异常记录登记；禁止改名冒充对应年份。
 - **多卷同年批量校对**（可派子任务）：子任务只改本卷 `.tex`/`figs`/`JSON`/`hq_figmap`，
   `status.json`、`异常记录/<年>.md`、`进度记录.md`、总表与 `hq_apply_log.json` 由主会话统一维护；
   并行 `hq-apply` 必须串行（`flock /tmp/opencode/hq_apply.lock make hq-apply …`），

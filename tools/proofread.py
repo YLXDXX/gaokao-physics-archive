@@ -29,6 +29,7 @@ import datetime as _dt
 import difflib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -1030,6 +1031,169 @@ def cmd_plan(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+# 源文件成对性检查（试卷/答案年份错配）
+# ---------------------------------------------------------------------------
+_OCR_ROOTS = {
+    "tian": "交叉校对/材料/2025-2026",
+    "zhu": "交叉校对/材料/1978-2024",
+}
+
+
+def extract_source_year(text: str) -> int | None:
+    """返回文本中首个 19xx/20xx 年份，找不到返回 None。"""
+    m = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", text or "")
+    return int(m.group(1)) if m else None
+
+
+def extract_question_years(text: str, limit: int = 10) -> list[int]:
+    """从教师版合订本的题号标记（如 ``（2018·江苏·1）``）提取前若干题年份。"""
+    years = [int(m.group(1)) for m in re.finditer(r"[（(]\s*((?:19|20)\d{2})\s*[·•]", text or "")]
+    return years[:limit]
+
+
+def extract_question_year(text: str) -> int | None:
+    years = extract_question_years(text, limit=1)
+    return years[0] if years else None
+
+
+def classify_combined_source(file_year: int, text: str) -> tuple[str, str] | None:
+    """判定合订本是否整册年份错配。
+
+    合订本偶有单题题号年份笔误（如 2011 安徽首题印 2001），因此以“前若干题中
+    是否出现文件年份”为准；只有整册都不匹配且同一错误年份重复出现时才报错。
+    """
+    years = extract_question_years(text)
+    if not years or file_year in years:
+        return None
+    from collections import Counter
+    common, count = Counter(years).most_common(1)[0]
+    if count >= 2:
+        return "question-year", f"前 {len(years)} 题标记年份多为 {common}，均非文件名年份 {file_year}"
+    return None
+
+
+def classify_source_pair(file_year: int, paper_text: str, answer_text: str) -> tuple[str, str] | None:
+    """判断一对源文件是否疑似年份错配。
+
+    返回 None 表示未发现异常；否则返回 (kind, detail)，kind 为
+    ``answer-year`` / ``paper-year`` / ``pair-year``。
+    """
+    py = extract_source_year(paper_text)
+    ay = extract_source_year(answer_text)
+    if ay is not None and ay != file_year:
+        return "answer-year", f"答案标题年份 {ay} ≠ 文件名年份 {file_year}"
+    if py is not None and py != file_year:
+        return "paper-year", f"试卷标题年份 {py} ≠ 文件名年份 {file_year}"
+    if py is not None and ay is not None and py != ay:
+        return "pair-year", f"试卷年份 {py} ≠ 答案年份 {ay}"
+    return None
+
+
+def _read_source_head(pdf: Path, ocr_dir: Path | None) -> str:
+    """优先读 OCR merged.md 的标题/开头，再补 pdftotext 前两页。"""
+    parts: list[str] = []
+    if ocr_dir is not None:
+        merged = ocr_dir / "merged.md"
+        if merged.exists():
+            try:
+                parts.append(merged.read_text(encoding="utf-8", errors="ignore")[:6000])
+            except OSError:
+                pass
+    try:
+        out = subprocess.run(
+            ["pdftotext", "-f", "1", "-l", "2", str(pdf), "-"],
+            capture_output=True, text=True, timeout=30,
+        )
+        if out.returncode == 0 and out.stdout:
+            parts.append(out.stdout[:6000])
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return "\n".join(parts)
+
+
+def check_source_pairs(verbose: bool = False) -> list[dict]:
+    """扫描天利/朱源，返回疑似年份错配条目。"""
+    problems: list[dict] = []
+    for source, cfg in SOURCES.items():
+        root = ROOT / cfg["root"]
+        if not root.is_dir():
+            continue
+        ocr_root = ROOT / _OCR_ROOTS.get(source, "")
+        for ydir in sorted(root.iterdir()):
+            if not ydir.is_dir() or not ydir.name.isdigit():
+                continue
+            year = int(ydir.name)
+            for pdf in sorted(ydir.glob("*.pdf")):
+                stem = pdf.stem
+                is_answer = stem.endswith("_答案")
+                base = stem[:-len("_答案")] if is_answer else stem
+                paper = ydir / f"{base}.pdf"
+                ocr_dir = ocr_root / ydir.name / stem if ocr_root.is_dir() else None
+                text = _read_source_head(pdf, ocr_dir)
+                if cfg.get("layout") == "combined":
+                    # 刘源合订本标题页可能写错年份（如 2026 甘肃页眉印 2025），
+                    # 以“前若干题是否出现文件年份”为准，避免单题题号笔误误报。
+                    result = classify_combined_source(year, text)
+                    if result:
+                        kind, detail = result
+                        problems.append({
+                            "source": source, "file": pdf.relative_to(ROOT).as_posix(),
+                            "kind": kind, "detail": detail,
+                        })
+                    elif verbose:
+                        print(f"[OK] {pdf.relative_to(ROOT).as_posix()}")
+                    continue
+                got = extract_source_year(text)
+                if got is not None and got != year:
+                    problems.append({
+                        "source": source, "file": pdf.relative_to(ROOT).as_posix(),
+                        "kind": "file-year",
+                        "detail": f"正文标题年份 {got} ≠ 文件名年份 {year}",
+                    })
+                if is_answer and paper.exists():
+                    paper_text = _read_source_head(
+                        paper,
+                        (ocr_root / ydir.name / base) if ocr_root.is_dir() else None,
+                    )
+                    result = classify_source_pair(year, paper_text, text)
+                    if result:
+                        kind, detail = result
+                        problems.append({
+                            "source": source,
+                            "file": pdf.relative_to(ROOT).as_posix(),
+                            "paper": paper.relative_to(ROOT).as_posix(),
+                            "kind": kind,
+                            "detail": detail,
+                        })
+                elif verbose:
+                    print(f"[OK] {pdf.relative_to(ROOT).as_posix()}")
+    # 去重（同一答案文件可能同时命中 file-year 与 pair-year；保留信息更具体者）
+    seen: set[tuple[str, str]] = set()
+    unique: list[dict] = []
+    for p in problems:
+        key = (p["file"], p["kind"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(p)
+    return unique
+
+
+def cmd_source_check(args) -> int:
+    problems = check_source_pairs(verbose=getattr(args, "verbose", False))
+    if not problems:
+        print("[source-check] 未发现源试卷/答案年份错配（天利/朱分离式 + 刘源首题标记）。")
+        return 0
+    print(f"[source-check] 发现 {len(problems)} 条疑似年份错配：")
+    for p in problems:
+        print(f"  - [{p['kind']}] {p['file']}：{p['detail']}")
+    if getattr(args, "warn", False):
+        print("[source-check] --warn：仅提示，退出码 0。")
+        return 0
+    return 1
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 def main(argv=None) -> int:
@@ -1050,6 +1214,10 @@ def main(argv=None) -> int:
     p_show = sub.add_parser("show", help="查看某卷的源文件对应关系与校对状态")
     p_show.add_argument("unit", help="<年>/<地区>，例如 2024/辽宁")
     p_show.set_defaults(func=cmd_show)
+    p_src = sub.add_parser("source-check", help="检查源试卷/答案是否年份错配")
+    p_src.add_argument("--verbose", action="store_true", help="同时列出正常条目")
+    p_src.add_argument("--warn", action="store_true", help="只提示，不返回失败")
+    p_src.set_defaults(func=cmd_source_check)
     p_tok = sub.add_parser("tokens", help="打印解析出的年份/地区 token（调试）")
     p_tok.set_defaults(func=cmd_tokens)
     args = parser.parse_args(argv)

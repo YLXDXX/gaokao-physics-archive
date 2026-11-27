@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-26",
+  "generated": "2026-11-27",
   "sources": {
     "tian": {
       "root": "ProofreadPDF/2025-2026",
@@ -5571,20 +5571,6 @@
           "normalized": {
             "paper": "2011/2011_江苏.pdf",
             "answer": "2011/2011_江苏_答案.pdf"
-          },
-          "target_name": "江苏"
-        },
-        "liu": {
-          "token": "江苏",
-          "kind": "教师版合订",
-          "confidence": "exact",
-          "note": "",
-          "original": "2011/129号2011年江苏卷物理教师版.pdf",
-          "files": [
-            "2011/2011_江苏.pdf"
-          ],
-          "normalized": {
-            "paper": "2011/2011_江苏.pdf"
           },
           "target_name": "江苏"
         }
@@ -13158,17 +13144,15 @@
       "by_source": {
         "tian": {
           "token": "广东",
-          "kind": "试卷+答案",
+          "kind": "仅试卷",
           "confidence": "exact",
           "note": "",
           "original": "2025/2025_广东.pdf",
           "files": [
-            "2025/2025_广东.pdf",
-            "2025/2025_广东_答案.pdf"
+            "2025/2025_广东.pdf"
           ],
           "normalized": {
-            "paper": "2025/2025_广东.pdf",
-            "answer": "2025/2025_广东_答案.pdf"
+            "paper": "2025/2025_广东.pdf"
           },
           "target_name": "广东"
         },

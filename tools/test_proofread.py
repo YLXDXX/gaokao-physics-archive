@@ -99,3 +99,47 @@ class TestNamingAndTable(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSourcePairCheck(unittest.TestCase):
+    def test_extract_source_year(self):
+        self.assertEqual(p.extract_source_year("2025年普通高中学业水平选择性考试（广东卷）"), 2025)
+        self.assertEqual(p.extract_source_year("答案详解\n2024 年普通高中学业水平选择性考试（广东卷）"), 2024)
+        self.assertIsNone(p.extract_source_year("无年份"))
+
+    def test_answer_year_mismatch(self):
+        result = p.classify_source_pair(2025, "2025年广东卷", "2024年广东卷答案")
+        self.assertIsNotNone(result)
+        self.assertEqual(result[0], "answer-year")
+
+    def test_paper_year_mismatch(self):
+        result = p.classify_source_pair(2025, "2024年广东卷", "2025年广东卷答案")
+        self.assertIsNotNone(result)
+        self.assertEqual(result[0], "paper-year")
+
+    def test_pair_year_mismatch(self):
+        result = p.classify_source_pair(2025, "2024年广东卷", "2023年广东卷答案")
+        self.assertIsNotNone(result)
+        self.assertIn(result[0], ("answer-year", "paper-year"))
+
+    def test_ok(self):
+        self.assertIsNone(p.classify_source_pair(2025, "2025年广东卷", "2025年广东卷答案"))
+
+    def test_missing_year_is_not_error(self):
+        self.assertIsNone(p.classify_source_pair(2025, "某年广东卷", "某年广东卷答案"))
+
+
+class TestCombinedSourceCheck(unittest.TestCase):
+    def test_single_bad_tag_is_ignored(self):
+        text = "（2001·安徽·14）……（2011·安徽·15）……（2011·安徽·16）"
+        self.assertIsNone(p.classify_combined_source(2011, text))
+
+    def test_whole_book_mismatch(self):
+        text = "2018 年普通高等学校招生全国统一考试（江苏卷）\n（2018·江苏·1）……（2018·江苏·2）……（2018·江苏·3）"
+        result = p.classify_combined_source(2011, text)
+        self.assertIsNotNone(result)
+        self.assertEqual(result[0], "question-year")
+
+    def test_title_typo_but_questions_match(self):
+        text = "2025 年甘肃省普通高等学校招生统一考试\n（2026·甘肃·1）……（2026·甘肃·2）"
+        self.assertIsNone(p.classify_combined_source(2026, text))
