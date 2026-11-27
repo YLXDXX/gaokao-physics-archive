@@ -313,6 +313,23 @@ def check(root: Path = ROOT, verbose: bool = True) -> list[str]:
             errs.append(
                 f"异常记录/{year}.md 类别非法：{bad['category']}"
                 f"（{bad['region']} 第 {bad['question']} 题；应为 {ANOM_CATEGORIES}）")
+        # 表格不能被空行截断（否则 Markdown 渲染成两张表，脚本虽仍能读行）
+        table_open = False
+        blank_after_table = False
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                if table_open:
+                    blank_after_table = True
+                continue
+            if line.lstrip().startswith("|"):
+                if blank_after_table:
+                    errs.append(
+                        f"异常记录/{year}.md 表格被空行截断（第 {lineno} 行起）")
+                table_open = True
+                blank_after_table = False
+            else:
+                table_open = False
+                blank_after_table = False
         # 统一结构：制作说明 + 状态分区（待补充→待处理/处理中→待人工核验→已解决，已解决置末）
         heads = [ln.strip()[3:].strip() for ln in p.read_text(encoding="utf-8").splitlines()
                  if ln.startswith("## ")]

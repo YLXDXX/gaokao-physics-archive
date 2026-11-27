@@ -195,3 +195,9 @@ class TestSourceContentCheck(unittest.TestCase):
         self.assertEqual((hit, total, off), (5, 5, 0))
         self.assertEqual("".join(rv), "ABDCA")
         self.assertEqual("".join(sv), "ABDCA")
+
+    def test_parse_inline_answers(self):
+        text = ("1. D【解析】……\n2. D【解析】……\n"
+                "10. AC【解析】……\n11. C【解析】……\n")
+        seq = p._parse_inline_answers(text)
+        self.assertEqual(seq, {1: "D", 2: "D", 10: "AC", 11: "C"})

@@ -150,3 +150,19 @@ class TestAnomalyCategoryAndStatus(unittest.TestCase):
             self._write_status(root, "已完成")
             errs = gen_index.check(root, verbose=False)
             self.assertTrue(any("已完成" in e and "未闭合条目" in e for e in errs))
+
+
+class TestAnomalyTableContinuity(unittest.TestCase):
+    def test_table_split_by_blank_line_is_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _make_repo(root)
+            (root / "异常记录" / "2020.md").write_text(
+                "# 异常记录 · 2020 年\n\n"
+                "| 地区 | 题号 | 类别 | 问题 | 处理建议 | 状态 |\n"
+                "| :--- | :--- | :--- | :--- | :--- | :--- |\n"
+                "| 测试 | 1 | 公式 | 示例一 | 已改 | 已解决 |\n\n"
+                "| 测试 | 2 | 文字 | 示例二 | 已改 | 已解决 |\n",
+                encoding="utf-8")
+            errs = gen_index.check(root, verbose=False)
+            self.assertTrue(any("表格被空行截断" in e for e in errs))

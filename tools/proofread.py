@@ -1369,6 +1369,38 @@ def _source_answer_text(text: str) -> str:
     return text[m.start():m.start() + 4000]
 
 
+def _parse_inline_answers(text: str) -> dict[int, str]:
+    """解析朱源答案册的逐题格式，如 ``1. D【解析】`` / ``10. AC【解析】``。
+
+    部分答案册没有“答案速查”，只有逐题解析；此时仅靠答案速查会静默跳过
+    （2024 江苏即因此漏检整题错误）。优先取题号行首的答案字母。
+    """
+    seq: dict[int, str] = {}
+    for m in re.finditer(r"(?m)^\s*(\d+)\s*[.．、]\s*([A-D]{1,4})\s*(?=【|$|\s)",
+                         text or ""):
+        n = int(m.group(1))
+        if 1 <= n <= 40 and n not in seq:
+            seq[n] = m.group(2)
+    return seq
+
+
+def _repo_duplicate_numbers(year: int, region: str) -> set[int]:
+    """JSON 中同号题（合并题）的题号集合；此类题号不适合直接按序号比答案。"""
+    path = ROOT / "JSON" / str(year) / f"{year}_{region}.json"
+    if not path.exists():
+        return set()
+    try:
+        items = json.loads(path.read_text(encoding="utf-8")).get("items", [])
+    except (OSError, json.JSONDecodeError):
+        return set()
+    counts: dict[int, int] = {}
+    for item in items:
+        num = item.get("number")
+        if isinstance(num, int):
+            counts[num] = counts.get(num, 0) + 1
+    return {n for n, c in counts.items() if c > 1}
+
+
 def _repo_choice_answers(year: int, region: str) -> dict[int, str]:
     tex = PAPERS / str(year) / region / f"{region}.tex"
     if not tex.exists():
@@ -1486,13 +1518,26 @@ def check_source_content(source_filter: str | None = None,
                     })
             # 3) 答案速查 vs 本仓库选择题答案（仅对“试卷+答案”分离源比较；
             #    合订本整册含解析，抽“答案速查”易误判，改为人工核对）
-            if answers:
-                key_text = _source_answer_text("\n".join(answers))
+            if answers and not _repo_duplicate_numbers(year, region):
+                full_answer_text = "\n".join(answers)
+                key_text = _source_answer_text(full_answer_text)
                 src_key = _parse_key_text(key_text)
+                if len(src_key) < 3:
+                    # 无“答案速查”的朱源答案册：退回逐题行首答案
+                    src_key = _parse_inline_answers(full_answer_text)
                 repo_key = _repo_choice_answers(year, region)
                 match = _best_key_match(repo_key, src_key)
                 if match:
                     hit, total, off, rv, sv = match
+                    if total < 3 and len(repo_key) >= 5:
+                        problems.append({
+                            "source": source, "year": year, "region": region,
+                            "file": answer_file or files[0],
+                            "kind": "key-unparsed",
+                            "detail": (f"答案册仅解析出 {total} 条选择答案（仓库有 {len(repo_key)} 条），"
+                                       "未能校验答案一致性，请人工抽题核对"),
+                        })
+                        continue
                     # 源答案速查若只有一个字母（OCR/版式误抽），不作为判断依据
                     if len(set(sv)) < 2:
                         continue
@@ -1504,6 +1549,15 @@ def check_source_content(source_filter: str | None = None,
                             "detail": (f"答案速查与仓库选择答案仅 {hit}/{total} 一致"
                                        f"（仓库 {''.join(rv)} / 源 {''.join(sv)}，偏移 {off}）"),
                         })
+                elif len(repo_key) >= 5:
+                    # 答案册与仓库都应有答案却无法比较：明确提示，避免“静默通过”
+                    problems.append({
+                        "source": source, "year": year, "region": region,
+                        "file": answer_file or files[0],
+                        "kind": "key-unparsed",
+                        "detail": (f"答案册未解析出答案速查/逐题答案（仓库有 {len(repo_key)} 个选择答案），"
+                                   "未能校验答案一致性，请人工抽题核对"),
+                    })
     # 去重
     seen: set[tuple[str, str, str]] = set()
     unique: list[dict] = []
