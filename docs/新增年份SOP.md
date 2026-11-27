@@ -80,9 +80,9 @@
 
 1. `make proofread-plan`（扫描 `ProofreadPDF/` → `交叉校对/mapping.json`，刷新总表）。
 1b. `make proofread-source-check`：预检天利/朱源**试卷 ↔ 答案**年份/首题是否错配
-   （2025 广东答案册实为 2024 答案）。发现错配时按 `规范.md` 3.4 隔离到
-   `ProofreadPDF/_misfiled/`，OCR 材料移到 `交叉校对/材料/_misfiled/`，改用刘源并登记；
-   不要直接改名冒充对应年份，也不要继续使用错配答案的 OCR。
+   （2025 广东答案册为 2024+2025 合订，“赠2”才是 2025）。纯错配按 `规范.md` 3.4 隔离到
+   `ProofreadPDF/_misfiled/`，OCR 材料移到 `交叉校对/材料/_misfiled/`，改用次优先源并登记；
+   合订本则定位当年“赠N”部分使用，不要直接改名冒充对应年份。
 2. `make proofread-show UNIT=<年>/<地区>` 确认天利/朱/刘源文件与映射；映射错改
    `交叉校对/overrides.json` 后重跑 `make proofread-plan`。
 3. 以 **天利（2025–2026）> 朱玉亮 > 刘芳 > 本仓库材料** 为优先级逐题核对题干/选项/答案/公式/单位/配图，

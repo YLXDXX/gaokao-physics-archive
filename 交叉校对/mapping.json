@@ -13144,15 +13144,17 @@
       "by_source": {
         "tian": {
           "token": "广东",
-          "kind": "仅试卷",
+          "kind": "试卷+答案",
           "confidence": "exact",
           "note": "",
           "original": "2025/2025_广东.pdf",
           "files": [
-            "2025/2025_广东.pdf"
+            "2025/2025_广东.pdf",
+            "2025/2025_广东_答案.pdf"
           ],
           "normalized": {
-            "paper": "2025/2025_广东.pdf"
+            "paper": "2025/2025_广东.pdf",
+            "answer": "2025/2025_广东_答案.pdf"
           },
           "target_name": "广东"
         },

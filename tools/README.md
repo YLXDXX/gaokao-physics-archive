@@ -40,7 +40,7 @@
 | `proofread.py rename` | 源树内就地规范化重命名（`<年>_<地区>.pdf` / `_答案.pdf`；默认预览，`--apply` 执行，`--revert` 回滚），原文件名写入 `rename_manifest.json`（可回滚、幂等） | `make proofread-rename-apply` / `proofread-rename-revert` |
 | `proofread.py table` | 由 `mapping.json` + `status.json` 生成 `交叉校对/交叉校对表.md`（按年份分组；含“无源可校”“源有而我无”清单） | `make proofread-table` |
 | `proofread.py check` | 校验 mapping↔试卷、源文件存在、status 取值/键、总表是否最新；并调用 `source-check` | `make proofread-check` |
-| `proofread.py source-check` | 扫描天利/朱分离式源，比较**文件名年份、试卷首年份、答案首年份**，检出答案册/试卷年份错配（如 2025 广东答案实为 2024）；`--warn` 只提示，`--verbose` 列出正常项 | `make proofread-source-check` |
+| `proofread.py source-check` | 扫描天利/朱分离式源，比较**文件名年份、试卷首年份、答案首年份**，检出答案册/试卷年份错配（如 2025 广东答案册为 2024+2025 合订，需定位“赠2”2025 部分；含“赠N 本年”的合订本不误报）；`--warn` 只提示，`--verbose` 列出正常项 | `make proofread-source-check` |
 | `proofread.py show` | 查看某卷对应天利/朱/刘源文件、置信度、备注、校对状态、源 JSON 路径，以及 `异常记录/<年>.md` 中该卷未闭合/已解决条目 | `make proofread-show UNIT=2024/辽宁` |
 | `proofread.py tokens` | 打印源文件名解析出的年份/地区 token（调试别名） | `python3 tools/proofread.py tokens` |
 | `make proofread-precheck` | 交叉校对预检：`proofread-show` + `check_review.py --ref-audit`（`\ref` 间距、手写图号）+ 全卷 `make check`；`ARGS=--strict-refs` 作完成前门禁 | `make proofread-precheck UNIT=2024/辽宁` |

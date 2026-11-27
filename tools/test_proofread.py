@@ -143,3 +143,15 @@ class TestCombinedSourceCheck(unittest.TestCase):
     def test_title_typo_but_questions_match(self):
         text = "2025 年甘肃省普通高等学校招生统一考试\n（2026·甘肃·1）……（2026·甘肃·2）"
         self.assertIsNone(p.classify_combined_source(2026, text))
+
+
+class TestSupplementBooklet(unittest.TestCase):
+    def test_previous_year_plus_supplement_is_ok(self):
+        answer = "2024 年广东卷答案……\n赠2 2025年普通高中学业水平选择性考试（广东卷）"
+        self.assertIsNone(p.classify_source_pair(2025, "2025年广东卷", answer))
+
+    def test_previous_year_only_is_error(self):
+        answer = "2024 年广东卷答案……"
+        result = p.classify_source_pair(2025, "2025年广东卷", answer)
+        self.assertIsNotNone(result)
+        self.assertEqual(result[0], "answer-year")

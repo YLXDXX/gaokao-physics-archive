@@ -88,8 +88,8 @@ make proofread-ocr-plan && make proofread-ocr-batch
   `d>5%`/`manual` 条目逐张对照源 PDF；JSON `body` 与 `.tex` 不一致时按 `.tex`/原 PDF 同步
   （只改正文、不动元数据；`check_meta.py` 不查 body）。
 - 映射不一致改 `交叉校对/overrides.json` 后重跑 `make proofread-plan`，不要手改 `mapping.json`。
-- **源答案可能整册错配**（如天利 2025 广东答案实为 2024）：先跑 `make proofread-source-check`；
-  确认后隔离到 `ProofreadPDF/_misfiled/`、OCR 材料移到 `交叉校对/材料/_misfiled/`，改用次优先源，
+- **源答案可能整册错配或为“上年 + 赠N 本年”合订**（如天利 2025 广东答案册含 2024 与 2025 赠2）：先跑 `make proofread-source-check`；
+  纯错配确认后隔离到 `ProofreadPDF/_misfiled/`、OCR 材料移到 `交叉校对/材料/_misfiled/`，改用次优先源；合订本则定位当年“赠N”部分核对，
   在 `status.json`/异常记录登记；禁止改名冒充对应年份。
 - **多卷同年批量校对**（可派子任务）：子任务只改本卷 `.tex`/`figs`/`JSON`/`hq_figmap`，
   `status.json`、`异常记录/<年>.md`、`进度记录.md`、总表与 `hq_apply_log.json` 由主会话统一维护；

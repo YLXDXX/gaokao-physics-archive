@@ -1072,16 +1072,28 @@ def classify_combined_source(file_year: int, text: str) -> tuple[str, str] | Non
     return None
 
 
+def _answer_has_supplement(text: str, year: int) -> bool:
+    """答案册是否含“赠N YYYY年……”的当年补充答案（如 2025 广东赠2）。"""
+    return bool(re.search(rf"赠\s*[0-9]*\s*{year}\s*年", text or ""))
+
+
 def classify_source_pair(file_year: int, paper_text: str, answer_text: str) -> tuple[str, str] | None:
     """判断一对源文件是否疑似年份错配。
 
     返回 None 表示未发现异常；否则返回 (kind, detail)，kind 为
     ``answer-year`` / ``paper-year`` / ``pair-year``。
+
+    兼容“上一年答案 + 赠N 本年答案”的合订本：答案首个年份是上一年，但文本中
+    含 ``赠N <file_year> 年`` 时视为合订本，不报错；此时只再核试卷年份。
     """
     py = extract_source_year(paper_text)
     ay = extract_source_year(answer_text)
     if ay is not None and ay != file_year:
-        return "answer-year", f"答案标题年份 {ay} ≠ 文件名年份 {file_year}"
+        if not _answer_has_supplement(answer_text, file_year):
+            return "answer-year", f"答案标题年份 {ay} ≠ 文件名年份 {file_year}"
+        if py is not None and py != file_year:
+            return "paper-year", f"试卷标题年份 {py} ≠ 文件名年份 {file_year}"
+        return None
     if py is not None and py != file_year:
         return "paper-year", f"试卷标题年份 {py} ≠ 文件名年份 {file_year}"
     if py is not None and ay is not None and py != ay:
