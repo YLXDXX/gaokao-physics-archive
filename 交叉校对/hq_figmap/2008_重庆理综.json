@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "year": 2008,
+  "region": "重庆理综",
+  "generated": "2026-11-28",
+  "entries": [
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm9.pdf",
+      "hq_stem": "2008_重庆理综_Fm9",
+      "page": 0,
+      "fm": 9,
+      "hq_w_cm": 3.28,
+      "hq_h_cm": 2.96,
+      "target": "试卷/2008/重庆理综/figs/21a.png",
+      "target_stem": "21a",
+      "score": 0.138,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.876
+      ],
+      "note": "Q21 图甲原理图；裁去图内“甲”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm10.pdf",
+      "hq_stem": "2008_重庆理综_Fm10",
+      "page": 0,
+      "fm": 10,
+      "hq_w_cm": 4.3,
+      "hq_h_cm": 3.28,
+      "target": "试卷/2008/重庆理综/figs/21b.png",
+      "target_stem": "21b",
+      "score": 0.27,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.907
+      ],
+      "note": "Q21 图乙 Q-t 图像；裁去图内“乙”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm11.pdf",
+      "hq_stem": "2008_重庆理综_Fm11",
+      "page": 0,
+      "fm": 11,
+      "hq_w_cm": 4.34,
+      "hq_h_cm": 3.32,
+      "target": "试卷/2008/重庆理综/figs/21c.png",
+      "target_stem": "21c",
+      "score": 0.216,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.889
+      ],
+      "note": "Q21 图丙 E-t 图像（曲线①②）；裁去图内“丙”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm12.pdf",
+      "hq_stem": "2008_重庆理综_Fm12",
+      "page": 0,
+      "fm": 12,
+      "hq_w_cm": 4.34,
+      "hq_h_cm": 3.32,
+      "target": "试卷/2008/重庆理综/figs/21d.png",
+      "target_stem": "21d",
+      "score": 0.121,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.889
+      ],
+      "note": "Q21 图丁 v-t 图像（曲线③④）；裁去图内“丁”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm13.pdf",
+      "hq_stem": "2008_重庆理综_Fm13",
+      "page": 0,
+      "fm": 13,
+      "hq_w_cm": 5.36,
+      "hq_h_cm": 4.02,
+      "target": "试卷/2008/重庆理综/figs/22a1.png",
+      "target_stem": "22a1",
+      "score": 0.34,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.915
+      ],
+      "note": "Q22(1) 图甲实验装置；裁去图内“甲”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm14.pdf",
+      "hq_stem": "2008_重庆理综_Fm14",
+      "page": 0,
+      "fm": 14,
+      "hq_w_cm": 7.3,
+      "hq_h_cm": 4.69,
+      "target": "试卷/2008/重庆理综/figs/22a2.png",
+      "target_stem": "22a2",
+      "score": 0.175,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.932
+      ],
+      "note": "Q22(1) 图乙 A/B/C 纸带；裁去图内“乙”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm15.pdf",
+      "hq_stem": "2008_重庆理综_Fm15",
+      "page": 0,
+      "fm": 15,
+      "hq_w_cm": 3.42,
+      "hq_h_cm": 4.55,
+      "target": "试卷/2008/重庆理综/figs/22b1.png",
+      "target_stem": "22b1",
+      "score": 0.408,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.922
+      ],
+      "note": "Q22(2) 图丙电路；裁去图内“丙”标号"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm16.pdf",
+      "hq_stem": "2008_重庆理综_Fm16",
+      "page": 0,
+      "fm": 16,
+      "hq_w_cm": 9.28,
+      "hq_h_cm": 7.3,
+      "target": "试卷/2008/重庆理综/figs/22b2.png",
+      "target_stem": "22b2",
+      "score": 0.314,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.95
+      ],
+      "note": "Q22(2) 图丁 电阻率-浓度曲线；裁去图内“丁”标号，保留坐标轴“浓度/%”"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm21.pdf",
+      "hq_stem": "2008_重庆理综_Fm21",
+      "page": 1,
+      "fm": 21,
+      "hq_w_cm": 4.76,
+      "hq_h_cm": 1.9,
+      "target": "试卷/2008/重庆理综/figs/23.png",
+      "target_stem": "23",
+      "score": 0.124,
+      "status": "applied",
+      "crop": null,
+      "note": "Q23 滑板受力图，与题干/刘源一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm22.pdf",
+      "hq_stem": "2008_重庆理综_Fm22",
+      "page": 1,
+      "fm": 22,
+      "hq_w_cm": 2.61,
+      "hq_h_cm": 4.09,
+      "target": "试卷/2008/重庆理综/figs/24.png",
+      "target_stem": "24",
+      "score": 0.33,
+      "status": "applied",
+      "crop": null,
+      "note": "Q24 圆筒/弹簧/滑块图，2L、L 标注一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm23.pdf",
+      "hq_stem": "2008_重庆理综_Fm23",
+      "page": 1,
+      "fm": 23,
+      "hq_w_cm": 7.76,
+      "hq_h_cm": 4.48,
+      "target": "试卷/2008/重庆理综/figs/25.png",
+      "target_stem": "25",
+      "score": 0.409,
+      "status": "applied",
+      "crop": null,
+      "note": "Q25 质谱仪，C/M/N/θ/d/O/α/H/D 标注一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm5.pdf",
+      "hq_stem": "2008_重庆理综_Fm5",
+      "page": 0,
+      "fm": 5,
+      "hq_w_cm": 5.68,
+      "hq_h_cm": 4.37,
+      "target": "试卷/2008/重庆理综/figs/15.png",
+      "target_stem": "15",
+      "score": 0.278,
+      "status": "applied",
+      "crop": null,
+      "note": "Q15 转向灯电路，E(6V 1Ω)/L(6V 1.2W)/L1、L2(6V 16W) 一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm6.pdf",
+      "hq_stem": "2008_重庆理综_Fm6",
+      "page": 0,
+      "fm": 6,
+      "hq_w_cm": 3.95,
+      "hq_h_cm": 2.79,
+      "target": "试卷/2008/重庆理综/figs/18.png",
+      "target_stem": "18",
+      "score": 0.434,
+      "status": "applied",
+      "crop": null,
+      "note": "Q18 条形磁铁与矩形线圈，A/B 标注一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm7.pdf",
+      "hq_stem": "2008_重庆理综_Fm7",
+      "page": 0,
+      "fm": 7,
+      "hq_w_cm": 3.21,
+      "hq_h_cm": 4.41,
+      "target": "试卷/2008/重庆理综/figs/19.png",
+      "target_stem": "19",
+      "score": 0.296,
+      "status": "applied",
+      "crop": null,
+      "note": "Q19 四分之一圆柱棱镜，E/F/G/H、E1/F1/G1/H1、O/M/N 标注一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综/2008_重庆理综_Fm8.pdf",
+      "hq_stem": "2008_重庆理综_Fm8",
+      "page": 0,
+      "fm": 8,
+      "hq_w_cm": 3.63,
+      "hq_h_cm": 3.49,
+      "target": "试卷/2008/重庆理综/figs/20.png",
+      "target_stem": "20",
+      "score": 0.187,
+      "status": "applied",
+      "crop": null,
+      "note": "Q20 地震仪 P/H 与震源，标注一致"
+    },
+    {
+      "kind": "answer",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综_答案/2008_重庆理综_答案_Fm2.pdf",
+      "hq_stem": "2008_重庆理综_答案_Fm2",
+      "page": 0,
+      "fm": 2,
+      "hq_w_cm": 2.89,
+      "hq_h_cm": 2.4,
+      "target": "试卷/2008/重庆理综/figs/23_an.png",
+      "target_stem": "23_an",
+      "score": 0.398,
+      "status": "applied",
+      "crop": null,
+      "note": "Q23(1) 受力分析图，F/F_N/mg/θ 一致"
+    },
+    {
+      "kind": "answer",
+      "hq": "ProofreadPDF/HighQualityPic/2008/2008_重庆理综_答案/2008_重庆理综_答案_Fm3.pdf",
+      "hq_stem": "2008_重庆理综_答案_Fm3",
+      "page": 0,
+      "fm": 3,
+      "hq_w_cm": 1.83,
+      "hq_h_cm": 3.63,
+      "target": "试卷/2008/重庆理综/figs/24_an.png",
+      "target_stem": "24_an",
+      "score": 0.706,
+      "status": "applied",
+      "crop": null,
+      "note": "Q24(3) 受力分析图，F_N/F_ER/2mg 一致"
+    }
+  ],
+  "unmatched_figs": [
+    {
+      "kind": "question",
+      "target": "试卷/2008/重庆理综/figs/21.png",
+      "note": "旧合图，正文已改用 21a–d，未被引用"
+    },
+    {
+      "kind": "question",
+      "target": "试卷/2008/重庆理综/figs/22a.png",
+      "note": "旧合图，正文已改用 22a1/22a2，未被引用"
+    },
+    {
+      "kind": "question",
+      "target": "试卷/2008/重庆理综/figs/22b.png",
+      "note": "旧合图，正文已改用 22b1/22b2，未被引用"
+    }
+  ]
+}
