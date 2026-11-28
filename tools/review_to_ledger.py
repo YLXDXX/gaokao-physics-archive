@@ -42,12 +42,19 @@ from typing import Dict, List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 ANOM_DIR = ROOT / "异常记录"
 
-try:  # 复用 gen_index 的枚举（作为模块导入时）
-    from tools.gen_index import ANOM_CATEGORIES, ANOM_OK
+if str(ROOT) not in sys.path:  # 直接运行 tools/*.py 时也能导入 tools 包
+    sys.path.insert(0, str(ROOT))
+
+try:  # 复用 gen_index 的枚举与类别校验（允许 "文字/公式" 组合）
+    from tools.gen_index import ANOM_CATEGORIES, ANOM_OK, _category_valid
 except Exception:  # 直接运行时的回退
     ANOM_CATEGORIES = ["缺题", "缺图", "缺详解", "详解", "来源", "公式", "单位", "文字",
-                       "答案", "元数据", "图片编号", "复合图", "理综", "回忆版",
+                       "答案", "元数据", "图片编号", "图片尺寸", "复合图", "理综", "回忆版",
                        "平台数据", "其它"]
+
+    def _category_valid(category: str) -> bool:
+        return all(part in ANOM_CATEGORIES for part in category.split("/"))
+
     ANOM_OK = {"待处理", "处理中", "已解决", "待人工核验", "待补充"}
 
 HEADER_COLS = ["地区", "题号", "类别", "问题", "处理建议", "状态"]
@@ -239,7 +246,7 @@ def main(argv=None) -> int:
         print("未读到任何条目。")
         return 0
     # 取值校验
-    bad = [e for e in entries if e["category"] not in ANOM_CATEGORIES
+    bad = [e for e in entries if not _category_valid(e["category"])
            or e["status"] not in ANOM_OK or not e["year"]]
     if bad:
         for e in bad:

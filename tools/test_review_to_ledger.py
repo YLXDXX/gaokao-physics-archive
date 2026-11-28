@@ -77,6 +77,12 @@ class TestReviewToLedger(unittest.TestCase):
         self.assertIn("| 上海 | 1 | 缺详解 | 无解析 | 已补写解析 | 已解决 |", new_text)
         self.assertIn("| 北京 | 5 | 复合图 | 四图合一 | 原图呈现 | 待人工核验 |", new_text)
 
+    def test_category_valid(self):
+        # 直接运行时也应接受“图片尺寸”与“文字/公式”组合（2021 实践修复）
+        self.assertTrue(r._category_valid("图片尺寸"))
+        self.assertTrue(r._category_valid("文字/公式"))
+        self.assertFalse(r._category_valid("不存在的类别"))
+
     def test_load_compact_and_bundle(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "r.json"

@@ -452,6 +452,11 @@ def render_year_readme(year: str, facts: dict[str, dict], rows: dict[str, dict])
 def write(root: Path = ROOT, verbose: bool = True) -> None:
     papers = scan_papers(root)
     progress = parse_progress(root / "进度记录.md")
+    total_y = len(papers)
+    total_p = sum(len(v) for v in papers.values())
+    total_q = sum(f["questions"] for v in papers.values() for f in v.values())
+    readme_path = root / "README.md"
+    progress_path = root / "进度记录.md"
     # 年份索引
     for year in sorted(papers):
         content = render_year_readme(year, papers[year], progress.get(year, {}).get("rows", {}))
@@ -459,12 +464,9 @@ def write(root: Path = ROOT, verbose: bool = True) -> None:
         if verbose:
             print(f"[写入] 试卷/{year}/README.md")
     # README 概要块
-    if README.exists():
-        t = README.read_text(encoding="utf-8")
+    if readme_path.exists():
+        t = readme_path.read_text(encoding="utf-8")
         if README_START in t and README_END in t:
-            total_p = sum(len(v) for v in papers.values())
-            total_q = sum(f["questions"] for v in papers.values() for f in v.values())
-            total_y = len(papers)
             overview = parse_overview(root / "进度记录.md")
             block = (f"{README_START}\n"
                      f"- **已完成**：{total_y} 个年份、共 **{total_p} 套**卷、**{total_q} 题**"
@@ -474,12 +476,12 @@ def write(root: Path = ROOT, verbose: bool = True) -> None:
                      f"{README_END}")
             t = re.sub(re.escape(README_START) + r".*?" + re.escape(README_END),
                        block, t, flags=re.S)
-            README.write_text(t, encoding="utf-8")
+            readme_path.write_text(t, encoding="utf-8")
             if verbose:
                 print("[刷新] README.md 进度概要块")
     # 回填题数列
-    if PROGRESS.exists():
-        t = PROGRESS.read_text(encoding="utf-8")
+    if progress_path.exists():
+        t = progress_path.read_text(encoding="utf-8")
         lines = t.splitlines()
         cur = None
         changed = 0
@@ -498,10 +500,27 @@ def write(root: Path = ROOT, verbose: bool = True) -> None:
                     cells[1] = f" {actual} "
                     lines[i] = "|" + "|".join(cells) + "|"
                     changed += 1
-        if changed:
-            PROGRESS.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        # 同步「一、总览 · 已完成」的年份/套数/题数，避免只更新 README 后
+        # check-docs 报“README 概要与进度记录总览不一致”（2021 拆分题号后暴露）。
+        head_pat = re.compile(
+            r"^- \*\*已完成\*\*：\d+ 个年份、共 \*\*\d+ 套\*\*卷、\*\*\d+ 题\*\*", re.M)
+        head_changed = False
+        for i, line in enumerate(lines):
+            m = head_pat.match(line)
+            if m:
+                new_head = (f"- **已完成**：{total_y} 个年份、共 **{total_p} 套**卷、"
+                            f"**{total_q} 题**")
+                if not line.startswith(new_head):
+                    lines[i] = line.replace(m.group(0), new_head, 1)
+                    head_changed = True
+                break
+        if changed or head_changed:
+            progress_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
             if verbose:
-                print(f"[回填] 进度记录.md 题数列 {changed} 处")
+                if changed:
+                    print(f"[回填] 进度记录.md 题数列 {changed} 处")
+                if head_changed:
+                    print("[刷新] 进度记录.md 总览概数")
 
 
 def status_report(root: Path = ROOT) -> str:

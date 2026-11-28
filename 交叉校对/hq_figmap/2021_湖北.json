@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "year": 2021,
+  "region": "湖北",
+  "generated": "2026-11-28",
+  "entries": [
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm10.pdf",
+      "hq_stem": "2021_湖北_Fm10",
+      "page": 0,
+      "fm": 10,
+      "hq_w_cm": 5.29,
+      "hq_h_cm": 2.82,
+      "target": "试卷/2021/湖北/figs/14b.png",
+      "target_stem": "14b",
+      "score": 0.08,
+      "status": "review",
+      "crop": null,
+      "note": "HQ Fm10 实为第11题M、N悬挂小球图，与第14题(b)气缸不符，保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm11.pdf",
+      "hq_stem": "2021_湖北_Fm11",
+      "page": 0,
+      "fm": 11,
+      "hq_w_cm": 3.42,
+      "hq_h_cm": 5.04,
+      "target": "试卷/2021/湖北/figs/12a.png",
+      "target_stem": "12a",
+      "score": 0.377,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.88
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm12.pdf",
+      "hq_stem": "2021_湖北_Fm12",
+      "page": 0,
+      "fm": 12,
+      "hq_w_cm": 5.11,
+      "hq_h_cm": 2.54,
+      "target": "试卷/2021/湖北/figs/12b.png",
+      "target_stem": "12b",
+      "score": 0.087,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.73
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm13.pdf",
+      "hq_stem": "2021_湖北_Fm13",
+      "page": 0,
+      "fm": 13,
+      "hq_w_cm": 3.42,
+      "hq_h_cm": 2.93,
+      "target": "试卷/2021/湖北/figs/13a.png",
+      "target_stem": "13a",
+      "score": 0.175,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.82
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm14.pdf",
+      "hq_stem": "2021_湖北_Fm14",
+      "page": 0,
+      "fm": 14,
+      "hq_w_cm": 1.76,
+      "hq_h_cm": 2.82,
+      "target": "试卷/2021/湖北/figs/09.png",
+      "target_stem": "09",
+      "score": 0.26,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm19.pdf",
+      "hq_stem": "2021_湖北_Fm19",
+      "page": 1,
+      "fm": 19,
+      "hq_w_cm": 6.28,
+      "hq_h_cm": 6.6,
+      "target": "试卷/2021/湖北/figs/13b.png",
+      "target_stem": "13b",
+      "score": 0.605,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.925
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm20.pdf",
+      "hq_stem": "2021_湖北_Fm20",
+      "page": 1,
+      "fm": 20,
+      "hq_w_cm": 6.03,
+      "hq_h_cm": 2.08,
+      "target": "试卷/2021/湖北/figs/14a.png",
+      "target_stem": "14a",
+      "score": 0.023,
+      "status": "review",
+      "crop": null,
+      "note": "HQ Fm20 为第14题(a)(b)(c)三图合排，不能单幅替换，保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm21.pdf",
+      "hq_stem": "2021_湖北_Fm21",
+      "page": 1,
+      "fm": 21,
+      "hq_w_cm": 7.13,
+      "hq_h_cm": 4.3,
+      "target": "试卷/2021/湖北/figs/15.png",
+      "target_stem": "15",
+      "score": 0.647,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm22.pdf",
+      "hq_stem": "2021_湖北_Fm22",
+      "page": 1,
+      "fm": 22,
+      "hq_w_cm": 3.35,
+      "hq_h_cm": 4.9,
+      "target": "试卷/2021/湖北/figs/16b.png",
+      "target_stem": "16b",
+      "score": 0.043,
+      "status": "review",
+      "crop": null,
+      "note": "HQ Fm22 为第16题(a)(b)合图，不能单幅替换，保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm23.pdf",
+      "hq_stem": "2021_湖北_Fm23",
+      "page": 1,
+      "fm": 23,
+      "hq_w_cm": 4.8,
+      "hq_h_cm": 3.91,
+      "target": "试卷/2021/湖北/figs/04b.png",
+      "target_stem": "04b",
+      "score": 0.135,
+      "status": "review",
+      "crop": null,
+      "note": "HQ Fm23 实为第16题(b)U-I图像，与第4题(b)Ek-s图像不符，保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm5.pdf",
+      "hq_stem": "2021_湖北_Fm5",
+      "page": 0,
+      "fm": 5,
+      "hq_w_cm": 3.74,
+      "hq_h_cm": 2.68,
+      "target": "试卷/2021/湖北/figs/04a.png",
+      "target_stem": "04a",
+      "score": 0.126,
+      "status": "applied",
+      "crop": [
+        0,
+        0,
+        1,
+        0.75
+      ],
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm6.pdf",
+      "hq_stem": "2021_湖北_Fm6",
+      "page": 0,
+      "fm": 6,
+      "hq_w_cm": 4.34,
+      "hq_h_cm": 4.16,
+      "target": "试卷/2021/湖北/figs/11.png",
+      "target_stem": "11",
+      "score": 0.117,
+      "status": "review",
+      "crop": null,
+      "note": "HQ Fm6 实为第4题(b)Ek-s图像，与第11题M、N悬挂小球图不符，保留原图"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm7.pdf",
+      "hq_stem": "2021_湖北_Fm7",
+      "page": 0,
+      "fm": 7,
+      "hq_w_cm": 7.23,
+      "hq_h_cm": 4.41,
+      "target": "试卷/2021/湖北/figs/05.png",
+      "target_stem": "05",
+      "score": 0.666,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm8.pdf",
+      "hq_stem": "2021_湖北_Fm8",
+      "page": 0,
+      "fm": 8,
+      "hq_w_cm": 5.33,
+      "hq_h_cm": 3.24,
+      "target": "试卷/2021/湖北/figs/06.png",
+      "target_stem": "06",
+      "score": 0.259,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北/2021_湖北_Fm9.pdf",
+      "hq_stem": "2021_湖北_Fm9",
+      "page": 0,
+      "fm": 9,
+      "hq_w_cm": 5.04,
+      "hq_h_cm": 2.68,
+      "target": "试卷/2021/湖北/figs/10.png",
+      "target_stem": "10",
+      "score": 0.487,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "answer",
+      "hq": "ProofreadPDF/HighQualityPic/2021/2021_湖北_答案/2021_湖北_答案_Fm3.pdf",
+      "hq_stem": "2021_湖北_答案_Fm3",
+      "page": 1,
+      "fm": 3,
+      "hq_w_cm": 6.21,
+      "hq_h_cm": 3.14,
+      "target": "试卷/2021/湖北/figs/14_an1.png",
+      "target_stem": "14_an1",
+      "score": 0.083,
+      "status": "review",
+      "crop": null,
+      "note": "HQ 答案 Fm3 实为第16题U-I解答图，与第14题受力图不符，保留原图"
+    }
+  ],
+  "unmatched_figs": [
+    {
+      "kind": "question",
+      "target": "试卷/2021/湖北/figs/14c.png"
+    },
+    {
+      "kind": "question",
+      "target": "试卷/2021/湖北/figs/16a.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2021/湖北/figs/11_an.svg"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2021/湖北/figs/14_an2.png"
+    }
+  ]
+}

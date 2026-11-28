@@ -166,3 +166,20 @@ class TestAnomalyTableContinuity(unittest.TestCase):
                 encoding="utf-8")
             errs = gen_index.check(root, verbose=False)
             self.assertTrue(any("表格被空行截断" in e for e in errs))
+
+
+class TestWriteOverviewSync(unittest.TestCase):
+    def test_write_syncs_progress_overview_total(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            _make_repo(root)
+            p = root / "进度记录.md"
+            t = p.read_text(encoding="utf-8")
+            t = t.replace(
+                "# 进度记录\n",
+                "# 进度记录\n\n- **已完成**：1 个年份、共 **1 套**卷、**99 题**（2020 年 1 套）。\n",
+                1)
+            p.write_text(t, encoding="utf-8")
+            gen_index.write(root, verbose=False)
+            self.assertIn("**3 题**", p.read_text(encoding="utf-8"))
+            self.assertEqual(gen_index.check(root, verbose=False), [])

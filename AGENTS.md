@@ -105,6 +105,9 @@ make proofread-ocr-plan && make proofread-ocr-batch
 - **异常台账批量维护**：子任务按结构化 JSON 报告，主会话用
   `python3 tools/review_to_ledger.py <目录> --write` 合并，避免手工重写大表；`JSON/` 为本地
   忽略，改 JSON 后另跑 `tex_to_json.py --compare` 抽查 body/answer。
+- **`[answer-key]`/笔误判定**：低一致率先按**选项内容**对齐；选项顺序相同而答案字母不同
+  = 平台/答案真错（改 JSON+`.tex`），顺序不同=可能重排（保留仓库自洽）。三源一致笔误：
+  仅用字/病句保留并登记 `待人工核验`；卷内自相矛盾按题干/物理订正；平台与源不一致改 JSON+`.tex`。
 - 平台 JSON 把计算/实验题标成单选（`typeId=1`）等确有错误时，按 `交叉校对/规范.md` 3.2
   修改 JSON 并同步 `.tex`，不要只保留错误字段；同批次口径要统一。
 - HQ 矢量配图（`ProofreadPDF/HighQualityPic/`，朱玉亮 1978–2024 + 天利 2025–2026，规范第十节）：
@@ -148,7 +151,7 @@ make proofread-ocr-plan && make proofread-ocr-batch
 ## 收尾
 
 ```bash
-make index          # 刷新 试卷/<年>/README.md 与 README 进度概要
+make index          # 刷新 试卷/<年>/README.md、README 进度概要、进度记录总览概数
 make check-docs     # 进度 / 年份索引 / 异常记录 一致性
 make progress       # 查看各年概要 + 欠账台账（未闭合异常、缺详解）
 make tools-test     # 工具单元测试
