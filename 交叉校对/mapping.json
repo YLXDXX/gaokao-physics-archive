@@ -35,6 +35,580 @@
   },
   "rows": [
     {
+      "year": 1952,
+      "region": "全国",
+      "repo": "试卷/1952/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1952/1952_全国.pdf",
+          "files": [
+            "1952/1952_全国.pdf",
+            "1952/1952_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1952/1952_全国.pdf",
+            "answer": "1952/1952_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1952/1952_全国.pdf",
+          "files": [
+            "1952/1952_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1952/1952_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1953,
+      "region": "全国",
+      "repo": "试卷/1953/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1953/1953_全国.pdf",
+          "files": [
+            "1953/1953_全国.pdf",
+            "1953/1953_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1953/1953_全国.pdf",
+            "answer": "1953/1953_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1953/1953_全国.pdf",
+          "files": [
+            "1953/1953_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1953/1953_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1954,
+      "region": "全国",
+      "repo": "试卷/1954/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "仅试卷",
+          "confidence": "exact",
+          "note": "",
+          "original": "1954/1954_全国.pdf",
+          "files": [
+            "1954/1954_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1954/1954_全国.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "1954 仅试题，源缺答案",
+          "original": "1954/1954_全国.pdf",
+          "files": [
+            "1954/1954_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1954/1954_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": "deekur扫描版：1954 仅试题，源缺答案"
+    },
+    {
+      "year": 1955,
+      "region": "全国",
+      "repo": "试卷/1955/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1955/1955_全国.pdf",
+          "files": [
+            "1955/1955_全国.pdf",
+            "1955/1955_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1955/1955_全国.pdf",
+            "answer": "1955/1955_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1955/1955_全国.pdf",
+          "files": [
+            "1955/1955_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1955/1955_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1956,
+      "region": "全国",
+      "repo": "试卷/1956/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1956/1956_全国.pdf",
+          "files": [
+            "1956/1956_全国.pdf",
+            "1956/1956_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1956/1956_全国.pdf",
+            "answer": "1956/1956_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1956/1956_全国.pdf",
+          "files": [
+            "1956/1956_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1956/1956_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1957,
+      "region": "全国",
+      "repo": "试卷/1957/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1957/1957_全国.pdf",
+          "files": [
+            "1957/1957_全国.pdf",
+            "1957/1957_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1957/1957_全国.pdf",
+            "answer": "1957/1957_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1957/1957_全国.pdf",
+          "files": [
+            "1957/1957_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1957/1957_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1958,
+      "region": "上海",
+      "repo": "试卷/1958/上海",
+      "by_source": {
+        "deekur": {
+          "token": "上海",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1958/1958_上海.pdf",
+          "files": [
+            "1958/1958_上海.pdf"
+          ],
+          "normalized": {
+            "paper": "1958/1958_上海.pdf"
+          },
+          "target_name": "上海"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1958,
+      "region": "北京",
+      "repo": "试卷/1958/北京",
+      "by_source": {
+        "deekur": {
+          "token": "北京",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1958/1958_北京.pdf",
+          "files": [
+            "1958/1958_北京.pdf"
+          ],
+          "normalized": {
+            "paper": "1958/1958_北京.pdf"
+          },
+          "target_name": "北京"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1958,
+      "region": "河北",
+      "repo": "试卷/1958/河北",
+      "by_source": {
+        "deekur": {
+          "token": "河北",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1958/1958_河北.pdf",
+          "files": [
+            "1958/1958_河北.pdf"
+          ],
+          "normalized": {
+            "paper": "1958/1958_河北.pdf"
+          },
+          "target_name": "河北"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1959,
+      "region": "全国",
+      "repo": "试卷/1959/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1959/1959_全国.pdf",
+          "files": [
+            "1959/1959_全国.pdf",
+            "1959/1959_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1959/1959_全国.pdf",
+            "answer": "1959/1959_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1959/1959_全国.pdf",
+          "files": [
+            "1959/1959_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1959/1959_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1960,
+      "region": "全国",
+      "repo": "试卷/1960/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1960/1960_全国.pdf",
+          "files": [
+            "1960/1960_全国.pdf",
+            "1960/1960_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1960/1960_全国.pdf",
+            "answer": "1960/1960_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1960/1960_全国.pdf",
+          "files": [
+            "1960/1960_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1960/1960_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1961,
+      "region": "全国",
+      "repo": "试卷/1961/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1961/1961_全国.pdf",
+          "files": [
+            "1961/1961_全国.pdf",
+            "1961/1961_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1961/1961_全国.pdf",
+            "answer": "1961/1961_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1961/1961_全国.pdf",
+          "files": [
+            "1961/1961_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1961/1961_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1962,
+      "region": "全国",
+      "repo": "试卷/1962/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1962/1962_全国.pdf",
+          "files": [
+            "1962/1962_全国.pdf",
+            "1962/1962_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1962/1962_全国.pdf",
+            "answer": "1962/1962_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1962/1962_全国.pdf",
+          "files": [
+            "1962/1962_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1962/1962_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1963,
+      "region": "全国",
+      "repo": "试卷/1963/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1963/1963_全国.pdf",
+          "files": [
+            "1963/1963_全国.pdf",
+            "1963/1963_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1963/1963_全国.pdf",
+            "answer": "1963/1963_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1963/1963_全国.pdf",
+          "files": [
+            "1963/1963_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1963/1963_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1964,
+      "region": "全国",
+      "repo": "试卷/1964/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1964/1964_全国.pdf",
+          "files": [
+            "1964/1964_全国.pdf",
+            "1964/1964_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1964/1964_全国.pdf",
+            "answer": "1964/1964_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1964/1964_全国.pdf",
+          "files": [
+            "1964/1964_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1964/1964_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
+      "year": 1965,
+      "region": "全国",
+      "repo": "试卷/1965/全国",
+      "by_source": {
+        "hrb": {
+          "token": "全国",
+          "kind": "试卷+答案",
+          "confidence": "exact",
+          "note": "",
+          "original": "1965/1965_全国.pdf",
+          "files": [
+            "1965/1965_全国.pdf",
+            "1965/1965_全国_答案.pdf"
+          ],
+          "normalized": {
+            "paper": "1965/1965_全国.pdf",
+            "answer": "1965/1965_全国_答案.pdf"
+          },
+          "target_name": "全国"
+        },
+        "deekur": {
+          "token": "全国",
+          "kind": "扫描合订",
+          "confidence": "exact",
+          "note": "",
+          "original": "1965/1965_全国.pdf",
+          "files": [
+            "1965/1965_全国.pdf"
+          ],
+          "normalized": {
+            "paper": "1965/1965_全国.pdf"
+          },
+          "target_name": "全国"
+        }
+      },
+      "confidence": "exact",
+      "note": ""
+    },
+    {
       "year": 1978,
       "region": "全国",
       "repo": "试卷/1978/全国",
@@ -15023,465 +15597,5 @@
       "note": ""
     }
   ],
-  "source_only": [
-    {
-      "year": 1952,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1952/1952_全国.pdf",
-      "files": [
-        "1952/1952_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1952/1952_全国.pdf"
-      },
-      "normalized": "1952/1952_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1952,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1952/1952_全国.pdf",
-      "files": [
-        "1952/1952_全国.pdf",
-        "1952/1952_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1952/1952_全国.pdf",
-        "answer": "1952/1952_全国_答案.pdf"
-      },
-      "normalized": "1952/1952_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1953,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1953/1953_全国.pdf",
-      "files": [
-        "1953/1953_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1953/1953_全国.pdf"
-      },
-      "normalized": "1953/1953_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1953,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1953/1953_全国.pdf",
-      "files": [
-        "1953/1953_全国.pdf",
-        "1953/1953_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1953/1953_全国.pdf",
-        "answer": "1953/1953_全国_答案.pdf"
-      },
-      "normalized": "1953/1953_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1954,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1954/1954_全国.pdf",
-      "files": [
-        "1954/1954_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1954/1954_全国.pdf"
-      },
-      "normalized": "1954/1954_全国.pdf",
-      "kind": "扫描合订",
-      "note": "1954 仅试题，源缺答案"
-    },
-    {
-      "year": 1954,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1954/1954_全国.pdf",
-      "files": [
-        "1954/1954_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1954/1954_全国.pdf"
-      },
-      "normalized": "1954/1954_全国.pdf",
-      "kind": "仅试卷",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1955,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1955/1955_全国.pdf",
-      "files": [
-        "1955/1955_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1955/1955_全国.pdf"
-      },
-      "normalized": "1955/1955_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1955,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1955/1955_全国.pdf",
-      "files": [
-        "1955/1955_全国.pdf",
-        "1955/1955_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1955/1955_全国.pdf",
-        "answer": "1955/1955_全国_答案.pdf"
-      },
-      "normalized": "1955/1955_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1956,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1956/1956_全国.pdf",
-      "files": [
-        "1956/1956_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1956/1956_全国.pdf"
-      },
-      "normalized": "1956/1956_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1956,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1956/1956_全国.pdf",
-      "files": [
-        "1956/1956_全国.pdf",
-        "1956/1956_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1956/1956_全国.pdf",
-        "answer": "1956/1956_全国_答案.pdf"
-      },
-      "normalized": "1956/1956_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1957,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1957/1957_全国.pdf",
-      "files": [
-        "1957/1957_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1957/1957_全国.pdf"
-      },
-      "normalized": "1957/1957_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1957,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1957/1957_全国.pdf",
-      "files": [
-        "1957/1957_全国.pdf",
-        "1957/1957_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1957/1957_全国.pdf",
-        "answer": "1957/1957_全国_答案.pdf"
-      },
-      "normalized": "1957/1957_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1958,
-      "source": "deekur",
-      "token": "上海",
-      "original": "1958/1958_上海.pdf",
-      "files": [
-        "1958/1958_上海.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1958/1958_上海.pdf"
-      },
-      "normalized": "1958/1958_上海.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1958,
-      "source": "deekur",
-      "token": "北京",
-      "original": "1958/1958_北京.pdf",
-      "files": [
-        "1958/1958_北京.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1958/1958_北京.pdf"
-      },
-      "normalized": "1958/1958_北京.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1958,
-      "source": "deekur",
-      "token": "河北",
-      "original": "1958/1958_河北.pdf",
-      "files": [
-        "1958/1958_河北.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1958/1958_河北.pdf"
-      },
-      "normalized": "1958/1958_河北.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1959,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1959/1959_全国.pdf",
-      "files": [
-        "1959/1959_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1959/1959_全国.pdf"
-      },
-      "normalized": "1959/1959_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1959,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1959/1959_全国.pdf",
-      "files": [
-        "1959/1959_全国.pdf",
-        "1959/1959_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1959/1959_全国.pdf",
-        "answer": "1959/1959_全国_答案.pdf"
-      },
-      "normalized": "1959/1959_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1960,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1960/1960_全国.pdf",
-      "files": [
-        "1960/1960_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1960/1960_全国.pdf"
-      },
-      "normalized": "1960/1960_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1960,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1960/1960_全国.pdf",
-      "files": [
-        "1960/1960_全国.pdf",
-        "1960/1960_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1960/1960_全国.pdf",
-        "answer": "1960/1960_全国_答案.pdf"
-      },
-      "normalized": "1960/1960_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1961,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1961/1961_全国.pdf",
-      "files": [
-        "1961/1961_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1961/1961_全国.pdf"
-      },
-      "normalized": "1961/1961_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1961,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1961/1961_全国.pdf",
-      "files": [
-        "1961/1961_全国.pdf",
-        "1961/1961_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1961/1961_全国.pdf",
-        "answer": "1961/1961_全国_答案.pdf"
-      },
-      "normalized": "1961/1961_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1962,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1962/1962_全国.pdf",
-      "files": [
-        "1962/1962_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1962/1962_全国.pdf"
-      },
-      "normalized": "1962/1962_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1962,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1962/1962_全国.pdf",
-      "files": [
-        "1962/1962_全国.pdf",
-        "1962/1962_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1962/1962_全国.pdf",
-        "answer": "1962/1962_全国_答案.pdf"
-      },
-      "normalized": "1962/1962_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1963,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1963/1963_全国.pdf",
-      "files": [
-        "1963/1963_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1963/1963_全国.pdf"
-      },
-      "normalized": "1963/1963_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1963,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1963/1963_全国.pdf",
-      "files": [
-        "1963/1963_全国.pdf",
-        "1963/1963_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1963/1963_全国.pdf",
-        "answer": "1963/1963_全国_答案.pdf"
-      },
-      "normalized": "1963/1963_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1964,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1964/1964_全国.pdf",
-      "files": [
-        "1964/1964_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1964/1964_全国.pdf"
-      },
-      "normalized": "1964/1964_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1964,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1964/1964_全国.pdf",
-      "files": [
-        "1964/1964_全国.pdf",
-        "1964/1964_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1964/1964_全国.pdf",
-        "answer": "1964/1964_全国_答案.pdf"
-      },
-      "normalized": "1964/1964_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1965,
-      "source": "deekur",
-      "token": "全国",
-      "original": "1965/1965_全国.pdf",
-      "files": [
-        "1965/1965_全国.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1965/1965_全国.pdf"
-      },
-      "normalized": "1965/1965_全国.pdf",
-      "kind": "扫描合订",
-      "note": "本仓库无对应 LaTeX 卷"
-    },
-    {
-      "year": 1965,
-      "source": "hrb",
-      "token": "全国",
-      "original": "1965/1965_全国.pdf",
-      "files": [
-        "1965/1965_全国.pdf",
-        "1965/1965_全国_答案.pdf"
-      ],
-      "normalized_map": {
-        "paper": "1965/1965_全国.pdf",
-        "answer": "1965/1965_全国_答案.pdf"
-      },
-      "normalized": "1965/1965_全国.pdf",
-      "kind": "试卷+答案",
-      "note": "本仓库无对应 LaTeX 卷"
-    }
-  ]
+  "source_only": []
 }
