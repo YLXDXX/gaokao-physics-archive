@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "year": 2018,
+  "region": "海南理综",
+  "generated": "2026-11-28",
+  "entries": [
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm10.pdf",
+      "hq_stem": "2018_海南理综_Fm10",
+      "page": 0,
+      "fm": 10,
+      "hq_w_cm": 3.24,
+      "hq_h_cm": 3.0,
+      "target": "试卷/2018/海南理综/figs/09.svg",
+      "target_stem": "09",
+      "score": 0.685,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm11.pdf",
+      "hq_stem": "2018_海南理综_Fm11",
+      "page": 0,
+      "fm": 11,
+      "hq_w_cm": 3.77,
+      "hq_h_cm": 2.89,
+      "target": "试卷/2018/海南理综/figs/10.png",
+      "target_stem": "10",
+      "score": 0.988,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm12.pdf",
+      "hq_stem": "2018_海南理综_Fm12",
+      "page": 0,
+      "fm": 12,
+      "hq_w_cm": 4.23,
+      "hq_h_cm": 6.38,
+      "target": "试卷/2018/海南理综/figs/11.png",
+      "target_stem": "11",
+      "score": 0.998,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm13.pdf",
+      "hq_stem": "2018_海南理综_Fm13",
+      "page": 0,
+      "fm": 13,
+      "hq_w_cm": 4.02,
+      "hq_h_cm": 3.88,
+      "target": "试卷/2018/海南理综/figs/12a.png",
+      "target_stem": "12a",
+      "score": 0.425,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.85
+      ],
+      "note": "裁去底部“图(a)”烙字；电路与现有图一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm14.pdf",
+      "hq_stem": "2018_海南理综_Fm14",
+      "page": 0,
+      "fm": 14,
+      "hq_w_cm": 3.77,
+      "hq_h_cm": 4.69,
+      "target": "试卷/2018/海南理综/figs/12b.png",
+      "target_stem": "12b",
+      "score": 0.417,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.9
+      ],
+      "note": "裁去底部“图(b)”烙字；四挡读数 148.2 与现有图一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm15.pdf",
+      "hq_stem": "2018_海南理综_Fm15",
+      "page": 0,
+      "fm": 15,
+      "hq_w_cm": 6.6,
+      "hq_h_cm": 6.95,
+      "target": "试卷/2018/海南理综/figs/12c.png",
+      "target_stem": "12c",
+      "score": 0.749,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.925
+      ],
+      "note": "裁去底部“图(c)”烙字，保留坐标刻度与 R1/Ω 标注"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm20.pdf",
+      "hq_stem": "2018_海南理综_Fm20",
+      "page": 1,
+      "fm": 20,
+      "hq_w_cm": 5.43,
+      "hq_h_cm": 2.75,
+      "target": "试卷/2018/海南理综/figs/13.png",
+      "target_stem": "13",
+      "score": 0.997,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm21.pdf",
+      "hq_stem": "2018_海南理综_Fm21",
+      "page": 1,
+      "fm": 21,
+      "hq_w_cm": 6.42,
+      "hq_h_cm": 2.54,
+      "target": "试卷/2018/海南理综/figs/14.png",
+      "target_stem": "14",
+      "score": 0.992,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm22.pdf",
+      "hq_stem": "2018_海南理综_Fm22",
+      "page": 1,
+      "fm": 22,
+      "hq_w_cm": 4.06,
+      "hq_h_cm": 3.32,
+      "target": "试卷/2018/海南理综/figs/15.svg",
+      "target_stem": "15",
+      "score": 0.468,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm23.pdf",
+      "hq_stem": "2018_海南理综_Fm23",
+      "page": 1,
+      "fm": 23,
+      "hq_w_cm": 4.8,
+      "hq_h_cm": 4.2,
+      "target": "试卷/2018/海南理综/figs/16.png",
+      "target_stem": "16",
+      "score": 0.996,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm5.pdf",
+      "hq_stem": "2018_海南理综_Fm5",
+      "page": 0,
+      "fm": 5,
+      "hq_w_cm": 2.47,
+      "hq_h_cm": 1.27,
+      "target": "试卷/2018/海南理综/figs/03.svg",
+      "target_stem": "03",
+      "score": 0.504,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm6.pdf",
+      "hq_stem": "2018_海南理综_Fm6",
+      "page": 0,
+      "fm": 6,
+      "hq_w_cm": 1.94,
+      "hq_h_cm": 2.5,
+      "target": "试卷/2018/海南理综/figs/05.svg",
+      "target_stem": "05",
+      "score": 0.359,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm7.pdf",
+      "hq_stem": "2018_海南理综_Fm7",
+      "page": 0,
+      "fm": 7,
+      "hq_w_cm": 2.43,
+      "hq_h_cm": 3.21,
+      "target": "试卷/2018/海南理综/figs/07.svg",
+      "target_stem": "07",
+      "score": 0.459,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm8.pdf",
+      "hq_stem": "2018_海南理综_Fm8",
+      "page": 0,
+      "fm": 8,
+      "hq_w_cm": 3.32,
+      "hq_h_cm": 1.76,
+      "target": "试卷/2018/海南理综/figs/08a.png",
+      "target_stem": "08a",
+      "score": null,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.53
+      ],
+      "note": "裁去底部“图(a)”烙字；HQ 与现有 08a 图形一致"
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综/2018_海南理综_Fm9.pdf",
+      "hq_stem": "2018_海南理综_Fm9",
+      "page": 0,
+      "fm": 9,
+      "hq_w_cm": 4.2,
+      "hq_h_cm": 3.42,
+      "target": "试卷/2018/海南理综/figs/08b.png",
+      "target_stem": "08b",
+      "score": 0.213,
+      "status": "applied",
+      "crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.87
+      ],
+      "note": "裁去底部“图(b)”烙字"
+    },
+    {
+      "kind": "answer",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综_答案/2018_海南理综_答案_Fm2.pdf",
+      "hq_stem": "2018_海南理综_答案_Fm2",
+      "page": 0,
+      "fm": 2,
+      "hq_w_cm": 5.64,
+      "hq_h_cm": 3.32,
+      "target": "试卷/2018/海南理综/figs/13_an.png",
+      "target_stem": "13_an",
+      "score": 0.117,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "answer",
+      "hq": "ProofreadPDF/HighQualityPic/2018/2018_海南理综_答案/2018_海南理综_答案_Fm4.pdf",
+      "hq_stem": "2018_海南理综_答案_Fm4",
+      "page": 1,
+      "fm": 4,
+      "hq_w_cm": 5.01,
+      "hq_h_cm": 3.49,
+      "target": "试卷/2018/海南理综/figs/16_an2.png",
+      "target_stem": "16_an2",
+      "score": 0.983,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    }
+  ],
+  "unmatched_figs": [
+    {
+      "kind": "answer",
+      "target": "试卷/2018/海南理综/figs/03_an.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2018/海南理综/figs/09_an1.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2018/海南理综/figs/09_an2.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2018/海南理综/figs/10_an1.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2018/海南理综/figs/10_an2.png"
+    },
+    {
+      "kind": "answer",
+      "target": "试卷/2018/海南理综/figs/16_an1.png"
+    }
+  ]
+}
