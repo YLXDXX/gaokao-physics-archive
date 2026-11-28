@@ -31,6 +31,9 @@ def source_paths(year: str, region: str) -> list[tuple[str, Path]]:
         ("朱答案", SRC / "1978-2024" / year / f"{year}_{region}_答案" / "merged.md"),
         ("刘", SRC / "1978-2026" / year / f"{year}_{region}" / "merged.md"),
         ("天利答案", SRC / "2025-2026" / year / f"{year}_{region}_答案" / "merged.md"),
+        ("哈尔滨六中答案", SRC / "1952-1999" / year / f"{year}_{region}_答案" / "merged.md"),
+        # deekur 扫描合订含“解/答案/评分标准”，但通常无【解析】标记，analysis_count 仅供参考。
+        ("deekur扫描合订", SRC / "1952-1965" / year / f"{year}_{region}" / "merged.md"),
     ]
 
 

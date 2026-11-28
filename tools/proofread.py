@@ -10,8 +10,11 @@
 - `zhu`：朱玉亮《1978 年至今 高考物理真题分类全汇编》，1978–2024，
   试卷与答案分离（`<年>_<地区>.pdf` + `<年>_<地区>_答案.pdf`），出版物矢量源。
 - `liu`：刘芳项目，1978–2026，教师版合订（`<年>_<地区>.pdf`），含简略答案、无详解。
-冲突裁定优先级：天利 > 朱玉亮 > 刘芳 > 本仓库现有材料（**仅在确认同卷后成立**；
-可用 `source-content-check` 预检异卷/复原版/错置答案册）；详见 `交叉校对/规范.md`。
+- `hrb`：哈尔滨六中助学网，1952–1999，试卷与答案分离，精校精排、配图清晰。
+- `deekur`：deekur/gaokaophysics 扫描版，1952–1965，扫描合订（试卷+答案/解答），
+  文字/答案精确度高、图片清晰度较差；含 1958 上海/北京/河北，缺 1954 答案。
+冲突裁定优先级：天利 > 朱玉亮 > 刘芳 > 哈尔滨六中 > deekur > 本仓库现有材料
+（**仅在确认同卷后成立**；可用 `source-content-check` 预检异卷/复原版/错置答案册）；详见 `交叉校对/规范.md`。
 
 命令：
     python3 tools/proofread.py plan               # 扫描 → 交叉校对/mapping.json
@@ -65,6 +68,19 @@ SOURCES = {
         "label": "刘芳",
         "range": "1978–2026",
         "layout": "combined",  # 教师版合订
+    },
+    "hrb": {
+        "root": "ProofreadPDF/1952-1999",
+        "label": "哈尔滨六中",
+        "range": "1952–1999",
+        "layout": "split",  # 试卷、答案分离
+    },
+    "deekur": {
+        "root": "ProofreadPDF/1952-1965",
+        "label": "deekur扫描版",
+        "range": "1952–1965",
+        "layout": "combined",  # 扫描合订：试卷+答案/解答
+        "kind_label": "扫描合订",
     },
 }
 
@@ -150,7 +166,7 @@ def scan_repo_sets() -> dict[tuple[int, str], dict]:
 # ---------------------------------------------------------------------------
 # 源 PDF 文件名解析
 # ---------------------------------------------------------------------------
-_NOISE = ["教师版", "网络回忆版", "二校", "李景雪", "高考", "真题", "docx", "题", "省"]
+_NOISE = ["教师版", "网络回忆版", "二校", "李景雪", "高考", "真题", "docx", "试题", "题", "省"]
 _BRACKETS = str.maketrans({"（": "", "）": "", "(": "", ")": "", "、": "",
                            "-": "", "—": "", "－": "", "–": "", "+": "", "＋": "",
                            "_": "", " ": "", "\u3000": ""})
@@ -283,7 +299,7 @@ def _normalized_name(year: int, name: str, is_answer: bool) -> str:
 
 def _kind(source: str, group: dict) -> str:
     if SOURCES[source]["layout"] == "combined":
-        return "教师版合订"
+        return SOURCES[source].get("kind_label", "教师版合订")
     if group["paper"] and group["answer"]:
         return "试卷+答案"
     if group["paper"]:
@@ -359,7 +375,7 @@ def build_mapping() -> dict:
                     "normalized": entry["normalized"].get("paper")
                     or entry["normalized"].get("answer"),
                     "kind": entry["kind"],
-                    "note": note or "本仓库无对应 LaTeX 卷",
+                    "note": _join_notes(note, entry.get("note", "")) or "本仓库无对应 LaTeX 卷",
                 })
                 continue
 
@@ -376,7 +392,7 @@ def build_mapping() -> dict:
                     "normalized": entry["normalized"].get("paper")
                     or entry["normalized"].get("answer"),
                     "kind": entry["kind"],
-                    "note": note or "映射到不存在的仓库卷",
+                    "note": _join_notes(note, entry.get("note", "")) or "映射到不存在的仓库卷",
                 })
                 continue
 
@@ -590,6 +606,10 @@ def _available(by_source: dict) -> str:
         s.append("朱")
     if "liu" in by_source:
         s.append("刘")
+    if "hrb" in by_source:
+        s.append("哈")
+    if "deekur" in by_source:
+        s.append("扫")
     return "+".join(s) if s else "无"
 
 
@@ -627,12 +647,14 @@ def _row_cells(r: dict, sets_status: dict) -> str:
     if not by and st.get("status") not in STATUS_VALUES:
         status_txt = "无源"
     return (
-        "| {year} | {region} | {tian} | {zhu} | {liu} | {avail} | {status} | {date} | {note} |".format(
+        "| {year} | {region} | {tian} | {zhu} | {liu} | {hrb} | {deekur} | {avail} | {status} | {date} | {note} |".format(
             year=r["year"],
             region=r["region"],
             tian=_source_cell(by.get("tian")),
             zhu=_source_cell(by.get("zhu")),
             liu=_source_cell(by.get("liu")),
+            hrb=_source_cell(by.get("hrb")),
+            deekur=_source_cell(by.get("deekur")),
             avail=_available(by),
             status=status_txt,
             date=date_txt,
@@ -669,7 +691,7 @@ def render_table(mapping: dict) -> str:
     lines.append(f"- 已完成交叉校对：{done} 套（逐卷状态见下表与 `status.json`）")
     uniq_source_only = len({(s["year"], s["token"]) for s in source_only})
     lines.append(f"- 他源有、本仓库无：{uniq_source_only} 套源卷（{len(source_only)} 条来源记录；见第三节）")
-    lines.append("- 源冲突裁定：天利38套（2025–2026，出版物，最优）＞ 朱玉亮（1978–2024，出版物矢量）＞ 刘芳（1978–2026，教师版）＞ 本仓库材料")
+    lines.append("- 源冲突裁定：天利38套（2025–2026，出版物，最优）＞ 朱玉亮（1978–2024，出版物矢量）＞ 刘芳（1978–2026，教师版）＞ 哈尔滨六中（1952–1999，精校精排）＞ deekur扫描版（1952–1965，文字/答案核对）＞ 本仓库材料")
     lines.append("")
     lines.append("## 一、逐卷交叉校对表")
     lines.append("")
@@ -682,8 +704,8 @@ def render_table(mapping: dict) -> str:
         )
         lines.append(f"### {year} 年（{len(yrows)} 套，有源 {ysrc}，已完成 {ydone}）")
         lines.append("")
-        lines.append("| 年份 | 地区 | 天利源 | 朱玉亮源 | 刘芳源 | 可用源 | 校对状态 | 最后更新 | 备注 |")
-        lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+        lines.append("| 年份 | 地区 | 天利源 | 朱玉亮源 | 刘芳源 | 哈尔滨六中源 | deekur扫描源 | 可用源 | 校对状态 | 最后更新 | 备注 |")
+        lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
         for r in yrows:
             lines.append(_row_cells(r, sets_status))
         lines.append("")
@@ -697,7 +719,7 @@ def render_table(mapping: dict) -> str:
         lines.append("| 年份 | 地区 | 说明 |")
         lines.append("| :--- | :--- | :--- |")
         for r in no_src:
-            lines.append(f"| {r['year']} | {r['region']} | 天利、朱、刘三源均无对应试卷 |")
+            lines.append(f"| {r['year']} | {r['region']} | 天利、朱、刘、哈尔滨六中、deekur扫描版各源均无对应试卷 |")
     lines.append("")
 
     lines.append("## 三、他源有、本仓库无对应卷")
@@ -736,7 +758,7 @@ def render_table(mapping: dict) -> str:
     lines.append("- `校对中`：正在逐题核对题目/答案/解析/公式/配图。")
     lines.append("- `已完成`：该卷已完成交叉校对并记录结论（异常见 `异常记录/<年>.md`）。")
     lines.append("- `待人工核验`：存在疑点或源映射不确定，需人工复核。")
-    lines.append("- `无源`：三份他源均无对应试卷，无法交叉校对。")
+    lines.append("- `无源`：各他源均无对应试卷，无法交叉校对。")
     lines.append("")
     lines.append("> 更新方式：编辑 `交叉校对/status.json` 的 `sets.\"<年>/<地区>\"`，")
     lines.append("> 至少填写 `status`、`date`、`note`（结论/用了哪份源/发现的问题），再执行 `make proofread-table`。")
@@ -1039,6 +1061,8 @@ def cmd_plan(args) -> int:
 _OCR_ROOTS = {
     "tian": "交叉校对/材料/2025-2026",
     "zhu": "交叉校对/材料/1978-2024",
+    "hrb": "交叉校对/材料/1952-1999",
+    "deekur": "交叉校对/材料/1952-1965",
 }
 
 
@@ -1127,7 +1151,7 @@ def _read_source_head(pdf: Path, ocr_dir: Path | None) -> str:
 
 
 def check_source_pairs(verbose: bool = False) -> list[dict]:
-    """扫描天利/朱源，返回疑似年份错配条目。"""
+    """扫描各源，返回疑似年份错配条目（分离式核对试卷/答案；合订本核对首题年份）。"""
     problems: list[dict] = []
     for source, cfg in SOURCES.items():
         root = ROOT / cfg["root"]
@@ -1197,7 +1221,7 @@ def check_source_pairs(verbose: bool = False) -> list[dict]:
 def cmd_source_check(args) -> int:
     problems = check_source_pairs(verbose=getattr(args, "verbose", False))
     if not problems:
-        print("[source-check] 未发现源试卷/答案年份错配（天利/朱分离式 + 刘源首题标记）。")
+        print("[source-check] 未发现源试卷/答案年份错配（天利/朱/哈尔滨六中分离式 + 刘源/deekur 合订本）。")
         return 0
     print(f"[source-check] 发现 {len(problems)} 条疑似年份错配：")
     for p in problems:
@@ -1221,6 +1245,8 @@ _CONTENT_OCR_ROOTS = {
     "tian": "交叉校对/材料/2025-2026",
     "zhu": "交叉校对/材料/1978-2024",
     "liu": "交叉校对/材料/1978-2026",
+    "hrb": "交叉校对/材料/1952-1999",
+    "deekur": "交叉校对/材料/1952-1965",
 }
 _MARKER_RE = re.compile(r"复原版|试题信息复原|模拟卷|模拟试题|网络回忆版|回忆版")
 # 标题里可能出现的“XX卷”token（不足的由仓库地区名/别名补齐）

@@ -351,6 +351,10 @@ proofread-ocr-plan:
 	  --output-root 交叉校对/材料/1978-2024 --dry-run $(ARGS)
 	@$(OCRPIPE) batch -c ocr_pipeline.json --source-root ProofreadPDF/1978-2026 \
 	  --output-root 交叉校对/材料/1978-2026 --dry-run $(ARGS)
+	@$(OCRPIPE) batch -c ocr_pipeline.json --source-root ProofreadPDF/1952-1999 \
+	  --output-root 交叉校对/材料/1952-1999 --dry-run $(ARGS)
+	@$(OCRPIPE) batch -c ocr_pipeline.json --source-root ProofreadPDF/1952-1965 \
+	  --output-root 交叉校对/材料/1952-1965 --dry-run $(ARGS)
 
 proofread-ocr-batch:
 	@$(OCRPIPE) batch -c ocr_pipeline.json --source-root ProofreadPDF/2025-2026 \
@@ -359,6 +363,10 @@ proofread-ocr-batch:
 	  --output-root 交叉校对/材料/1978-2024 --auto-serve $(ARGS)
 	@$(OCRPIPE) batch -c ocr_pipeline.json --source-root ProofreadPDF/1978-2026 \
 	  --output-root 交叉校对/材料/1978-2026 --auto-serve $(ARGS)
+	@$(OCRPIPE) batch -c ocr_pipeline.json --source-root ProofreadPDF/1952-1999 \
+	  --output-root 交叉校对/材料/1952-1999 --auto-serve $(ARGS)
+	@$(OCRPIPE) batch -c ocr_pipeline.json --source-root ProofreadPDF/1952-1965 \
+	  --output-root 交叉校对/材料/1952-1965 --auto-serve $(ARGS)
 
 # ---------------------------------------------------------------------------
 # HighQualityPic 高质量矢量配图（详见 交叉校对/规范.md 第十节）

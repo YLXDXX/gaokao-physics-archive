@@ -22,6 +22,15 @@ class TestCleanToken(unittest.TestCase):
         self.assertEqual(p.clean_token("2007年全国1－卷教师版"), (2007, "全国1", False))
         self.assertEqual(p.clean_token("2015年福建卷物理+(教师版)"), (2015, "福建", False))
 
+    def test_hrb_1950s(self):
+        self.assertEqual(p.clean_token("1952年全国卷物理试题"), (1952, "全国", False))
+        self.assertEqual(p.clean_token("1952年全国卷物理答案"), (1952, "全国", True))
+        self.assertEqual(p.clean_token("1986年上海高考物理试题"), (1986, "上海", False))
+
+    def test_deekur_1958(self):
+        self.assertEqual(p.clean_token("1958_上海"), (1958, "上海", False))
+        self.assertEqual(p.clean_token("1958_北京"), (1958, "北京", False))
+
     def test_reorder_month_zhejiang(self):
         self.assertEqual(p.clean_token("2025浙江6月（教师版)二校"), (2025, "6月浙江", False))
         self.assertEqual(p.clean_token("2026年1月浙江"), (2026, "1月浙江", False))
@@ -95,6 +104,9 @@ class TestNamingAndTable(unittest.TestCase):
         self.assertEqual(p._available({"zhu": {}}), "朱")
         self.assertEqual(p._available({"zhu": {}, "liu": {}}), "朱+刘")
         self.assertEqual(p._available({"tian": {}, "zhu": {}, "liu": {}}), "天+朱+刘")
+        self.assertEqual(p._available({"hrb": {}}), "哈")
+        self.assertEqual(p._available({"liu": {}, "hrb": {}}), "刘+哈")
+        self.assertEqual(p._available({"hrb": {}, "deekur": {}}), "哈+扫")
 
 
 if __name__ == "__main__":
