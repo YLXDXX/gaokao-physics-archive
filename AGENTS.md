@@ -99,6 +99,12 @@ make proofread-ocr-plan && make proofread-ocr-batch
   `status.json`、`异常记录/<年>.md`、`进度记录.md`、总表与 `hq_apply_log.json` 由主会话统一维护；
   并行 `hq-apply` 必须串行（`flock /tmp/opencode/hq_apply.lock make hq-apply …`），
   收尾跑 `make hq-plan && make hq-check` 与 `ocrpipe check-recrop`，避免日志丢失/recrop 失效。
+- **合并同号项/选考分值**：`score` 取各条之和，JSON 末条 `score` 保留子项分并加
+  `_mergedScore`=合计；选考卷原始和可大于卷首满分，按“必考 + 任一选考”核有效总分；
+  收尾跑 `make check-batch-totals ARGS="试卷/<年> --strict"`，同批次同类卷口径必须一致。
+- **异常台账批量维护**：子任务按结构化 JSON 报告，主会话用
+  `python3 tools/review_to_ledger.py <目录> --write` 合并，避免手工重写大表；`JSON/` 为本地
+  忽略，改 JSON 后另跑 `tex_to_json.py --compare` 抽查 body/answer。
 - 平台 JSON 把计算/实验题标成单选（`typeId=1`）等确有错误时，按 `交叉校对/规范.md` 3.2
   修改 JSON 并同步 `.tex`，不要只保留错误字段；同批次口径要统一。
 - HQ 矢量配图（`ProofreadPDF/HighQualityPic/`，朱玉亮 1978–2024 + 天利 2025–2026，规范第十节）：

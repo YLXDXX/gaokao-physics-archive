@@ -1582,6 +1582,8 @@ def cmd_source_content_check(args) -> int:
     for p in problems:
         print(f"  - [{p['kind']}] {p['year']}/{p['region']} {p['file']}：{p['detail']}")
     print("[source-content-check] 说明：本检查只提示；确认后按规范隔离/降级，并用 --strict 作为门禁。")
+    print("[source-content-check] 注意：[answer-key] 低一致率也可能由选项重排/改写造成；"
+          "先按选项内容核对，若仓库选项与答案自洽则保留并登记来源差异，不要直接隔离。")
     return 1 if getattr(args, "strict", False) else 0
 
 

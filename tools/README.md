@@ -45,6 +45,7 @@
 | `proofread.py show` | 查看某卷对应天利/朱/刘源文件、置信度、备注、校对状态、源 JSON 路径，以及 `异常记录/<年>.md` 中该卷未闭合/已解决条目 | `make proofread-show UNIT=2024/辽宁` |
 | `proofread.py tokens` | 打印源文件名解析出的年份/地区 token（调试别名） | `python3 tools/proofread.py tokens` |
 | `make proofread-precheck` | 交叉校对预检：`proofread-show` + `check_review.py --ref-audit`（`\ref` 间距、手写图号）+ 全卷 `make check`；`ARGS=--strict-refs` 作完成前门禁 | `make proofread-precheck UNIT=2024/辽宁` |
+| `check_batch_totals.py` | 年度批次分值/同号合并审查：比对 `.tex` `%% score`、JSON 同号各条之和与 `_mergedScore`，标注选考卷原始和；`--strict` 存在硬性不一致时退出 1 | `python3 tools/check_batch_totals.py 试卷/2022 --strict` |
 
 `交叉校对/overrides.json` 的 `ignore` 支持全局 token 或按年 `"年/token"`，用于排除同套异名重复源；
 `hq_ignore` 同理用于排除重复的 HighQualityPic 文件夹（仅影响 HQ 映射）。修改后跑 `make proofread-plan` / `make hq-plan`。

@@ -77,7 +77,7 @@ define RUN_DIRS
 		| $(XARGS) sh -c 'echo "===== $$1 : $(2) ====="; $(MAKE) -s -C "$$1" JOBS=1 $(2)' sh || exit 1
 endef
 
-.PHONY: all student teacher tikz tikz-compare check check-tikz check-recrop links \
+.PHONY: all student teacher tikz tikz-compare check check-tikz check-recrop check-batch-totals links \
         clean distclean material material-batch material-merge extract-images check-material figsize-audit figsize-automap figsize-merge-fallback figsize-fix-refs figsize-unit figsize-plan figsize-apply figsize-check figsize-status figsize-review \
         figsize-check-ext figsize-apply-ext figsize-status-ext tools-test \
         ocr-plan ocr-status ocr-batch \
@@ -182,7 +182,7 @@ pr-check:
 ci:
 	@echo "===== 工具单元测试 + 文档校验 ====="
 	@python3 -m unittest tools.textfix.test_textfix tools.test_check_content tools.test_check_review tools.test_gen_index tools.test_json_to_tex tools.test_html2latex tools.test_check_formula_numbers tools.test_review_to_ledger \
-    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage
+    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage tools.test_check_batch_totals
 	@python3 tools/check_docs.py
 	@echo "===== 抽样编译（首份试卷） ====="
 	@d=$$(ls -d 试卷/*/* 2>/dev/null | head -1); \
@@ -196,11 +196,15 @@ check-tikz:
 check-recrop:
 	@$(OCRPIPE) check-recrop 试卷
 
+# 年度批次分值/同号合并审查（ARGS 传年目录，如 ARGS=试卷/2022；可加 --strict）
+check-batch-totals:
+	@python3 tools/check_batch_totals.py $(ARGS)
+
 # 工具单元测试（共性问题修正 / 批量映射 / 裁剪 recipe / TikZ 登记 / 图片匹配 / 无损提图 / 裁剪回填）
 tools-test:
 	@echo "===== tools 单元测试 ====="
 	@python3 -m unittest tools.textfix.test_textfix tools.test_check_content tools.test_check_review tools.test_gen_index tools.test_json_to_tex tools.test_html2latex tools.test_check_formula_numbers tools.test_review_to_ledger \
-    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage
+    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage tools.test_check_batch_totals
 
 # 材料处理管线（外部独立程序 OCRPipeLine；需 Conda 环境 / PaddleOCR-VL 服务）
 material:
