@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "year": 2006,
+  "region": "四川理综",
+  "generated": "2026-11-28",
+  "entries": [
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2006/2006_四川理综/2006_四川理综_Fm5.pdf",
+      "hq_stem": "2006_四川理综_Fm5",
+      "page": 0,
+      "fm": 5,
+      "hq_w_cm": 5.4,
+      "hq_h_cm": 3.07,
+      "target": "试卷/2006/四川理综/figs/17.png",
+      "target_stem": "17",
+      "score": 0.986,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2006/2006_四川理综/2006_四川理综_Fm6.pdf",
+      "hq_stem": "2006_四川理综_Fm6",
+      "page": 0,
+      "fm": 6,
+      "hq_w_cm": 9.38,
+      "hq_h_cm": 1.97,
+      "target": "试卷/2006/四川理综/figs/22.png",
+      "target_stem": "22",
+      "score": 0.997,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2006/2006_四川理综/2006_四川理综_Fm7.pdf",
+      "hq_stem": "2006_四川理综_Fm7",
+      "page": 0,
+      "fm": 7,
+      "hq_w_cm": 5.01,
+      "hq_h_cm": 2.89,
+      "target": "试卷/2006/四川理综/figs/24.png",
+      "target_stem": "24",
+      "score": 0.965,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2006/2006_四川理综/2006_四川理综_Fm8.pdf",
+      "hq_stem": "2006_四川理综_Fm8",
+      "page": 0,
+      "fm": 8,
+      "hq_w_cm": 5.15,
+      "hq_h_cm": 3.53,
+      "target": "试卷/2006/四川理综/figs/25.png",
+      "target_stem": "25",
+      "score": 0.997,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    },
+    {
+      "kind": "question",
+      "hq": "ProofreadPDF/HighQualityPic/2006/2006_四川理综/2006_四川理综_Fm9.pdf",
+      "hq_stem": "2006_四川理综_Fm9",
+      "page": 0,
+      "fm": 9,
+      "hq_w_cm": 4.23,
+      "hq_h_cm": 2.43,
+      "target": "试卷/2006/四川理综/figs/18.png",
+      "target_stem": "18",
+      "score": 0.987,
+      "status": "applied",
+      "crop": null,
+      "note": ""
+    }
+  ]
+}
