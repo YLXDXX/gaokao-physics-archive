@@ -137,7 +137,9 @@ make proofread-ocr-plan && make proofread-ocr-batch
 - 单位一律 `PhyUnit` 宏（`check_units.py` 校验未定义宏；`check_content.py` 查裸单位）；缺宏在
   外部 `../PhyUnit/` 项目按规范新增并同步手册/文档。
 - 公式用 `\frac`（禁 `\dfrac`）；核素/化学式用 `\ce{}`；数字间半角冒号；`$x-t$` 不为 `$x$-$t$`。
-- 不手工编号（列表/图片自动编号）；版面微调用 `\gknewpage` 等，不用原生 `\newpage/\vfill/\hfil`。
+- 不手工编号（列表/图片自动编号）；版面微调统一用 ChoiceQuestion 的 `\Snewpage` / `\Svfill` /
+  `\Svfil` / `\Shfill` / `\Shfil` / `\Svspace` / `\Shspace` 等（仅学生版生效），不用原生
+  `\newpage/\vfill/\hfil`。
 
 ## 共享宏包（外部项目软链接）
 

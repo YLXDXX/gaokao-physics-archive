@@ -4,8 +4,8 @@
 \RequirePackage{expl3}
 
 \ProvidesExplClass{gaokaozhenti} % Class name
-{2026-10-01} % Release date
-{0.5} % Release version
+{2026-12-05} % Release date
+{0.6} % Release version
 {高考物理真题·LaTeX档案库 } % Description
 
 % ---------------------------------------------------------------------------
@@ -90,26 +90,14 @@
 \fi
 
 % ---------------------------------------------------------------------------
-% 版面微调命令（仅学生版生效；教师版自动隐藏）
-%   排学生版需要“断页 / 撑开 / 留白”时，使用下列公用命令，不要直接用原生
-%   \newpage / \vfill / \vfil / \hfill / \hfil——教师版含答案与详解、版面本就不同，
-%   原生命令会在教师版留下大段空白或错位。
-%
-%     公用命令      等价于      作用
-%     \gknewpage    \newpage    仅学生版断页
-%     \gkvfill      \vfill      仅学生版纵向撑满
-%     \gkvfil       \vfil       仅学生版纵向撑开（可收缩）
-%     \gkhfill      \hfill      仅学生版横向撑满
-%     \gkhfil       \hfil       仅学生版横向撑开（可收缩）
-%
+% 版面微调：统一使用 ChoiceQuestion 提供的学生版专用命令（教师版中为空操作）
+%   断页 / 撑开 / 留白用 \Snewpage / \Svfill / \Svfil / \Shfill / \Shfil /
+%   \Svspace / \Shspace，不要直接用原生 \newpage / \vfill / \vfil / \hfill / \hfil
+%   ——教师版含答案与详解、版面本就不同，原生命令会在教师版留下大段空白或错位。
 %   例外：作为版面结构必需的命令（如并排两个 minipage 之间的 \hfill）仍用原生
-%   \hfill，否则教师版会错位；只有“纯微调”才用本组命令。
+%   \hfill，否则教师版会错位；只有“纯微调”才用上述命令。
+%   详见 ChoiceQuestion-manual.md 第 7.1 节。
 % ---------------------------------------------------------------------------
-\newcommand{\gknewpage}{\ifgkaoteacher\else\newpage\fi}
-\newcommand{\gkvfill}{\ifgkaoteacher\else\vfill\fi}
-\newcommand{\gkvfil}{\ifgkaoteacher\else\vfil\fi}
-\newcommand{\gkhfill}{\ifgkaoteacher\else\hfill\fi}
-\newcommand{\gkhfil}{\ifgkaoteacher\else\hfil\fi}
 
 %图片标题格式
 \captionsetup{subrefformat=parens}

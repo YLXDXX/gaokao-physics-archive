@@ -314,23 +314,28 @@ LaTeX 文档的**基本格式要求**，是后续大量真题转换与人工校�
     `\includegraphics{pic/…}`、`tikz/…`（小写旧路径）等；图片一律用第 18 条的
     ChoiceQuestion 命令，图片路径统一 `figs/`（重绘为 `TikZ/`）。`make check` 会检查。
 
-34. **版面微调命令（全项目公用，仅学生版生效）**：排学生版需要“断页 / 撑开 / 留白”时，
+34. **版面微调命令（ChoiceQuestion 提供，仅学生版生效）**：排学生版需要“断页 / 撑开 / 留白”时，
     **不要直接用** `\newpage`、`\vfill`、`\vfil`、`\hfill`、`\hfil` 等原生命令，而应使用
-    `gaokaozhenti.cls` 提供的**公用微调命令**——它们在**学生版**照常执行、在**教师版自动
+    `ChoiceQuestion` 提供的**学生版专用命令**——它们在**学生版**照常执行、在**教师版自动
     隐藏**（教师版含答案与详解、版面本就不同，直接使用原生命令会造成教师版大段空白或错位）：
 
-    | 公用命令 | 等价于 | 作用 |
+    | 学生版命令 | 等价于 | 作用 |
     | :--- | :--- | :--- |
-    | `\gknewpage` | `\newpage` | 仅学生版断页 |
-    | `\gkvfill` | `\vfill` | 仅学生版纵向撑满 |
-    | `\gkvfil` | `\vfil` | 仅学生版纵向撑开（可收缩） |
-    | `\gkhfill` | `\hfill` | 仅学生版横向撑满 |
-    | `\gkhfil` | `\hfil` | 仅学生版横向撑开（可收缩） |
+    | `\Snewpage` | `\newpage` | 仅学生版断页 |
+    | `\Svfill` | `\vfill` | 仅学生版纵向撑满 |
+    | `\Svfil` | `\vfil` | 仅学生版纵向撑开（可收缩） |
+    | `\Shfill` | `\hfill` | 仅学生版横向撑满 |
+    | `\Shfil` | `\hfil` | 仅学生版横向撑开（可收缩） |
+    | `\Svspace{长度}` / `\Shspace{长度}` | `\vspace` / `\hspace` | 仅学生版纵向 / 横向留白（`*` 形式亦可） |
+    | `\Sonly{内容}` | — | 内容只在学生版输出（`\Tonly` 反之） |
 
     - **例外（重要）**：作为**版面结构**必需的命令（如并排两个 `minipage` 之间的 `\hfill`）
-      仍用**原生** `\hfill`——否则教师版会错位；只有“纯微调”才用公用命令。
+      仍用**原生** `\hfill`——否则教师版会错位；只有“纯微调”才用上述命令。
+    - 这些命令由 `ChoiceQuestion.sty` 提供（完整清单见 `ChoiceQuestion-manual.md` 第 7.1 节）；
+      `gaokaozhenti.cls` 不再自定义 `\gknewpage` 等命令。
     - `tools/check_layout_cmds.py`（`make check` 已接入）会检查原生 `\newpage`/`\clearpage`/
-      `\vfill`/`\vfil`/`\hfil`（不检查 `\hfill`，以免误伤 `minipage` 结构）。
+      `\vfill`/`\vfil`/`\hfil`（不检查 `\hfill`，以免误伤 `minipage` 结构），提示改用上述命令，
+      并报出已移除的旧命令 `\gknewpage` 等。
 
 35. **交叉引用间距（图片 / 表格 / 公式）**：`\ref{}`、`\eqref{}`、`\pageref{}` 与前后文之间
     留一个**空格**（或 `~`），如 `如图 \ref{2026云南08a} 所示`、`由表 \ref{...} 可知`；
@@ -352,7 +357,7 @@ LaTeX 文档的**基本格式要求**，是后续大量真题转换与人工校�
 > - **元数据取值**须与平台 JSON 一致：`python3 tools/check_meta.py 试卷/`；
 > - **非选择题答案**（`\jdanswer`/`\tkanswer` 与小问对应；计算题比对项数、实验题可手动编号）：`python3 tools/check_answers.py 试卷/`；
 > - **单位宏**（`\Uxxx` 是否已在 `PhyUnit.sty` 定义）：`python3 tools/check_units.py 试卷/`；
-> - 第 34 条（原生版面命令）可用 `python3 tools/check_layout_cmds.py 试卷/`；
+> - 第 34 条（原生 / 旧版面命令）可用 `python3 tools/check_layout_cmds.py 试卷/`；
 > - 编译日志**缺字**（`\mathrm{汉字}` 丢字）可用 `python3 tools/check_glyphs.py 试卷/`；
 > - **成品跨项复查**（解析引图必在、选择题三处答案一致、与 JSON 一致、重复标签、公式编号悬空）可用
 >   `python3 tools/check_review.py 试卷/`；

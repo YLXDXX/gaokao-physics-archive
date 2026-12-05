@@ -182,7 +182,7 @@ pr-check:
 ci:
 	@echo "===== 工具单元测试 + 文档校验 ====="
 	@python3 -m unittest tools.textfix.test_textfix tools.test_check_content tools.test_check_review tools.test_gen_index tools.test_json_to_tex tools.test_html2latex tools.test_check_formula_numbers tools.test_review_to_ledger \
-    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage tools.test_check_batch_totals
+    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_check_layout_cmds tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage tools.test_check_batch_totals
 	@python3 tools/check_docs.py
 	@echo "===== 抽样编译（首份试卷） ====="
 	@d=$$(ls -d 试卷/*/* 2>/dev/null | head -1); \
@@ -204,7 +204,7 @@ check-batch-totals:
 tools-test:
 	@echo "===== tools 单元测试 ====="
 	@python3 -m unittest tools.textfix.test_textfix tools.test_check_content tools.test_check_review tools.test_gen_index tools.test_json_to_tex tools.test_html2latex tools.test_check_formula_numbers tools.test_review_to_ledger \
-    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage tools.test_check_batch_totals
+    tools.test_check_meta tools.test_check_answers tools.test_check_units tools.test_check_layout_cmds tools.test_tex_to_json tools.test_figsize_audit tools.test_figsize_tools tools.test_proofread tools.test_hqpics tools.test_memo_coverage tools.test_check_batch_totals
 
 # 材料处理管线（外部独立程序 OCRPipeLine；需 Conda 环境 / PaddleOCR-VL 服务）
 material:
