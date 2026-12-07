@@ -247,9 +247,10 @@ $b$ 点到 C 板的距离为 $\frac{d_{2}}{2}$，电势 $\varphi_{b}=E_{b}\cdot\
 
 根据理想气体状态方程 $pV = nRT$，得：$p_1V_1 = n_1RT$，$p_2V_2 = n_2RT$
 
+整理得：
 $\Delta p = RT\left(\frac{n_1}{V_1} - \frac{n_2}{V - V_1}\right)$
 
-整理得：
+
 
 CD．$\Delta p$ 为定值，温度 $T$ 升高时，等式要求 $\left(\frac{n_{1}}{V_{1}} - \frac{n_{2}}{V - V_{1}}\right)$ 减小。而 $\left(\frac{n_{1}}{V_{1}} - \frac{n_{2}}{V - V_{1}}\right)$ 随 $V_{1}$ 增大单调递减，因此 $V_{1}$（小气球体积）一定变大，故 C 错误，D 正确；
 
@@ -259,6 +260,17 @@ B．初始时 $V_{1}=V_{2}=\frac{V}{2}$，已知 $p_{1}>p_{2}$，由 $pV=nRT$ �
 
 故选 D。
 }
+
+\memoanswer[shui]{
+\textcolor{red}{这里，忽略温度对气球材料性质的影响，弹性气球的压强差 $\Delta p = p_1 - p_2$ 是否为一恒定值存疑。}
+
+对于小气球体积的变化还可以这样考虑：假设仅温度变化$\odif{T}$，有
+\[
+\odif{p}=n\frac{R}{V}\odif{T}
+\]
+由于小气球内部的分子数密度大于外部，温度升高，内部的压强差增加的要多一些，故内部体积会变大。
+}
+
 \item
 %% number: 8
 %% paperName: 2026年湖南高考第 8 题 5 分
@@ -363,7 +375,11 @@ C．根据题意，水平方向上，由动量定理有 $I_x = \Delta p = -mv - 
 
 竖直方向有 $I_y = qvB \cos 45{^\circ} \cdot \frac{T}{2} = m\pi\sqrt{gR}$
 
-则小球做圆周运动的半个周期内洛伦兹力的冲量大小为 $I = \sqrt{I_x^2 + I_y^2} = m\sqrt{(4 + \pi^2)gR}$，故 C 错误；
+则小球做圆周运动的半个周期内洛伦兹力的冲量大小为
+\[
+I = \sqrt{I_x^2 + I_y^2} = m\sqrt{(4 + \pi^2)gR}
+\]
+故 C 错误；
 
 D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 2 倍，竖直方向上有 $mg + F_{N_y} = q \cdot 2vB \cos 45{^\circ}$
 
@@ -388,16 +404,14 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 %% duplicateId: 0
 %% body:
 某同学借助视频分析软件进行“用单摆测量重力加速度”的实验，步骤如下：
+\twopicture[numA=1, numB=2, showlabel=false, labelA=2026湖南11a, labelB=2026湖南11b, wA=6.50cm, wB=4.00cm]
+{\includesvg{figs/11a}}{\includesvg{figs/11b}}
 \begin{enumerate}
 	\item
 	准备好单摆，用支架将手机竖直放置。
 	\item
 	打开手机录像，将单摆拉离平衡位置 $4{^\circ}$ 摆角由静止释放。
-\end{enumerate}
-回答下列问题：
-\twopicture[numA=1, numB=2, showlabel=false, labelA=2026湖南11a, labelB=2026湖南11b, wA=6.50cm, wB=4.00cm]
-{\includesvg{figs/11a}}{\includesvg{figs/11b}}
-\begin{enumerate}[start=3]
+
 	\item
 	将录制的视频导入软件进行分析，得到摆球的 $v-t$ 图像，拟合后如图~\ref{2026湖南11a} 所示，可知此单摆的周期 $T$ 为 \tkanswer{$0.6\pi$} $\Us[a]$。
 	\item
@@ -431,6 +445,8 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 
 （6）若该同学发现所得实验结果小于当地重力加速度，可知摆长测量值偏小，即刻度尺 0 刻度线低于悬点。
 }
+
+
 \item
 %% number: 12
 %% paperName: 2026年湖南高考第 12 题 9 分
@@ -444,12 +460,11 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 %% duplicateId: 0
 %% body:
 某探究小组用霍尔元件设计了一个测量微小位移的实验装置。
+\twopicture[numA=1, numB=2, showlabel=false, labelA=2026湖南12a, labelB=2026湖南12b, wA=3.30cm, hB=5.01cm]
+{\includesvg{figs/12a}}{\includesvg{figs/12b}}
 \begin{enumerate}
 	\item
 	将螺旋测微器通过铜杆连接霍尔元件。霍尔元件伸入两块磁感应强度相同、同极相对放置的磁体间隙中，并处于两磁体中心竖直线上。以中心竖直线为 $z$ 轴，其示意图如图~\ref{2026湖南12a} 所示；霍尔元件上的导线与外部工作电路连接，其示意图如图~\ref{2026湖南12b} 所示。
-
-	\twopicture[numA=1, numB=2, showlabel=false, labelA=2026湖南12a, labelB=2026湖南12b, wA=3.30cm, hB=5.01cm]
-	{\includesvg{figs/12a}}{\includesvg{figs/12b}}
 
 	\item
 	将电压表接在霍尔元件的 \tkanswer{c、d}（填“a、b”或“c、d”）两端，闭合开关 S，测量其霍尔电压，电压表指针如图~\ref{2026湖南12c} 所示，此时电压为 \tkanswer{50} $\UmV[a]$。
@@ -463,21 +478,13 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 	保持电流不变，旋转螺旋测微器的旋钮，读出霍尔元件在不同位置的霍尔电压，得到 10 组数据如下表所示。
 
 	\begin{center}
-	\begin{tblr}{ccc}
-	\toprule
-	序号 & $z/\Umm[a]$ & $U/\UmV[a]$ \\
-	\midrule
-	1 & 11.670 & 9 \\
-	2 & 11.960 & 16 \\
-	3 & 12.302 & 25 \\
-	4 & 12.633 & 35 \\
-	5 & 12.952 & 42 \\
-	6 & 13.270 & 48 \\
-	7 & 13.594 & 57 \\
-	8 & 13.930 & 67 \\
-	9 & 14.246 & 74 \\
-	10 & 14.585 & 81 \\
-	\bottomrule
+	\begin{tblr}{colsep=2.6pt,colspec={l|c|c|c|c|c|c|c|c|c|c},}
+		\toprule
+		序号 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+		\midrule
+		$z/\Umm[a]$ & 11.670 & 11.960 & 12.302 & 12.633 & 12.952 & 13.270 & 13.594 & 13.930 & 14.246 & 14.585 \\
+		$U/\UmV[a]$ & 9 & 16 & 25 & 35 & 42 & 48 & 57 & 67 & 74 & 81 \\
+		\bottomrule
 	\end{tblr}
 	\end{center}
 
@@ -486,23 +493,20 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 
 	\onepicture[num=5, showlabel=false, label=2026湖南12e, h=7.56cm]{\includesvg{figs/12e}}
 	\item
-	用此装置测量微小位移。取下螺旋测微器，将待测物体与铜杆连接，待测物体在 $z$ 轴方向移动，其位移与霍尔元件的位移相等。某次测量中待测物体移动前电压表示数为 $20 \UmV$，移动后电压表示数为 $60 \UmV$，根据图像，此过程中物体位移的大小为 \tkanswer{1.55} $\Umm[a]$（保留 2 位小数）。
+	用此装置测量微小位移。取下螺旋测微器，将待测物体与铜杆连接，待测物体在 $z$ 轴方向移动，其位移与霍尔元件的位移相等。某次测量中待测物体移动前电压表示数为 $20 \UmV$，移动后电压表示数为 $60 \UmV$，根据图像，此过程中物体位移的大小为 \tkanswer{$1.55$} $\Umm[a]$（保留 2 位小数）。
 \end{enumerate}
 
 %% answer:
 \jdanswer{
 \begin{enumerate}
-	\item
-
-	\item
+	\item[(2)]
 	c、d，$50 \UmV$
-	\item
+	\item[(3)]
 	$11.350 \Umm$
-	\item
-
-	\item
-	\item
-	$1.55 \Umm$
+	\item[(5)]
+	\onepicture[w=8.21cm,inline]{\includesvg{figs/12_an}}
+	\item[(6)]
+	$1.55 \Umm$（$1.52 \Umm \sim 1.60 \Umm$）
 \end{enumerate}
 }
 %% memo:
@@ -521,8 +525,10 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 
 \onepicture[w=8.21cm]{\includesvg{figs/12_an}}
 
-（6）根据图像可知，电压表示数为 $20 \UmV$ 时，有 $z_{1} = 12.15 \Umm$，移动后电压表示数为 $60 \UmV$ 时，有 $z_{2} = 13.70 \Umm$，则此过程中物体位移的大小为 $z = z_{2} - z_{1} = 1.55 \Umm$。
+（6）根据图像可知，电压表示数为 $20 \UmV$ 时，有 $z_{1} = 12.15 \Umm$，移动后电压表示数为 $60 \UmV$ 时，有 $z_{2} = 13.70 \Umm$，则此过程中物体位移的大小为 $z = z_{2} - z_{1} = 1.55 \Umm$。注意，作图有误差，$1.52 \Umm \sim 1.60 \Umm$均可。
 }
+
+
 \item
 %% number: 13
 %% paperName: 2026年湖南高考第 13 题 10 分
@@ -570,6 +576,8 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 
 解得 $\sin\theta = 0.9$
 }
+
+\Snewpage
 \item
 %% number: 14
 %% paperName: 2026年湖南高考第 14 题 14 分
@@ -616,7 +624,7 @@ D．若小球的绕行方向不变，速率为其做匀速圆周运动速率的 
 （2）当导体棒匀速运动时，导体棒产生的电动势等于电源电动势，设此时导体棒速度为 $v_{0}$，即 $E = BLv_{0}$
 
 当储能器电压为 $U_{0}$ 时（此时电路中电流不为 0），对导体棒根据动量定理有
-$-\sum BIL \cdot t = mv - mv_{0}$
+$$-\sum BIL \cdot t = mv - mv_{0}$$
 
 又 $q = \sum I \cdot t$
 
@@ -643,8 +651,16 @@ $-\sum BIL \cdot t = mv - mv_{0}$
 可得 $Q_{2}=\frac{mrE^{2}}{2(R+r)B^{2}L^{2}}$
 
 从 $t_{0}$ 时刻起到导体棒静止的过程中，导体棒上产生的焦耳热
-$Q=Q_{1}+Q_{2}=\frac{(R+2r)mE^{2}}{2(R+r)B^{2}L^{2}}$
+$$Q=Q_{1}+Q_{2}=\frac{(R+2r)mE^{2}}{2(R+r)B^{2}L^{2}}$$
 }
+
+
+\memoanswer[shui]{
+对于第2小问，不能通过储能器上的电压$U_0$得到导体棒的电动势大小为$U_0$，因为此时电路中电流不为零，导体棒有电阻有电压降，并且储能器的电阻未知。
+}
+
+
+\Snewpage
 \item
 %% number: 15
 %% paperName: 2026年湖南高考第 15 题 16 分
@@ -679,11 +695,11 @@ $Q=Q_{1}+Q_{2}=\frac{(R+2r)mE^{2}}{2(R+r)B^{2}L^{2}}$
 	\item
 	$v = \sqrt{2gL}$
 	\item
-	$\tan\alpha = \frac{\sqrt{23}}{2}$
+	$\tan\alpha = \frac{\sqrt{23}}{2}$\\
 	\item
 	\begin{enumerate}
 		\item
-		$E = \left[\frac{(1 + k)^{2}}{4k\cos^{2}\theta} - 1\right]mgL$
+		$E = mgL \left[\frac{(1 + k)^{2}}{4k\cos^{2}\theta} - 1\right]$
 		\item
 		$d = \frac{8}{9}\sqrt{69}L\tan\theta$
 	\end{enumerate}
@@ -727,24 +743,42 @@ $\tan\alpha=\frac{v_{y}}{v_{x1}}$
 弹射装置释放的能量
 $E=\frac{1}{2}km_{0}v_{2}^{2}+\frac{1}{2}m_{0}v_{3}^{2}-\frac{1}{2}mv^{2}$
 
-联立可得 $E = \left[\frac{(1 + k)^{2}}{4k\cos^{2}\theta} - 1\right]mgL$
+两部分的质量之和$m_0+km_0=m$
+
+联立可得 $E = mgL \left[\frac{(1 + k)^{2}}{4k\cos^{2}\theta} - 1\right]$
 
 （ii）根据数学知识可知，当 $k=1$ 时，$E$ 最小为 $E_{\min}=mgL\tan^{2}\theta$
 
-即有 $m_0v_2\sin\theta=m_0v_3\sin\theta$，$m_0v_2\cos\theta+m_0v_3\cos\theta=mv$，
-$E_{\min}=\frac{1}{2}m_0v_2^2+\frac{1}{2}m_0v_3^2-\frac{1}{2}mv^2$
+即有 $m_0v_2\sin\theta=m_0v_3\sin\theta$，$m_0v_2\cos\theta+m_0v_3\cos\theta=mv$，$m_0=\frac{m}{2}$
 
-两小球同时落地，运动时间为
-$t=2 \cdot \frac{v_{2}\sin\alpha}{g}=2 \cdot \frac{v_{3}\sin\alpha}{g}$
+可得 $v_{3}=v_{2}=\frac{v}{\cos \theta}$
 
-可得 $\left|v_{3}\right|=\left|v_{2}\right|$
+两小球同时落地，运动时间为$g\frac{t}{2}=v_{2} \cos\theta \sin\alpha$，解得
+$t=2 \cdot \frac{v\sin\alpha}{g}$
 
-两小球的距离 $d = 2v_{2} \sin \theta \cdot t$
+
+
+两小球的距离 $d = 2v_{2} \sin \theta \cdot t=8L\sin\alpha\tan\theta$
 
 由 $\tan\alpha=\frac{\sqrt{23}}{2}$ 可得 $\sin\alpha=\sqrt{\frac{23}{27}}$
 
 联立可得 $d=\frac{8}{9}\sqrt{69}L\tan\theta$
 }
+\memoanswer[shui]{
+注意，第3问最后一个小问，想要分裂后两部分落地时间相同，需要保证的几何关系是：两部分两速度形成的平面与杆下落过程中形成的平面必需垂直。
+
+两部分速度对应的平面在空间中，可以绕碰撞后分裂前的速度方向旋转，但要想落地时间相同，需要两速度平面转到与落地过程的平面相互垂直的位置，这样两速度在竖直方向的分速度才能相等，对应的落地时间才会相同。
+
+还需要注意的是，碰撞后分裂前的速度方向在竖直平面内与水平线的夹角为$\alpha$，分裂后速度在竖直平面内与水平线的夹角不再是$\alpha$，如果想要按照我们通过的抛体运动方法，求出速度的竖直分量算时间，此时需要先算分裂后速度在竖直平面内与水平线的夹角$\gamma$，然后才能将速度分解水平和竖直两个方向。
+
+这样做很麻烦，并且不利于后面算落地点距离。
+更好的方法是，把速度在两速度平面内进行第一次分解，得到垂直于原速度和和平行于原速度的，两者落地距离仅距垂直原速度方向的速度有关。
+平行于原速度方向的速度，再进行第二次分解，分解为水平方向和竖直方向的速度，由于这里碰撞后分裂前的速度方向在竖直平面内与水平线的夹角为$\alpha$已知，故而很好的求出竖直分量，进行求出时间。
+
+这里，我们将速度分解成了三个分量，两个分速度在水平方向，一个分速度沿竖直方向。打破了我们常见的一个矢量只分解为两个矢量的定式。
+}
+
+
 \end{enumerate}
 
 \end{document}
