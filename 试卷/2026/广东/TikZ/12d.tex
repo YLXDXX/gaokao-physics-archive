@@ -1,4 +1,4 @@
-\documentclass{standalone}
+\documentclass[12pt,border=2pt]{standalone}
 \usepackage{xcolor}
 \usepackage{amsmath}
 \usepackage{tikz}
@@ -8,21 +8,26 @@
 \definecolor{mycolor0}{RGB}{176,176,176}
 \definecolor{mycolor1}{RGB}{100,100,100}
 \definecolor{mycolor2}{RGB}{0,0,0}
+\definecolor{mycolor3}{RGB}{200,100,145}
 \usepackage[T1]{fontenc}
-\usepackage{mathptmx} 
+\usepackage{mathptmx}
 \usepackage{xeCJK}
-\setCJKmainfont{SimSun}
-\setmainfont{Times New Roman}
+\IfFontExistsTF{SimSun}
+  {\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}
+  {\setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
 \newcommand{\circlednum}[1]{%
-  \raisebox{0.1ex}{
+  \raisebox{0.1ex}{%
   \begin{tikzpicture}[baseline=(char.base)]
     \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
   \end{tikzpicture}%
-  }
+  }%
 }
 \begin{document}
 \begin{tikzpicture}[>=latex]
-    \def\r{0.02}
+    \def\r{0.022}
     \coordinate (O) at (5,10);
     \draw[thick,mycolor2,fill=white] (O) arc (90:180:{18*\r} and {18*\r}) -- ++(0,-233*\r) arc (180:270:{18*\r} and {18*\r}) -- ++(306*\r,0) arc (270:360:{18*\r} and {18*\r}) -- ++(0,233*\r) arc (0:90:{18*\r} and {18*\r}) -- cycle;
     \foreach \row/\du/\rate/\nx/\rest in {0/2/10000/0/0,1/-1/1000/0/1,2/0/100/0/2,3/0/10/1/0,4/0/1/1/1,5/0/0.1/1/2}{
@@ -30,7 +35,7 @@
         \draw[thick,mycolor2,fill=mycolor0] ($(O)+(49*\r+104*\r*\rest,-80*\r-109*\r*\nx)$) circle (15*\r);
         \draw[thick,mycolor2] ($(O)+(49*\r+104*\r*\rest,-80*\r-109*\r*\nx)$) circle (35*\r);
         \foreach \de in {0,...,9}{
-            \node[rotate={-36*\de+36*\du}] at ($(O)+({49*\r+104*\r*\rest+27*\r*cos(270-36*\de+36*\du)},{-80*\r-109*\r*\nx+27*\r*sin(270-36*\de+36*\du)})$) {\small \de};
+            \node[rotate={-36*\de+36*\du}] at ($(O)+({49*\r+104*\r*\rest+27*\r*cos(270-36*\de+36*\du)},{-80*\r-109*\r*\nx+27*\r*sin(270-36*\de+36*\du)})$) {\footnotesize \de};
         }
         \fill[mycolor2] ($(O)+(49*\r+104*\r*\rest,-119*\r-109*\r*\nx)$) -- ++(-8*\r,-8*\r) -- ++(16*\r,0) -- cycle;
         \node at ($(O)+(49*\r+104*\r*\rest,-140*\r-109*\r*\nx)$) {$\times \rate$};

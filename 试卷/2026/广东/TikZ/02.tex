@@ -1,4 +1,4 @@
-\documentclass{standalone}
+\documentclass[12pt,border=2pt]{standalone}
 \usepackage{xcolor}
 \usepackage{amsmath}
 \usepackage{tikz}
@@ -8,8 +8,23 @@
 \definecolor{mycolor0}{RGB}{176,176,176}
 \definecolor{mycolor1}{RGB}{100,100,100}
 \definecolor{mycolor2}{RGB}{0,0,0}
+\definecolor{mycolor3}{RGB}{200,100,145}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
 \usepackage{xeCJK}
-\setCJKmainfont{SimSun}
+\IfFontExistsTF{SimSun}
+  {\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}
+  {\setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{%
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }%
+}
 \begin{document}
 \begin{tikzpicture}[>=latex]
     \def\r{0.02}
