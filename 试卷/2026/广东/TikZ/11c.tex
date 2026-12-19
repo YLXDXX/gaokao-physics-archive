@@ -1,0 +1,54 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (26,8);
+    \foreach \row in {1,...,40}{
+        \draw[mycolor2] ($(O)+(7*\r*\row,0)$) -- ++(0,210*\r);
+    }
+    \foreach \row in {10,20,30,40}{
+        \draw[mycolor2,thick] ($(O)+(7*\r*\row,0)$) -- ++(0,210*\r);
+    }
+    \foreach \row in {1,...,30}{
+        \draw[mycolor2] ($(O)+(0,7*\r*\row)$) -- ++(280*\r,0);
+    }
+    \foreach \row in {10,20,30}{
+        \draw[mycolor2,thick] ($(O)+(0,7*\r*\row)$) -- ++(280*\r,0);
+    }
+    \draw[thick,mycolor2,-latex] (O) -- ++(332*\r,0);
+    \draw[thick,mycolor2,-latex] (O) -- ++(0,262*\r);
+    \node[right] at ($(O)+(0,262*\r)$) {$F\hspace{-0.2em}/\text{N}$};
+    \node[below] at ($(O)+(332*\r,0)$) {$I_{\text{P}}/\text{a.u.}$};
+    \foreach \row/\x in {0/140,1/150,2/160,3/170,4/180}{
+        \node at ($(O)+(70*\r*\row,-20*\r)$) {\x};
+    }
+    \foreach \row/\x in {0/90,1/100,2/110,3/120}{
+        \node at ($(O)+(-24*\r,70*\r*\row)$) {\x};
+    }
+    \foreach \x/\y in {0/1,9/5.5,16/9,25/14,34/18.5}{
+        \fill[mycolor2] ($(O)+(7*\x*\r,7*\y*\r)$) circle (3.5*\r);
+    }
+    \draw[thick,mycolor2] ($(O)+(0,7*\r)$) -- ++(280*\r,140*\r);
+\end{tikzpicture}
+\end{document}

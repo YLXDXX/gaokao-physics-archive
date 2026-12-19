@@ -1,0 +1,40 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (29,10);
+    \draw[thick,mycolor2,-latex] (O) -- ++(161*\r,0);
+    \node[below] at ($(O)+(161*\r,0)$) {$C$};
+    \draw[thick,mycolor2,-latex] (O) -- ++(0,121*\r);
+    \node[left] at ($(O)+(0,121*\r)$) {$U$};
+    \node[below left] at (O) {$O$};
+    \draw[thick,mycolor2] ($(O)+(40*\r,0)$) -- ++(0,81*\r) plot[smooth,domain={40*\r}:{108*\r},shift={(O)}] (\x,{3240*\r*\r/\x}) -- ($(O)+(108*\r,0)$);
+    \draw[thick,mycolor2,-latex] ($(O)+(40*\r,0)$) -- ++(0,40.5*\r);
+    \draw[thick,mycolor2,-latex] plot[smooth,domain={40*\r}:{74*\r},shift={(O)}] (\x,3240*\r*\r/\x);
+    \draw[thick,mycolor2,-latex] ($(O)+(108*\r,30*\r)$) -- ++(0,-20*\r);
+    \node at ($(O)+(20*\r,40.5*\r)$) {\circlednum{1}};
+    \node[above right] at ($(O)+(74*\r,3240*\r/74)$) {\circlednum{2}};
+    \node at ($(O)+(121*\r,15*\r)$) {\circlednum{3}};
+\end{tikzpicture}
+\end{document}

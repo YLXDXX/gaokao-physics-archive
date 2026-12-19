@@ -1,0 +1,37 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.024}
+    \coordinate (O) at (10,23);
+    \draw[thick,mycolor2] (O) -- ++(182*\r,0) -- ++(-91*\r,-91*\r) -- cycle;
+    \draw[thick,mycolor2,dashed] ($(O)+(91*\r,0)$) -- ++(0,-91*\r);
+    \draw[thick,mycolor2] ($(O)+(91*\r,-10*\r)$) -- ++(10*\r,0) -- ++(0,10*\r);
+    \draw[thick,mycolor2,fill=white] ($(O)+(91*\r,-91*\r)$) circle (4*\r);
+    \draw[thick,mycolor2] ($(O)+(95*\r,-91*\r)$) -- ++(24*\r,0);
+    \node[right] at ($(O)+(119*\r,-91*\r)$) {小球};
+    \node[right] at ($(O)+(91*\r,-91/2*\r)$) {$d$};
+    \draw[thick,mycolor2] ($(O)+(140*\r,0)$) -- ++(21*\r,12*\r);
+    \node[above] at ($(O)+(161*\r,12*\r)$) {横杆};
+\end{tikzpicture}
+\end{document}

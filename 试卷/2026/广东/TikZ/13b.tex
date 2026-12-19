@@ -1,0 +1,54 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (27,20);
+    \draw[thick,mycolor2,fill=mycolor0] (O) -- ++(0,118*\r) -- ++(11*\r,0) -- ++(0,-112*\r) -- ++(37*\r,0) -- ++(0,112*\r) -- ++(11*\r,0) -- ++(0,-112*\r) -- ++(37*\r,0) -- ++(0,112*\r) -- ++(29*\r,0) -- ++(0,-112*\r) -- ++(37*\r,0) -- ++(0,112*\r) -- ++(11*\r,0) -- ++(0,-112*\r) -- ++(37*\r,0) -- ++(0,120*\r) -- ++(-210*\r,0) -- ++(0,11*\r,0) -- ++(221*\r,0) -- ++(0,-137*\r) -- cycle;
+    \foreach \row in {0,1}{
+        \draw[thick,mycolor2,-latex] ($(O)+(29.5*\r+48*\r*\row,74*\r)$) -- ++(0,-24*\r);
+        \draw[thick,mycolor2] ($(O)+(29.5*\r+48*\r*\row,118*\r)$) -- ++(0,-9*\r);
+        \draw[thick,mycolor2,-latex] ($(O)+(29.5*\r+48*\r*\row-12*\r,122*\r)$) -- ++(24*\r,0);
+        \draw[thick,mycolor2] ($(O)+(29.5*\r+48*\r*\row-18.5*\r,118*\r)$) -- ++(37*\r,0);
+    }
+    \foreach \row in {0,1}{
+        \draw[thick,mycolor2,-latex] ($(O)+(143.5*\r+48*\r*\row,74*\r)$) -- ++(0,-24*\r);
+        \draw[thick,mycolor2] ($(O)+(143.5*\r+48*\r*\row,118*\r)$) -- ++(0,-9*\r);
+        \draw[thick,mycolor2,-latex] ($(O)+(143.5*\r+48*\r*\row-12*\r,122*\r)$) -- ++(24*\r,0);
+        \draw[thick,mycolor2] ($(O)+(143.5*\r+48*\r*\row-18.5*\r,118*\r)$) -- ++(37*\r,0);
+    }
+    \fill[mycolor2] ($(O)+(104*\r,58*\r)$) circle (1.7*\r);
+    \fill[mycolor2] ($(O)+(110.5*\r,58*\r)$) circle (1.7*\r);
+    \fill[mycolor2] ($(O)+(117*\r,58*\r)$) circle (1.7*\r);
+    \draw[thick,mycolor2] ($(O)+(221*\r,6*\r)$) -- ++(14*\r,0);
+    \draw[thick,mycolor2] ($(O)+(221*\r,118*\r)$) -- ++(14*\r,0);
+    \draw[thick,mycolor2,latex-latex] ($(O)+(228*\r,6*\r)$) -- ++(0,112*\r);
+    \node[right] at ($(O)+(228*\r,62*\r)$) {$h$};
+    \draw[thick,mycolor2,-latex] ($(O)+(29.5*\r-48*\r-12*\r,122*\r)$) -- ++(24*\r,0);
+    \node[left,align=center,font=\linespread{1}\selectfont] at ($(O)+(29.5*\r-48*\r-12*\r,122*\r)$) {气道\\气体};
+    \draw[thick,mycolor2,-latex] ($(O)+(-16*\r,77*\r)$) -- ++(35*\r,25*\r);
+    \node[left] at ($(O)+(-16*\r,77*\r)$) {单向阀};
+    \draw[thick,mycolor2] ($(O)+(20*\r,23*\r)$) -- ++(-58*\r,0);
+    \node[left] at ($(O)+(-38*\r,23*\r)$) {气室};
+\end{tikzpicture}
+\end{document}

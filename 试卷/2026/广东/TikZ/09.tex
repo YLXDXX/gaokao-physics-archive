@@ -1,0 +1,54 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (7,24);
+    \draw[thick,mycolor2] (O) ellipse ({74*\r} and {20*\r});
+    \foreach \row in {0,...,3}{
+        \draw[thick,mycolor2,dashed] ($(O)+(-155*\r,-100*\r-26*\r*\row)$) -- ++(253*\r,0);
+    }
+    \fill[white] ($(O)+(0*\r,-100*\r)$) ellipse ({74*\r} and {20*\r});
+    \fill[white] ($(O)+(72*\r,-105*\r)$) -- ++(-72*\r,-71*\r) -- ++(-72*\r,71*\r) -- cycle;
+    \draw[thick,mycolor2] ($(O)+(-74*\r,-100*\r)$) -- ++(0,100*\r);
+    \draw[thick,mycolor2] ($(O)+(74*\r,-100*\r)$) -- ++(0,100*\r);
+    \draw[thick,mycolor2,dashed] ($(O)+(0,-176*\r)$) -- ++(0,245*\r);
+    \draw[thick,mycolor2,dashed] ($(O)+(-74*\r,-100*\r)$) arc (180:0:{74*\r} and {20*\r});
+    \draw[thick,mycolor2] ($(O)+(-74*\r,-100*\r)$) arc (180:360:{74*\r} and {20*\r});
+    \draw[thick,mycolor2] ($(O)+(0,-176*\r)$) -- ++(72*\r,71*\r);
+    \draw[thick,mycolor2] ($(O)+(0,-176*\r)$) -- ++(-72*\r,71*\r);
+    \draw[thick,mycolor2,fill=white] ($(O)+(-87*\r,-146*\r)$) ellipse ({37*\r} and {25*\r});
+    \node at ($(O)+(-87*\r,-146*\r)$) {气泡};
+    \node[align=center,font=\linespread{1}\selectfont] at ($(O)+(135*\r,-137*\r)$) {流动\\液体};
+    \draw[thick,mycolor2,-latex] ($(O)+(100*\r,-164*\r)$) -- ++(66*\r,0);
+    \draw[thick,mycolor2] ($(O)+(-74*\r,-50*\r)$) -- ++(-17*\r,17*\r);
+    \node[left] at ($(O)+(-91*\r,-33*\r)$) {光纤};
+    \draw[thick,mycolor2,-latex] ($(O)+(-37*\r,37*\r)$) -- ++(0,-137*\r);
+    \draw[thick,mycolor2,-latex] ($(O)+(37*\r,-110*\r)$) -- ++(0,81*\r);
+    \node[above] at ($(O)+(-37*\r,37*\r)$) {入射光};
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(-16*\r,19*\r)$) -- ++(70*\r,10*\r) -- ++(45*\r,-38*\r) -- ++(-70*\r,-10*\r) -- cycle;
+    \draw[thick,mycolor2] ($(O)+(80*\r,-6*\r)$) -- ++(26*\r,-25*\r);
+    \node[below] at ($(O)+(106*\r,-31*\r)$) {探测器};
+    \node at ($(O)+(29*\r,52*\r)$) {轴线};
+\end{tikzpicture}
+\end{document}

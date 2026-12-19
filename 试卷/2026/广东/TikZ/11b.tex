@@ -1,0 +1,81 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.024}
+    \coordinate (O) at (32,18);    
+    \draw[thick,mycolor2] ($(O)+(105*\r,0)$) -- ++(-105*\r,0) -- ++(0,-6*\r) -- ++(105*\r,0);
+    \foreach \row in {0,...,45}{
+        \draw[thick,mycolor2] ($(O)+(90*\r,6*\r+6*\r*\row)$) -- ++(15*\r,0);
+    }
+    \draw[thick,mycolor2] ($(O)+(90*\r,-12*\r)$) rectangle ++(34*\r,294*\r);
+    \draw[thick,mycolor2] ($(O)+(90*\r,6*\r*19)$) -- ++(-76*\r,0);
+    \draw[thick,mycolor2] ($(O)+(90*\r,6*\r*36)$) -- ++(-76*\r,0);
+    \draw[thick,mycolor2,latex-latex] ($(O)+(34*\r,6*\r*19)$) -- ++(0,-6*\r*19);
+    \draw[thick,mycolor2,latex-latex] ($(O)+(34*\r,6*\r*36)$) -- ++(0,-6*\r*17);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(57*\r,6*\r*19+17*\r)$) circle (17*\r);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(57*\r,6*\r*36+17*\r)$) circle (17*\r);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(57*\r,17*\r)$) circle (17*\r);
+    \node[above] at ($(O)+(57*\r,6*\r*36+34*\r)$) {$A$};
+    \node[above] at ($(O)+(57*\r,6*\r*19+34*\r)$) {$B$};
+    \node[above] at ($(O)+(57*\r,34*\r)$) {$C$};
+    \node at ($(O)+(14*\r,6*\r*36-3*\r*17)$) {$s_1$};
+    \node at ($(O)+(14*\r,3*\r*19)$) {$s_2$};
+    \draw[thick,mycolor2] ($(O)+(14*\r,-3*\r)$) -- ++(-6*\r,12*\r);
+    \node[above] at ($(O)+(8*\r,9*\r)$) {薄膜};
+    \draw[thick,mycolor2] ($(O)+(115*\r,37*\r)$) -- ++(37*\r,-24*\r);
+    \node[below right] at ($(O)+(152*\r,13*\r)$) {毫米刻度尺};
+    \draw[thick,mycolor2,dashed] ($(O)+(90*\r,6*\r*19)$) ellipse ({20*\r} and {10*\r});
+    \draw[thick,mycolor2,-latex] ($(O)+(110*\r,6*\r*19)$) -- ++(34*\r,-18*\r);
+    \draw[thick,mycolor2,dashed] ($(O)+(90*\r,6*\r*36)$) ellipse ({20*\r} and {10*\r});
+    \draw[thick,mycolor2,-latex] ($(O)+(110*\r,6*\r*36)$) -- ++(33*\r,16*\r);
+    \draw[thick,mycolor2,dashed] ($(O)+(195.5*\r,83*\r)$) ellipse ({52.5*\r} and {66.5*\r});
+    \draw[thick,mycolor2] ($(O)+(174*\r,22*\r)$) -- ++(0,122*\r);
+    \foreach \row in {0,...,19}{
+        \draw[thick,mycolor2] ($(O)+(174*\r,29*\r+5.8*\r*\row)$) -- ++(15*\r,0);
+    }
+    \foreach \row in {2,12}{
+        \draw[thick,mycolor2] ($(O)+(189*\r,29*\r+5.8*\r*\row)$) -- ++(4*\r,0);
+    }
+    \foreach \row in {7,17}{
+        \draw[thick,mycolor2] ($(O)+(189*\r,29*\r+5.8*\r*\row)$) -- ++(11*\r,0);
+    }
+    \node[rotate=90,below] at ($(O)+(200*\r,29*\r+5.8*\r*7)$) {20};
+    \node[rotate=90,below] at ($(O)+(200*\r,29*\r+5.8*\r*17)$) {21};
+    \draw[thick,mycolor2] ($(O)+(174*\r,29*\r+5.8*\r*7)$) -- ++(-30*\r,0);
+    \draw[thick,mycolor2,dashed] ($(O)+(195.5*\r,223*\r)$) ellipse ({52.5*\r} and {66.5*\r});
+    \draw[thick,mycolor2] ($(O)+(174*\r,162*\r)$) -- ++(0,122*\r);
+    \foreach \row in {0,...,19}{
+        \draw[thick,mycolor2] ($(O)+(174*\r,169*\r+5.8*\r*\row)$) -- ++(15*\r,0);
+    }
+    \foreach \row in {2,12}{
+        \draw[thick,mycolor2] ($(O)+(189*\r,169*\r+5.8*\r*\row)$) -- ++(4*\r,0);
+    }
+    \foreach \row in {7,17}{
+        \draw[thick,mycolor2] ($(O)+(189*\r,169*\r+5.8*\r*\row)$) -- ++(11*\r,0);
+    }
+    \node[rotate=90,below] at ($(O)+(200*\r,169*\r+5.8*\r*7)$) {26};
+    \node[rotate=90,below] at ($(O)+(200*\r,169*\r+5.8*\r*17)$) {27};
+    \draw[thick,mycolor2] ($(O)+(174*\r,169*\r+5.8*\r*9.5)$) -- ++(-31*\r,0);
+\end{tikzpicture}
+\end{document}

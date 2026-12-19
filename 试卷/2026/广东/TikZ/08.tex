@@ -1,0 +1,42 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (27,5);
+    \draw[thick,mycolor2] (O) -- ++(306*\r,0);
+    \draw[thick,mycolor2,fill=mycolor1] (O) circle (6*\r);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(306*\r,0)$) circle (6*\r);
+    \node[above] at ($(O)+(0,6*\r)$) {$P$};
+    \node[above] at ($(O)+(306*\r,6*\r)$) {$Q$};
+    \draw[thick,mycolor2] ($(O)+(153*\r,-42*\r)$) -- ++(0,84*\r);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(153*\r,-42*\r)$) circle (6*\r);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(153*\r,42*\r)$) circle (6*\r);
+    \node[right] at ($(O)+(159*\r,42*\r)$) {$M$};
+    \node[right] at ($(O)+(159*\r,-42*\r)$) {$N$};
+    \node[below left] at ($(O)+(153*\r,0)$) {$O$};
+    \draw[thick,mycolor2,-latex] ($(O)+(88*\r,7*\r)$) arc (180:110:{15*sqrt(3)*\r} and {15*sqrt(3)*\r});
+    \draw[thick,mycolor2,-latex] ($(O)+(218*\r,-7*\r)$) arc (360:290:{15*sqrt(3)*\r} and {15*sqrt(3)*\r});
+    \node at ($(O)+(230*\r,-30*\r)$) {$\omega$};
+\end{tikzpicture}
+\end{document}

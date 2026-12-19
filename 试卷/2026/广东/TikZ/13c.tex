@@ -1,0 +1,39 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (30,14);
+    \draw[thick,mycolor2] (O) circle (74*\r);
+    \fill[mycolor2] (O) circle (3*\r);
+    \draw[thick,mycolor2,-latex] (O) -- ++({74*\r*cos(50)},{74*\r*sin(50)});
+    \node[below] at ($(O)+({74*\r*cos(50)*0.5},{74*\r*sin(40)*0.5})$) {$r$};
+    \draw[thick,mycolor2,dashed] ($(O)+(-97*\r,35*\r)$) arc (90:270:{35*\r} and {35*\r}) -- ++(194*\r,0) arc (270:450:{35*\r} and {35*\r}) -- cycle;
+    \draw[thick,mycolor2,latex-latex] ($(O)+(-97*\r,35*\r)$) -- ++(0,-70*\r);
+    \node[left] at ($(O)+(-97*\r,0)$) {$d$};
+    \draw[thick,mycolor2] ($(O)+({74*\r*cos(60)},{74*\r*sin(60)})$) -- ++(23*\r,0);
+    \node[right] at ($(O)+({74*\r*cos(60)+23*\r},{74*\r*sin(60)})$) {挤压变形前};
+    \draw[thick,mycolor2] ($(O)+(76*\r,-35*\r)$) -- ++(11*\r,-19*\r);
+    \node[below] at ($(O)+(90*\r,-54*\r)$) {挤压变形后};
+\end{tikzpicture}
+\end{document}

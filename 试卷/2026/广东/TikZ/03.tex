@@ -1,0 +1,40 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK} 
+\setCJKmainfont{SimSun}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (3,15);
+    \draw[thick,mycolor2,-latex] (O) -- ++(288*\r,0);
+    \node[below] at ($(O)+(288*\r,0)$) {$t/s$};
+    \draw[thick,mycolor2,-latex] ($(O)+(0,-105*\r)$) -- ++(0,219*\r);
+    \node[left] at ($(O)+(0,114*\r)$) {$U/V$};
+    \foreach \row in {0,...,4}{
+        \pgfmathsetmacro{\x}{{"-200","-100",0,100,200}[\row]}
+        \draw[thick,mycolor2] ($(O)+(0,-72*\r+36*\r*\row)$) -- ++(7*\r,0);
+        \node[left] at ($(O)+(0,-72*\r+36*\r*\row)$) {\x};
+    }
+    \draw[thick,mycolor2] plot[smooth] coordinates {($(O)+(0*\r,-72*\r)$)($(O)+(5*\r,-49*\r)$)($(O)+(15*\r,-11*\r)$)($(O)+(37*\r,12*\r)$)($(O)+(46*\r,48*\r)$)($(O)+(52*\r,72*\r)$)($(O)+(64*\r,45*\r)$)($(O)+(67*\r,20*\r)$)($(O)+(88*\r,-21*\r)$)($(O)+(92*\r,-46*\r)$)($(O)+(104*\r,-72*\r)$)($(O)+(109*\r,-49*\r)$)($(O)+(119*\r,-11*\r)$)($(O)+(141*\r,12*\r)$)($(O)+(150*\r,48*\r)$)($(O)+(156*\r,72*\r)$)($(O)+(168*\r,45*\r)$)($(O)+(171*\r,20*\r)$)($(O)+(192*\r,-21*\r)$)($(O)+(196*\r,-46*\r)$)($(O)+(208*\r,-72*\r)$)($(O)+(213*\r,-49*\r)$)($(O)+(223*\r,-11*\r)$)($(O)+(234*\r,0*\r)$)};
+    \draw[thick,mycolor2,dashed] ($(O)+(52*\r,0)$) -- ++(0,72*\r);
+    \draw[thick,mycolor2,dashed] ($(O)+(52*\r,72*\r)$) -- ++(-52*\r,0);
+    \node[below] at ($(O)+(52*\r,0)$) {0.01};
+    \draw[thick,mycolor2,dashed] ($(O)+(104*\r,0)$) -- ++(0,-72*\r);
+    \node[above] at ($(O)+(104*\r,0)$) {0.02};
+    \draw[thick,mycolor2,dashed] ($(O)+(156*\r,0)$) -- ++(0,72*\r);
+    \node[below] at ($(O)+(156*\r,0)$) {0.03};
+    \draw[thick,mycolor2,dashed] ($(O)+(208*\r,0)$) -- ++(0,-72*\r);
+    \node[above] at ($(O)+(208*\r,0)$) {0.04};
+
+\end{tikzpicture}
+\end{document}

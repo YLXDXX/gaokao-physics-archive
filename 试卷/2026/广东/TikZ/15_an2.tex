@@ -1,0 +1,42 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.015}
+    \coordinate (O) at (0,0);
+    \draw[thick,mycolor2,-latex] (O) -- ++(65*\r,88*\r);
+    \draw[thick,mycolor2,-latex] (O) -- ++(-144*\r,0);
+    \draw[thick,mycolor2] ($(O)+(-97*\r,97*\r*65/88)$) -- ++(209*\r,-209*\r*65/88);
+    \draw[thick,dashed,mycolor2] ($(O)+(-97*\r,97*\r*65/88)$) -- ($(O)+(-144*\r,0)$);
+    \node[left] at ($(O)+(-144*\r,0)$) {$qE$};
+    \draw[thick,mycolor2] ($(O)+(-36*\r,0)$) arc (180:{180-atan(65/88)}:{36*\r} and {36*\r});
+    \node[left] at ($(O)+({36*\r*cos(180-0.6*atan(65/88))},{36*\r*sin(180-0.6*atan(65/88))})$) {$\theta$};
+    \draw[thick,mycolor2,-latex] (O) -- ++(0,-167*\r);
+    \draw[thick,mycolor2,dashed] ($(O)+(-142*\r,-142*\r*88/65)$) -- ++(255*\r,255*\r*88/65);
+    \draw[thick,mycolor2,dashed] ($(O)+(0,-167*\r)$) -- ++({-167*\r*65/sqrt(65*65+88*88)*cos(atan(65/88))},{167*\r*65/sqrt(65*65+88*88)*sin(atan(65/88))});
+    \draw[thick,mycolor2,dashed] ($(O)+(113*\r,113*\r*88/65)$) -- ++(0,-272*\r);
+    \node[above left] at ($(O)+(65*\r,88*\r)$) {$2T\cos 45^{\circ}$};
+    \draw[thick,mycolor2] ($(O)+(0,-34*\r)$) arc (270:{270-atan(65/88)}:{34*\r} and {34*\r});
+    \node[below] at ($(O)+({34*\r*cos(270-0.6*atan(65/88))},{34*\r*sin(270-0.6*atan(65/88))})$) {$\theta$};
+\end{tikzpicture}
+\end{document}

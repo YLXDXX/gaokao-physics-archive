@@ -1,0 +1,62 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (29,6);
+    \draw[thick,mycolor2] (O) circle (97*\r);
+    \draw[thick,mycolor2,fill=mycolor0] ($(O)+(-97*\r,-3.5*\r)$) rectangle ++(22*\r,7*\r);
+    \node[left] at ($(O)+(-97*\r,0)$) {挡板};
+    \draw[thick,mycolor2,fill=mycolor0] ($(O)+(97*\r,-3.5*\r)$) rectangle ++(-22*\r,7*\r);
+    \node[right] at ($(O)+(97*\r,0)$) {挡板};
+    \draw[thick,mycolor2,dashed] (O) -- ++(-75*\r,0);
+    \draw[thick,mycolor2] ($(O)+(-102*\r,-97*\r)$) -- ++(204*\r,0);
+    \foreach \row in {0,...,28}{
+        \draw[thick,mycolor2] ($(O)+(-95*\r+7*\r*\row,-97*\r)$) -- ++(-13*\r,-13*\r);
+    }
+    \draw[thick,mycolor2] (O) -- ++({-97*\r*cos(50)},{-97*\r*sin(50)});
+    \draw[thick,mycolor2] ($(O)+({-97*\r*cos(50)},{-97*\r*sin(50)})$) -- ++(-39*\r,0);
+    \node[left] at ($(O)+({-97*\r*cos(50)-39*\r},{-97*\r*sin(50)})$) {摆锤};
+    \draw[thick,mycolor2] ($(O)+({-97*\r*cos(50)},{-97*\r*sin(50)})$) arc (161:180:{70*\r} and {70*\r});
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+({-87*\r*cos(50)},{-87*\r*sin(50)})$) circle (10*\r);
+    \node[right] at ($(O)+({-87*\r*cos(50)+10*\r},{-87*\r*sin(50)})$) {$m$};
+    \draw[thick,mycolor2,-latex] ($(O)+({-87*\r*cos(50)-10*\r*cos(40)},{-87*\r*sin(50)+10*\r*sin(40)})$) -- ++(-14*\r,{14*\r*tan(50)});
+    \node[above left] at ($(O)+({-97*\r*cos(50)*0.5},{-97*\r*sin(50)*0.5})$) {$R$};
+    \draw[thick,mycolor2] (O) -- ++({-97*\r*cos(130)},{-97*\r*sin(130)});
+    \draw[thick,mycolor2] ($(O)+({-97*\r*cos(130)},{-97*\r*sin(130)})$) -- ++(39*\r,0);
+    \node[right] at ($(O)+({-97*\r*cos(130)+39*\r},{-97*\r*sin(130)})$) {摆锤};
+    \draw[thick,mycolor2] ($(O)+({-97*\r*cos(130)},{-97*\r*sin(130)})$) arc (19:0:{70*\r} and {70*\r});
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+({-87*\r*cos(130)},{-87*\r*sin(130)})$) circle (10*\r);
+    \node[left] at ($(O)+({-87*\r*cos(130)-10*\r},{-87*\r*sin(130)})$) {$m$};
+    \draw[thick,mycolor2,-latex] ($(O)+({-87*\r*cos(130)-10*\r*cos(140)},{-87*\r*sin(130)+10*\r*sin(140)})$) -- ++(14*\r,{14*\r*tan(50)});
+    \node[above right] at ($(O)+({-97*\r*cos(130)*0.5},{-97*\r*sin(130)*0.5})$) {$R$};
+    \node[above right] at (O) {$O$};
+    \node at ($(O)+(117*\r,63*\r)$) {外壳};
+    \draw[thick,mycolor2] ($(O)+(-38*\r,97*\r)$) arc (270:180:{8*\r} and {8*\r}) -- ++(0,47*\r) arc (180:90:{8*\r} and {8*\r}) -- ++(76*\r,0) arc (90:0:{8*\r} and {8*\r}) -- ++(0,-47*\r) arc (360:270:{8*\r} and {8*\r}) -- cycle;
+    \draw[thick,mycolor2] ($(O)+(-14*\r,160*\r)$) -- ++(0,-18.5*\r);
+    \draw[thick,mycolor2] ($(O)+(14*\r,160*\r)$) -- ++(0,-18.5*\r);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(-26.5*\r,141.5*\r)$) arc (90:180:{6*\r} and {6*\r}) -- ++(0,-14*\r) arc (180:270:{6*\r} and {6*\r}) -- ++(53*\r,0) arc (270:360:{6*\r} and {6*\r}) -- ++(0,14*\r) arc (0:90:{6*\r} and {6*\r}) -- cycle;
+    \draw[thick,mycolor2,fill=white] ($(O)+(-14*\r,128.5*\r)$) ellipse ({4.5*\r} and {7*\r});
+    \draw[thick,mycolor2,fill=white] ($(O)+(14*\r,128.5*\r)$) ellipse ({4.5*\r} and {7*\r});
+\end{tikzpicture}
+\end{document}

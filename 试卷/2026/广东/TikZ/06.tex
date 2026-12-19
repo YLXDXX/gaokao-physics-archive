@@ -1,0 +1,37 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (26,23);
+    \draw[thick,mycolor2] (O) -- ++(208*\r,0);
+    \draw[thick,mycolor2] (O) circle (70*\r);
+    \node[above] at ($(O)+(0,70*\r)$) {行星};
+    \fill[mycolor2] (O) circle (4.5*\r);
+    \node[below] at ($(O)+(0,70*\r)$) {$M$};
+    \node[above] at ($(O)+(120*\r,0)$) {$r$};
+    \fill[mycolor2] ($(O)+(208*\r,0)$) circle (4.5*\r);
+    \draw[thick,mycolor2] ($(O)+(208*\r,0)$) circle (34*\r);
+    \fill[mycolor2] ($(O)+(174*\r,0)$) circle (4.5*\r);
+    \fill[mycolor2] ($(O)+(242*\r,0)$) circle (4.5*\r);
+    \draw[thick,mycolor2] ($(O)+(174*\r,0)$) -- ++(-34*\r,-48*\r);
+    \node[below] at ($(O)+(140*\r,-48*\r)$) {最近点};
+    \draw[thick,mycolor2] ($(O)+(242*\r,0)$) -- ++(11*\r,-47*\r);
+    \node[below] at ($(O)+(253*\r,-47*\r)$) {最远点};
+    \node[above] at ($(O)+(208*\r,34*\r)$) {卫星};
+    \draw[thick,mycolor2,-latex] ($(O)+(208*\r,0)$) -- ++({34*\r*cos(30)},{34*\r*sin(30)});
+    \node[above left] at ($(O)+({208*\r+17*\r*cos(30)},{17*\r*sin(30)})$) {$R$};
+\end{tikzpicture}
+\end{document}

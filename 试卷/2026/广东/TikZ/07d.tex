@@ -1,0 +1,40 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (24,10);
+    \draw[thick,mycolor2,-latex] (O) -- ++(161*\r,0);
+    \node[below] at ($(O)+(161*\r,0)$) {$U$};
+    \draw[thick,mycolor2,-latex] (O) -- ++(0,121*\r);
+    \node[left] at ($(O)+(0,121*\r)$) {$Q$};
+    \node[below left] at (O) {$O$};
+    \draw[thick,mycolor2] (O) -- ++(71*\r,80*\r) -- ++(0,-40*\r) -- (O);
+    \draw[thick,mycolor2,-latex] (O) -- ++(35.5*\r,40*\r);
+    \draw[thick,mycolor2,-latex] ($(O)+(71*\r,80*\r)$) -- ++(0,-25*\r);
+    \draw[thick,mycolor2,-latex] ($(O)+(71*\r,40*\r)$) -- ++(-35.5*\r,-20*\r);
+    \node at ($(O)+(30*\r,60*\r)$) {\circlednum{1}};
+    \node at ($(O)+(89*\r,63*\r)$) {\circlednum{2}};
+    \node at ($(O)+(60*\r,19*\r)$) {\circlednum{3}};
+\end{tikzpicture}
+\end{document}

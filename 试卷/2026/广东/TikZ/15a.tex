@@ -1,0 +1,47 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.024}
+    \coordinate (O) at (3,20);
+    \draw[thick,mycolor2,fill=mycolor0] (O) -- ++(0,138*\r) -- ++(52*\r,59*\r) -- ++(0,-138*\r) -- cycle;
+    \draw[thick,mycolor2,fill=mycolor0] ($(O)+(81*\r,0)$) -- ++(0,138*\r) -- ++(52*\r,59*\r) -- ++(0,-138*\r) -- cycle;
+    \draw[thick,mycolor2,latex-latex] (O) -- ++(81*\r,0);
+    \fill[white] ($(O)+(40.5*\r,0)$) circle (10.5*\r);
+    \node at ($(O)+(40.5*\r,0)$) {$d$};
+    \node[left] at ($(O)+(0,25*\r)$) {$M$};
+    \node at ($(O)+(123*\r,25*\r)$) {$N$};
+    \draw[thick,mycolor2] ($(O)+(0,96*\r)$) -- ++(-21*\r,0);
+    \draw[thick,mycolor2] ($(O)+(-26*\r,96*\r)$) circle (5*\r);
+    \draw[thick,mycolor2] ($(O)+(-49.5*\r,96*\r)$) -- ++(13*\r,0);
+    \draw[thick,mycolor2] ($(O)+(-43*\r,89.5*\r)$) -- ++(0,13*\r);
+    \draw[thick,mycolor2] ($(O)+(102*\r,88*\r)$) -- ++(44*\r,0);
+    \draw[thick,mycolor2] ($(O)+(151*\r,88*\r)$) circle (5*\r);
+    \draw[thick,mycolor2] ($(O)+(164*\r,88*\r)$) -- ++(13*\r,0);
+    \draw[thick,mycolor2] ($(O)+(35*\r,150*\r)$) -- ++(52*\r,59*\r) -- ++(-27*\r,-110*\r) -- cycle;
+    \draw[thick,mycolor2,dashed] ($(O)+(60*\r,99*\r)$) -- ++(0,79*\r);
+    \draw[thick,mycolor2] ($(O)+(71*\r,192*\r)$) -- ++(-10*\r,10*\r);
+    \node[above] at ($(O)+(61*\r,202*\r)$) {横杆};
+    \draw[thick,mycolor2,fill=white] ($(O)+(60*\r,99*\r)$) circle (5*\r);
+\end{tikzpicture}
+\end{document}

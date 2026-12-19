@@ -1,0 +1,76 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.024}
+    \coordinate (O) at (3,20);
+    \draw[thick,mycolor2] (O) rectangle ++(122*\r,-4*\r);
+    \draw[thick,mycolor2] ($(O)+(15*\r,0)$) -- ++(0,126*\r);
+    \draw[thick,mycolor2] ($(O)+(19*\r,0)$) -- ++(0,126*\r);
+    \draw[thick,mycolor2] ($(O)+(103*\r,0)$) -- ++(0,126*\r);
+    \draw[thick,mycolor2] ($(O)+(107*\r,0)$) -- ++(0,126*\r);
+    \draw[thick,mycolor2] ($(O)+(8*\r,126*\r)$) rectangle ++(106*\r,5*\r);
+    \draw[thick,mycolor2] ($(O)+(51*\r,131*\r)$) -- ++(0,6*\r) -- ++(20*\r,0) -- ++(0,-6*\r);
+    \draw[thick,mycolor2] ($(O)+(59*\r,137*\r)$) -- ++(0,7*\r);
+    \draw[thick,mycolor2] ($(O)+(63*\r,137*\r)$) -- ++(0,7*\r);
+    \draw[thick,mycolor2,fill=mycolor1] ($(O)+(55*\r,144*\r)$) rectangle ++(12*\r,6*\r);
+    \draw[thick,mycolor2] ($(O)+(67*\r,147*\r)$) -- ++(8*\r,3*\r);
+    \node[right] at ($(O)+(73*\r,150*\r)$) {螺杆};
+    \draw[thick,mycolor2] ($(O)+(105*\r,131*\r)$) -- ++(14*\r,9*\r);
+    \node[right] at ($(O)+(119*\r,140*\r)$) {顶盖};
+    \draw[thick,mycolor2] ($(O)+(59*\r,126*\r)$) -- ++(0,-14*\r);
+    \draw[thick,mycolor2] ($(O)+(63*\r,126*\r)$) -- ++(0,-14*\r);
+    \draw[thick,mycolor2] ($(O)+(50*\r,112*\r)$) rectangle ++(22*\r,-5*\r);
+    \draw[thick,mycolor2] ($(O)+(61*\r,107*\r)$) -- ++(-4*\r,-3*\r);
+    \foreach \row in {0,...,4}{
+        \draw[thick,mycolor2] ($(O)+(57*\r,104*\r-6*\r*\row)$) -- ++(8*\r,-3*\r) -- ++(-8*\r,-3*\r);
+    }
+    \draw[thick,mycolor2] ($(O)+(57*\r,74*\r)$) -- ++(6*\r,-4*\r);
+    \draw[thick,mycolor2] ($(O)+(19*\r,4*\r)$) -- ++(84*\r,0);
+    \foreach \row in {0,...,3}{
+        \foreach \col in {0,...,5}{
+            \draw[mycolor2] ($(O)+(24*\r+\col*14*\r,4*\r+\row*\r*15)$) arc (0:90:{5*\r} and {7*\r}) -- ++(0,4*\r) -- ++(5*\r,4*\r) -- ++(5*\r,0) -- ++(4*\r,-4*\r) -- ++(0,-7*\r) -- ++(-4*\r,0) -- ++(0,-4*\r);
+        }
+    }
+    \draw[thick,mycolor2] ($(O)+(19*\r,64*\r)$)  -- ++(84*\r,0);
+    \draw[thick,mycolor2] ($(O)+(19*\r,70*\r)$)  -- ++(84*\r,0);
+    \foreach \row in {0,...,3}{
+        \fill[mycolor2] ($(O)+(19*\r+84/9*\r*\row*2+84/9*\r,64*\r)$) rectangle ++(84/9*\r,6*\r);
+    }
+    \draw[thick,mycolor2] ($(O)+(55*\r,95*\r)$) -- ++(-49*\r,15*\r);
+    \node[left] at ($(O)+(6*\r,110*\r)$) {弹簧};
+    \draw[thick,mycolor2] ($(O)+(10*\r,77*\r)$) -- ($(O)+(19*\r+84/9*\r*0.5,70*\r)$);
+    \draw[thick,mycolor2] ($(O)+(10*\r,77*\r)$) -- ($(O)+(19*\r+84/9*\r*1.5,70*\r)$);
+    \node[below left,align=center,font=\linespread{1}\selectfont] at ($(O)+(10*\r,90*\r)$) {环形\\电极};
+    \draw[thick,mycolor2] ($(O)+(77*\r,70*\r)$) -- ++(0,46*\r) -- ++(8*\r,0) -- ++(0,-46*\r);
+    \foreach \row in {0,...,13}{
+        \draw[thick,mycolor2] ($(O)+(77*\r,73*\r+3*\r*\row)$) -- ++(4*\r,0);
+    }
+    \draw[thick,mycolor2] ($(O)+(81*\r,90*\r)$) -- ++(37*\r,18*\r);
+    \node[right] at ($(O)+(118*\r,108*\r)$) {刻度尺};
+    \draw[thick,mycolor2] ($(O)+(99*\r,69*\r)$) -- ++(17*\r,8*\r);
+    \node[right,align=center,font=\linespread{1}\selectfont] at ($(O)+(116*\r,77*\r)$) {绝缘\\压板};
+    \draw[thick,mycolor2] ($(O)+(96*\r,42*\r)$) -- ++(21*\r,-10*\r);
+    \node[right] at ($(O)+(117*\r,32*\r)$) {棉花};
+\end{tikzpicture}
+\end{document}

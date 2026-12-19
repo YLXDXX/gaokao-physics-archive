@@ -1,0 +1,34 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (24,18);
+    \draw[mycolor2,fill=mycolor1,thick] (O) rectangle ++(160*\r,-27*\r);
+    \foreach \row in {0,...,6}{
+        \draw[thick,mycolor2] ($(O)+(320*\r*\row/12,-27*\r)$) -- ++(0,-51*\r);
+    }
+    \foreach \row in {0,...,5}{
+        \draw[thick,mycolor2] ($(O)+(320*\r*\row/12+160*\r/12,-40*\r)$) -- ++(0,-51*\r);
+    }
+    \draw[thick,mycolor2] ($(O)+(5*\r,-121*\r)$) -- ++(0,30*\r) -- ++(150*\r,0) -- ++(0,-30*\r);
+    \draw[thick,mycolor2] ($(O)+(160*\r,-49*\r)$) -- ++(35*\r,16*\r);
+    \node[right] at ($(O)+(195*\r,-33*\r)$) {固定极板};
+    \draw[thick,mycolor2] ($(O)+(320*5*\r/12+160*\r/12,-85*\r)$) -- ++(49*\r,0);
+    \node[right] at ($(O)+(320*5*\r/12+160*\r/12+49*\r,-85*\r)$) {动极板};
+    \draw[thick,mycolor2,latex-latex] ($(O)+(162*\r,-121*\r)$) -- ++(0,30*\r);
+    \node[right] at ($(O)+(162*\r,-121*\r)$) {上下运动};
+\end{tikzpicture}
+\end{document}

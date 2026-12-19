@@ -1,0 +1,48 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.024}
+    \coordinate (O) at (10,22);
+    \draw[thick,mycolor2] ($(O)+(48*\r,-83*\r)$) -- ++(-48*\r,0) -- ++(0,83*\r) -- ++(159*\r,0) -- ++(0,-83*\r) -- ++(-56*\r,0);
+    \draw[thick,mycolor2] ($(O)+(48*\r,-93*\r)$) -- ++(0,20*\r);
+    \draw[thick,mycolor2] ($(O)+(52*\r,-88*\r)$) -- ++(0,10*\r);
+    \draw[thick,mycolor2] ($(O)+(52*\r,-83*\r)$) -- ++(34*\r,0) -- ++(20*\r,14*\r);
+    \node[below] at ($(O)+(50*\r,-94*\r)$) {$E$};
+    \node[below] at ($(O)+(96*\r,-86*\r)$) {$S_1$};
+    \draw[thick,mycolor2,fill=white] ($(O)+(11*\r,5.5*\r)$) rectangle ++(34*\r,-11*\r);
+    \draw[thick,mycolor2,-latex] ($(O)+(9*\r,-16*\r)$) -- ++(38*\r,32*\r);
+    \node at ($(O)+(22*\r,-15*\r)$) {$R$};
+    \draw[thick,mycolor2,fill=white] ($(O)+(57*\r,5.5*\r)$) rectangle ++(34*\r,-11*\r);
+    \node at ($(O)+(74*\r,-15*\r)$) {$R_0$};
+    \draw[thick,mycolor2,fill=white] ($(O)+(115*\r,5.5*\r)$) rectangle ++(34*\r,-11*\r);
+    \node at ($(O)+(132*\r,-15*\r)$) {$R_c$};
+    \draw[thick,mycolor2] ($(O)+(105*\r,0)$) -- ++(0,34*\r) -- ++(28*\r,0) -- ++(15*\r,13*\r);
+    \node at ($(O)+(121*\r,50*\r)$) {$S_2$};
+    \fill[mycolor2] ($(O)+(105*\r,0)$) circle (3*\r);
+    \draw[thick,mycolor2] ($(O)+(159*\r,0)$) -- ++(0,34*\r) -- ++(-17*\r,0);
+    \fill[mycolor2] ($(O)+(159*\r,0)$) circle (3*\r);
+    \draw[thick,mycolor2,fill=white] ($(O)+(159*\r,-41.5*\r)$) circle (16.5*\r);
+    \node at ($(O)+(159*\r,-41.5*\r)$) {$\mu \text{A}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK} 
+\setCJKmainfont{SimSun}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (3,8);
+    \draw[thick,mycolor2] (O) -- ++(156*\r,0) -- ++(0,-110*\r) -- ++(193*\r,0) -- ++(0,110*\r) -- ++(62*\r,0);
+    \foreach \row in {0,...,13}{
+        \draw[thick,mycolor2] ($(O)+(7*\r+11*\r*\row,0)$) -- ++(-9*\r,-13*\r);
+    }
+    \foreach \row in {0,...,16}{
+        \draw[thick,mycolor2] ($(O)+(165*\r+11*\r*\row,-110*\r)$) -- ++(-9*\r,-13*\r);
+    }
+    \foreach \row in {0,...,4}{
+        \draw[thick,mycolor2] ($(O)+(360*\r+11*\r*\row,0)$) -- ++(-9*\r,-13*\r);
+    }
+    \foreach \row in {0,...,9}{
+        \draw[thick,mycolor2] ($(O)+(156*\r,-7*\r-11*\r*\row)$) -- ++(-9*\r,-13*\r);
+    }
+    \foreach \row in {0,...,8}{
+        \draw[thick,mycolor2] ($(O)+(358*\r,-91*\r+11*\r*\row)$) -- ++(-9*\r,-13*\r);
+    }
+    \draw[thick,mycolor2,latex-latex] ($(O)+(42*\r,0)$) -- ++(0,79*\r);
+    \draw[thick,mycolor2] ($(O)+(24*\r,79*\r)$) -- ++(36*\r,0);
+    \node at ($(O)+(24*\r,39.5*\r)$) {$H$};
+    \fill[mycolor2] ($(O)+(77*\r,79*\r)$) circle (8*\r);
+    \node[above] at ($(O)+(77*\r,85*\r)$) {飞行器};
+    \draw[thick,mycolor2,-latex] ($(O)+(85*\r,79*\r)$) -- ++(39*\r,0);
+    \node[right] at ($(O)+(124*\r,79*\r)$) {$v_0$};
+    \draw[thick,mycolor2] ($(O)+(77*\r,0)$) -- ++(0,28*\r);
+    \draw[thick,mycolor2,latex-latex] ($(O)+(77*\r,14*\r)$) -- ++(79*\r,0);
+    \draw[thick,mycolor2] ($(O)+(156*\r,0)$) -- ++(0,28*\r);
+    \node[above] at ($(O)+(116.5*\r,14*\r)$) {$l$};
+    \fill[mycolor2] ($(O)+(77*\r,0)$) circle (4*\r);
+    \node at ($(O)+(77*\r,-30*\r)$) {$P$};
+    \draw[thick,dashed,mycolor2] ($(O)+(156*\r,-97*\r)$) -- ++(193*\r,0);
+    \draw[thick,mycolor2] ($(O)+(252.5*\r,-97*\r)$) -- ++(10*\r,18*\r);
+    \node[above] at ($(O)+(262.5*\r,-79*\r)$) {着陆线};
+    \draw[thick,mycolor2] ($(O)+(156*\r,-123*\r)$) -- ++(0,-22*\r);
+    \draw[thick,mycolor2] ($(O)+(349*\r,-123*\r)$) -- ++(0,-22*\r);
+    \draw[thick,mycolor2,latex-latex] ($(O)+(156*\r,-134*\r)$) -- ++(193*\r,0);
+    \node[below] at ($(O)+(252.5*\r,-134*\r)$) {$d$};
+    \draw[thick,mycolor2] ($(O)+(417*\r,0)$) -- ++(24*\r,0);
+    \draw[thick,mycolor2,latex-latex] ($(O)+(429*\r,0)$) -- ++(0,-97*\r);
+    \draw[thick,mycolor2] ($(O)+(349*\r,-97*\r)$) -- ++(92*\r,0);
+    \node[right] at ($(O)+(429*\r,-48.5*\r)$) {$h$};
+
+
+\end{tikzpicture}
+\end{document}

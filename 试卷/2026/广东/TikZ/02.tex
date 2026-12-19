@@ -1,0 +1,50 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.02}
+    \coordinate (O) at (3,23);
+    \draw[thick,mycolor2,fill=mycolor0] (O) rectangle ++(244*\r,-128*\r);
+    \node at ($(O)+(122*\r,-64*\r)$) {高压电源};
+    \draw[thick,mycolor2] ($(O)+(65*\r,-100*\r)$) -- ++(0,67*\r) -- ++(52*\r,0);
+    \draw[thick,mycolor2] ($(O)+(179*\r,-100*\r)$) -- ++(0,67*\r) -- ++(-52*\r,0);
+    \draw[thick,mycolor2] ($(O)+(117*\r,-42*\r)$) -- ++(0,18*\r);
+    \draw[thick,mycolor2] ($(O)+(127*\r,-49*\r)$) -- ++(0,32*\r);
+    \draw[thick,mycolor2,fill=mycolor0] ($(O)+(11*\r,-100*\r)$) rectangle ++(105*\r,-19*\r);
+    \draw[thick,mycolor2,fill=mycolor0] ($(O)+(233*\r,-100*\r)$) rectangle ++(-105*\r,-19*\r);
+    \foreach \row in {0,...,4}{
+        \draw[thick,mycolor2] ($(O)+(14*\r+22*\r*\row,-109.5*\r)$) -- ++(11*\r,0);
+    }
+    \foreach \row in {0,...,4}{
+        \draw[thick,mycolor2] ($(O)+(131*\r+22*\r*\row,-109.5*\r)$) -- ++(11*\r,0);
+        \draw[thick,mycolor2] ($(O)+(136.5*\r+22*\r*\row,-115*\r)$) -- ++(0,11*\r);
+    }    
+    \draw[thick,mycolor2] ($(O)+(237*\r,-29*\r)$) -- ++(40*\r,11*\r);
+    \node[right] at ($(O)+(277*\r,-18*\r)$) {静电卡盘};
+    \draw[thick,mycolor2] ($(O)+(103*\r,-100*\r)$) -- ++(168*\r,32*\r);
+    \draw[thick,mycolor2] ($(O)+(227*\r,-100*\r)$) -- ($(O)+(271*\r,-68*\r)$);
+    \node[right] at ($(O)+(271*\r,-68*\r)$) {双电极};
+    \draw[thick,mycolor2,fill=mycolor0] ($(O)+(0,-140*\r)$) rectangle ++(244*\r,-40*\r);
+    \draw[thick,mycolor2,dashed] ($(O)+(0,-153.5*\r)$) -- ++(244*\r,0);
+    \foreach \x in {28,58,88,118}{
+        \draw[thick,mycolor2] ($(O)+(\x*\r,-142.5*\r)$) -- ++(0,-8*\r);
+        \draw[thick,mycolor2] ($(O)+(\x*\r-4*\r,-146.5*\r)$) -- ++(8*\r,0);
+    }
+    \foreach \x in {142,172,202,232}{
+        \draw[thick,mycolor2] ($(O)+(\x*\r-4*\r,-148*\r)$) -- ++(8*\r,0);
+    }
+    \draw[thick,mycolor2] ($(O)+(230*\r,-162*\r)$) -- ++(40*\r,8*\r);
+    \node[right] at ($(O)+(270*\r,-154*\r)$) {晶片};
+
+\end{tikzpicture}
+\end{document}

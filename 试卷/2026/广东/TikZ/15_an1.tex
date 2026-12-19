@@ -1,0 +1,37 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.015}
+    \coordinate (O) at (10,23);
+    \draw[thick,mycolor2,-latex] (O) -- ++(118*\r,0);
+    \node[right] at ($(O)+(118*\r,0)$) {$qE$};
+    \draw[thick,mycolor2,-latex] (O) -- ++(0,-99*\r);
+    \node[right] at ($(O)+(0,-99*\r)$) {$mg$};
+    \draw[thick,mycolor2,-latex] (O) -- ++(-132*\r,112*\r);
+    \node[left] at ($(O)+(-132*\r,112*\r)$) {$F$};
+    \draw[thick,mycolor2,dashed] (O) -- ++(0,141*\r);
+    \draw[thick,mycolor2] ($(O)+(0,34*\r)$) arc (90:{90+atan(132/112)}:{34*\r} and {34*\r});
+    \node at ($(O)+(-17*\r,45*\r)$) {$\theta$};
+\end{tikzpicture}
+\end{document}

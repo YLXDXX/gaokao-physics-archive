@@ -1,0 +1,163 @@
+{
+  "entries": [
+    {
+      "tikz": "02",
+      "original": "试卷/2026/广东/TikZ/originals/02.png",
+      "note": "原图当前为 figs/02.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "03",
+      "original": "试卷/2026/广东/TikZ/originals/03.png",
+      "note": "原图当前为 figs/03.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "05",
+      "original": "试卷/2026/广东/TikZ/originals/05.png",
+      "note": "原图当前为 figs/05.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "06",
+      "original": "试卷/2026/广东/TikZ/originals/06.png",
+      "note": "原图当前为 figs/06.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "07a",
+      "original": "试卷/2026/广东/TikZ/originals/07a.png",
+      "note": "原图当前为 figs/07a.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "07b",
+      "original": "试卷/2026/广东/TikZ/originals/07b.png",
+      "note": "原图当前为 figs/07b.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "07c",
+      "original": "试卷/2026/广东/TikZ/originals/07c.png",
+      "note": "原图当前为 figs/07c.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "07d",
+      "original": "试卷/2026/广东/TikZ/originals/07d.png",
+      "note": "原图当前为 figs/07d.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "07e",
+      "original": "试卷/2026/广东/TikZ/originals/07e.png",
+      "note": "坐标轴按当前原图（纵轴 U、横轴 C）；原图当前为 figs/07e.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "07f",
+      "original": "试卷/2026/广东/TikZ/originals/07f.png",
+      "note": "坐标轴按当前原图（纵轴 U、横轴 C）；原图当前为 figs/07f.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "08",
+      "original": "试卷/2026/广东/figs/08.png"
+    },
+    {
+      "tikz": "09",
+      "original": "试卷/2026/广东/TikZ/originals/09.png",
+      "note": "原图当前为 figs/09.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "09_an",
+      "original": "试卷/2026/广东/figs/09_an.png",
+      "note": "原图未画流向箭头，按第 09 题图补加流动方向箭头"
+    },
+    {
+      "tikz": "10",
+      "original": "试卷/2026/广东/TikZ/originals/10.png",
+      "note": "原图当前为 figs/10.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "10_an1",
+      "original": "试卷/2026/广东/figs/10_an1.png",
+      "note": "粉色辅助线按原图着色"
+    },
+    {
+      "tikz": "10_an2",
+      "original": "试卷/2026/广东/figs/10_an2.png",
+      "note": "粉色辅助线按原图着色"
+    },
+    {
+      "tikz": "11a",
+      "original": "试卷/2026/广东/TikZ/originals/11a.png",
+      "note": "原图当前为 figs/11a.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "11b",
+      "original": "试卷/2026/广东/TikZ/originals/11b.png",
+      "note": "原图当前为 figs/11b.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "11c",
+      "original": "试卷/2026/广东/TikZ/originals/11c.png",
+      "note": "原图当前为 figs/11c.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "12a",
+      "original": "试卷/2026/广东/TikZ/originals/12a.png",
+      "note": "原图当前为 figs/12a.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "12b",
+      "original": "试卷/2026/广东/TikZ/originals/12b.png",
+      "note": "原图当前为 figs/12b.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "12c",
+      "original": "试卷/2026/广东/TikZ/originals/12c.png",
+      "note": "原图当前为 figs/12c.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "12d",
+      "original": "试卷/2026/广东/TikZ/originals/12d.png",
+      "note": "原图已由 svg 转为当前 figs/12d.pdf；原图当前为 figs/12d.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "13b",
+      "original": "试卷/2026/广东/TikZ/originals/13b.png",
+      "note": "标注“气道”按当前原图；原图当前为 figs/13b.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "13c",
+      "original": "试卷/2026/广东/TikZ/originals/13c.png",
+      "note": "原图当前为 figs/13c.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "14",
+      "original": "试卷/2026/广东/TikZ/originals/14.png",
+      "note": "原图当前为 figs/14.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "15a",
+      "original": "试卷/2026/广东/TikZ/originals/15a.png",
+      "note": "原图当前为 figs/15a.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "15b",
+      "original": "试卷/2026/广东/TikZ/originals/15b.png",
+      "note": "原图当前为 figs/15b.pdf，此处为对比渲染 PNG"
+    },
+    {
+      "tikz": "15_an1",
+      "original": "试卷/2026/广东/figs/15_an1.png"
+    },
+    {
+      "tikz": "15_an2",
+      "original": "试卷/2026/广东/figs/15_an2.png"
+    },
+    {
+      "tikz": "15_an3",
+      "original": "试卷/2026/广东/figs/15_an3.png"
+    },
+    {
+      "tikz": "15_an4",
+      "original": "试卷/2026/广东/figs/15_an4.png"
+    },
+    {
+      "tikz": "15_an5",
+      "original": "试卷/2026/广东/figs/15_an5.png"
+    }
+  ]
+}

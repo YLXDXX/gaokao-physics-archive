@@ -1,0 +1,71 @@
+\documentclass{standalone}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{intersections}
+\usetikzlibrary{calc}
+\usetikzlibrary{shadings}
+\definecolor{mycolor0}{RGB}{176,176,176}
+\definecolor{mycolor1}{RGB}{100,100,100}
+\definecolor{mycolor2}{RGB}{0,0,0}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} 
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setmainfont{Times New Roman}
+\newcommand{\circlednum}[1]{%
+  \raisebox{0.1ex}{
+  \begin{tikzpicture}[baseline=(char.base)]
+    \node[shape=circle, draw, inner sep=0.9pt, minimum size=1em] (char) {#1};
+  \end{tikzpicture}%
+  }
+}
+\begin{document}
+\begin{tikzpicture}[>=latex]
+    \def\r{0.024}
+    \coordinate (O) at (21,18);
+    \draw[thick,mycolor2] (O) rectangle ++(247*\r,-12*\r);
+    \draw[thick,mycolor2] ($(O)+(12*\r,-12*\r)$) -- ++(10*\r,-15*\r) -- ++(8*\r,0) -- ++(0,15*\r);
+    \draw[thick,mycolor2] ($(O)+(235*\r,-12*\r)$) -- ++(-10*\r,-15*\r) -- ++(-8*\r,0) -- ++(0,15*\r);
+    \draw[thick,mycolor2] ($(O)+(12*\r,8*\r)$) rectangle ++(23*\r,-8*\r);
+    \draw[thick,mycolor2] ($(O)+(21*\r,8*\r)$) -- ++(0,197*\r) -- ++(5*\r,0) -- ++(0,-197*\r);
+    \draw[thick,mycolor2] ($(O)+(13*\r,192*\r)$) rectangle ++(221*\r,5*\r);
+    \draw[thick,mycolor2,fill=white] ($(O)+(18*\r,189*\r)$) rectangle ++(11*\r,11*\r);
+    \draw[thick,mycolor2] ($(O)+(212*\r,8*\r)$) rectangle ++(23*\r,-8*\r);
+    \draw[thick,mycolor2] ($(O)+(221*\r,8*\r)$) -- ++(0,197*\r) -- ++(5*\r,0) -- ++(0,-197*\r);
+    \draw[thick,mycolor2,fill=white] ($(O)+(218*\r,189*\r)$) rectangle ++(11*\r,11*\r);
+    \draw[thick,mycolor2] ($(O)+(92*\r,60*\r)$) -- ++(0,-14*\r) -- ++(-58*\r,0) -- ++(0,25*\r) -- ++(169*\r,0) -- ++(0,-25*\r) -- ++(-58*\r,0) -- ++(0,14*\r);
+    \draw[thick,mycolor2] ($(O)+(47*\r,46*\r)$) -- ++(0,-46*\r);
+    \draw[thick,mycolor2] ($(O)+(59*\r,46*\r)$) -- ++(0,-46*\r);
+    \draw[thick,mycolor2] ($(O)+(178*\r,46*\r)$) -- ++(0,-46*\r);
+    \draw[thick,mycolor2] ($(O)+(190*\r,46*\r)$) -- ++(0,-46*\r);
+    \draw[thick,mycolor2] ($(O)+(87*\r,67*\r)$) -- ++(0,-7*\r) -- ++(63*\r,0) -- ++(0,7*\r);
+    \draw[thick,mycolor2] ($(O)+(77*\r,71*\r)$) -- ++(0,-4*\r) -- ++(83*\r,0) -- ++(0,4*\r);
+    \draw[thick,mycolor2] ($(O)+(145*\r,16*\r)$) rectangle ++(-19*\r,163*\r);
+    \foreach \row in {0,...,52}{
+        \draw[thick,mycolor2] ($(O)+(126*\r,19*\r+3*\r*\row)$) -- ++(6*\r,0);
+    }
+    \draw[thick,mycolor2] ($(O)+(111.5*\r,172.5*\r)$) circle (6.5*\r);
+    \shade[shading=axis,left color=mycolor1,right color=mycolor0] ($(O)+(97*\r,179*\r)$) rectangle ++(14.5*\r,13*\r);
+    \shade[shading=axis,left color=mycolor0,right color=mycolor1] ($(O)+(126*\r,179*\r)$) rectangle ++(-14.5*\r,13*\r);
+    \draw[thick,mycolor2] ($(O)+(126*\r,179*\r)$) rectangle ++(-29*\r,13*\r);
+    \draw[thick,mycolor2] ($(O)+(105*\r,170*\r)$) -- ++(-9*\r,-9*\r);
+    \node[left] at ($(O)+(96*\r,161*\r)$) {小球};
+    \draw[thick,mycolor2] ($(O)+(126*\r,185.5*\r)$) -- ++(32*\r,-5*\r);
+    \node[below right] at ($(O)+(155*\r,185.5*\r)$) {电磁铁};
+    \draw[thick,mycolor2] ($(O)+(136*\r,100*\r)$) -- ++(26*\r,12*\r);
+    \node[right] at ($(O)+(162*\r,112*\r)$) {刻度尺};
+    \draw[thick,mycolor2] ($(O)+(98*\r,71*\r)$) -- ++(-10*\r,17*\r);
+    \node[left] at ($(O)+(88*\r,88*\r)$) {薄膜};
+    \draw[thick,mycolor2] ($(O)+(112*\r,41*\r)$) ellipse ({7*\r} and {4*\r});
+    \draw[thick,mycolor2] ($(O)+(105*\r,41*\r)$) -- ++(0,-14*\r) arc (180:360:{7*\r} and {4*\r}) -- ++(0,14*\r);
+    \draw[thick,mycolor2] ($(O)+(240*\r,11*\r)$) rectangle ++(73*\r,38*\r);
+    \node at ($(O)+(276.5*\r,30*\r)$) {光谱仪};
+    \draw[thick,mycolor2] ($(O)+(114*\r,23*\r)$) arc (180:240:{9*\r} and {9*\r}) arc (240:285:{30*\r} and {30*\r}) -- ++(99*\r,{99*\r*tan(15)});
+    \draw[thick,mycolor2] ($(O)+(110*\r,23*\r)$) arc (180:240:{12*\r} and {12*\r}) arc (240:250:{30*\r} and {30*\r}) arc (250:280:{50*\r} and {50*\r}) -- ++(94*\r,{94*\r*tan(10)});
+    \draw[thick,mycolor2] ($(O)+(-42*\r,87*\r)$) rectangle ++(58*\r,32*\r);
+    \node at ($(O)+(-13*\r,103*\r)$) {电源};
+    \draw[thick,mycolor2] ($(O)+(-27*\r,119*\r)$) arc (180:90:{124*\r} and {68*\r});
+    \draw[thick,mycolor2] ($(O)+(-7*\r,119*\r)$) arc (180:90:{104*\r} and {64*\r});
+\end{tikzpicture}
+\end{document}
