@@ -357,7 +357,7 @@ D．由万有引力提供向心力有 $\frac{GMm'}{r^{2}}=m'\frac{v^{2}}{r}$ 解
 \memoanswer{
 A．当 $S_{1}$ 闭合、$S_{2}$ 断开时，电路总结构为：灯泡 L 与右侧两个串联的电阻 $R$ 串联，再和电源内阻 $r=1 \UO$ 串联，总电阻为：$R_{\text{总}}=R+R+R+r=3R+r$
 
-已知灯泡两端电压 $U_{L}=1.8 \UV$，由欧姆定律得总电流 $I=\frac{U_{L}}{R}=\frac{1.8}{R}$
+已知灯泡两端电压 $U_{L}=1.8 \UV$，由欧姆定律得总电流 $I=\frac{U_{L}}{R}=\frac{1.8 \UV}{R}$
 
 结合闭合电路欧姆定律 $E=IR_{\text{总}}$
 
@@ -442,6 +442,35 @@ D．由 $y=\frac{1}{2}kEt^{2}$ 得 $t=\sqrt{\frac{2y}{kE}}$
 
 故选 AB。
 }
+
+\memoanswer[shui]{
+对于某个给定的速度$v$，我们来求等速度线的方程。设初速度为$v_0$，轨迹方程与等速度线有交点，其对应的时间为$t$，有
+$$
+x=v_0t  \qquad
+y= \frac{1}{2} at^2  \qquad
+v_0^2+a^2t^2=v^2
+$$
+由此可以得到等速度线的参数方程
+$$
+\left\{
+\begin{aligned}
+2ay&=v^2-v_0^2\\
+a^2x^2&=v_0^2(v^2-v_0^2)
+\end{aligned}
+\right.
+$$
+可以看出来其为一个椭圆方程$a^2x^2=2ay(v^2-2ay)$，化成标准式为
+\begin{equation}
+\frac{x^2}{\left(\frac{v^2}{2a}\right)^2}
++
+\frac{\left(y-\frac{v^2}{4a}\right)^2}
+{\left(\frac{v^2}{4a}\right)^2}
+=1
+\end{equation}
+其中$a$是加速度$a=\frac{v^2}{2L}$。
+}
+
+
 \item
 %% number: 11
 %% paperName: 2026年重庆高考第 11 题 7 分
@@ -492,6 +521,8 @@ D．由 $y=\frac{1}{2}kEt^{2}$ 得 $t=\sqrt{\frac{2y}{kE}}$
 
 （3）$F-x$ 图线与 $x$ 轴围成的面积对应气体对外做功，该过程 $F$ 近似线性变化，用平均力计算：$W=\overline{F}\cdot\Delta x=\frac{F_{1}+F_{2}}{2}\cdot\Delta x=\frac{134.3+123.0}{2}\times30\times10^{-3} \UJ\approx3.86 \UJ$
 }
+
+\Snewpage
 \item
 %% number: 12
 %% paperName: 2026年重庆高考第 12 题 9 分
@@ -562,6 +593,19 @@ D．由 $y=\frac{1}{2}kEt^{2}$ 得 $t=\sqrt{\frac{2y}{kE}}$
 
 即 $F$ 与 $\frac{1}{V}$ 呈正比例过原点的线性关系，本次拟合的直线不过原点，不符合等温变化的特征。
 }
+
+\memoanswer[shui]
+{
+这里最后一个小问，判断缸内的气体是否满足理想气体实验规律，这个上面给的参考答案在高中阶段没有问题，但是这里有一个缺陷，就是没有考虑实验的误差。
+我们可以看到力$F$与$\frac{1}{V}$的表达式为
+\begin{equation*}
+	F=1.3\times10^{-3} \UN\cdot\Umc \frac{1}{V} -0.9\UN
+\end{equation*}
+注意到，在实验数据的范围内，力的大小在$100\UN$的量级，但是这里与正比关系的误差大小仅为$0.9\UN$，相对于力的大小可以忽略，不过具体可不可以忽略，取决于整体测量的精度，例如力$F$测量的精度是多少，$\frac{1}{V}$测量的精度是多少，如果在测量精度范围内，$0.9\UN$不能忽略，则不符合理想气体实验定律，如果在精度范围内$0.9\UN$可以忽略，则答案就不一定了，可以说在实验误差范围内符合理想气体实验定律。
+}
+
+
+\Snewpage
 \item
 %% number: 13
 %% paperName: 2026年重庆高考第 13 题 10 分
@@ -618,6 +662,8 @@ D．由 $y=\frac{1}{2}kEt^{2}$ 得 $t=\sqrt{\frac{2y}{kE}}$
 
 根据动量定理，合力的冲量等于物体动量的变化量，初动量为 0，因此合力冲量 $I=\Delta p=Mv-0=M\sqrt{2aL}$
 }
+
+\Snewpage
 \item
 %% number: 14
 %% paperName: 2026年重庆高考第 14 题 13 分
@@ -670,7 +716,7 @@ D．由 $y=\frac{1}{2}kEt^{2}$ 得 $t=\sqrt{\frac{2y}{kE}}$
 
 （3）汽车从 $A$ 到 $C$ 总位移 $x_{AC}=1200 \Um$，要求总运动时间 $90 \Us\leq t\leq100 \Us$。设匀加速加速度为 $a$，则匀加速到 $15 \Ums$ 的时间 $t_{0}=\frac{v}{a}=\frac{15}{a}$
 
-匀加速位移 $x_{\text{加}}=\frac{1}{2}at_{0}^{2}=\frac{225}{2a}$
+匀加速位移 $x_{\text{加}}=\frac{v^2}{2a}=\frac{225}{2a}$
 
 总位移满足：$x_{AC}=x_{\text{加}}+v\cdot(t-t_{0})$
 
@@ -680,9 +726,9 @@ D．由 $y=\frac{1}{2}kEt^{2}$ 得 $t=\sqrt{\frac{2y}{kE}}$
 
 化简后得到总时间与加速度的关系：$t=80+\frac{7.5}{a}$
 
-当 $t_{\max}=100 \Us$ 时，对应加速度最小值：$a_{\min}=0.375 \Umsq$
+当 $t_{\max}=100 \Us$ 时，对应加速度最小值：$a_{\min}=\frac{3}{8} \Umsq$
 
-当 $t_{\min}=90 \Us$ 时，对应加速度最大值：$a_{\max}=0.75 \Umsq$
+当 $t_{\min}=90 \Us$ 时，对应加速度最大值：$a_{\max}=\frac{3}{4} \Umsq$
 
 校验通过 $B$ 灯时，是否闯红灯：
 
@@ -702,7 +748,7 @@ $B$ 的绿灯窗口为 $t\in[30,60] \Us$
 
 即满足 $B$ 路口绿灯通行的要求，不存在闯红灯的情况。
 
-因此加速度范围为 $0.375 \Umsq\leq a\leq0.75 \Umsq$
+因此加速度范围为 $\frac{3}{8} \Umsq\leq a\leq \frac{3}{4} \Umsq$
 }
 
 \Snewpage
@@ -723,11 +769,11 @@ $B$ 的绿灯窗口为 $t\in[30,60] \Us$
 杆以初速度 $v_0$ 向右运动，始终与导轨垂直并接触良好，所受牵引力 $F$ 的方向垂直于杆水平向右，$F$ 的大小随杆的动能 $E_k$ 的变化关系如图 \ref{2026重庆15b} 所示。
 磁感应强度 $B=2\UT$，导轨间距 $L=1\Um$，$0 < R \leqslant 3\UO$，杆的质量 $m=2\Ukg$，导轨和杆的电阻不计。
 \begin{enumerate}
-	\item 
+	\item
 	若 $R=1\UO$，求杆速度大小为 $0.5\Ums$ 时其所受安培力大小。
-	\item 
+	\item
 	保持 $R=1\UO$，若 $v_0 = \frac{5}{6}\Ums$，求杆达到匀速时的速度大小，并讨论杆以不同 $v_0$ 开始运动到匀速运动过程中合力做的功。
-	\item 
+	\item
 	调节 $R$ 后，杆以不同 $v_0$ 开始运动，若杆达到匀速时的速度大小只有两个值，求 $R$ 的可能值及杆匀速时的速度大小。
 \end{enumerate}
 \twopicture[numA=甲, numB=乙, labelA=2026重庆15a, labelB=2026重庆15b, align=right, wA=4.27cm, hA=3.42cm, wB=4.87cm, hB=4.34cm]{figs/15a.pdf}{figs/15b.pdf}
@@ -902,18 +948,18 @@ $$
 	f_{\min}=\frac{16(3R^2-4)}{3R^2}
 \end{equation}
 \begin{itemize}
-	\item 
+	\item
 	$f_{\min}>0$时，$F>F_{\text{安}}$，前半段不可能平衡，只有最终平衡状态的解，匀速速度大小仅有一解
-	\item 
+	\item
 	$f_{\min}=0$时，$F=F_{\text{安}}$有一个解，此时$R=\frac{2}{\sqrt{3}} \UO$，此时$F=2\UN < 7\UN$可行，加上最终平衡状态的一个解，匀速速度大小共有两个解，$v_1=\frac{1}{\sqrt{3}}\Ums$，$v_2=\frac{7}{2\sqrt{3}} \Ums$
-	\item 
+	\item
 	$f_{\min}<0$时，$F=F_{\text{安}}$有两个解：
 	\begin{itemize}
-		\item 
+		\item
 		这两个解中的最大解$F_2<7\UN$时，加上最终平衡状态的一个解，匀速速度大小共有三个解，但需要注意，中间的那个解不是一个稳定平衡状态，只有最前面和最末态的解才是稳定平衡
-		\item 
+		\item
 		这两个解中的最大解$F_2=7\UN$时，此时最大解$F_2$与最终的状态合并为同一个解，匀速速度大小共有两个解；最前面的解是双侧稳定平衡，$F_2$对应的解（$v_2=\sqrt{2}\Ums$）在高速段一侧稳定、在低速段一侧不稳定，故$v_0\ge v_2$时杆减速趋近$v_2$，$v_0<v_2$时杆最终趋近较小解，$v_1=\frac{\sqrt{2}}{6}\Ums$，$R=\frac{4\sqrt{2}}{7}\UO$
-		\item 
+		\item
 		这两个解中的最大解$F_2>7\UN$时，只有最前面的那个解，其是稳定的
 	\end{itemize}
 
