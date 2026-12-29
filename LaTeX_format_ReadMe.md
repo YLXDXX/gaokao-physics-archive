@@ -153,6 +153,9 @@ LaTeX 文档的**基本格式要求**，是后续大量真题转换与人工校�
     **自动计数**并可用超链接引用；公式引用与文献引用生成超链接；证明要有结尾符号。
 
     - **单位一律用 `PhyUnit` 宏**（`\Um`/`\Ums`/`\Umsq`/`\UeV`/`\UO` …），**正文禁止裸写单位**。
+      PhyUnit 单位宏默认已自带数字与单位之间的空隙（`\,`；`\Udu`/`\Uspace` 及带 `[a]`
+      参数时不加），**不要在宏前再写 `\ `、`\,`、`\quad`、`~` 等额外空格**
+      （如写 `$20\Um$` 而非 `$20\ \Um$`；`check_units.py` 检查并以错误拦截）。
     - **若所需单位尚未在 `PhyUnit.sty` 中定义，可自行新增**：命令名按「`\U` + 单位符号
       （去空格、前缀并入）」命名（如 `keV → \UkeV`、`GeV → \UGeV`、`THz → \UTHZ`），
       统一写作 `\NewDocumentCommand \Uxxx {O{}} {\__phyunit_space:n{#1} \mathrm{...}}`，
@@ -356,7 +359,7 @@ LaTeX 文档的**基本格式要求**，是后续大量真题转换与人工校�
 >   `python3 tools/check_paper.py 试卷/`；
 > - **元数据取值**须与平台 JSON 一致：`python3 tools/check_meta.py 试卷/`；
 > - **非选择题答案**（`\jdanswer`/`\tkanswer` 与小问对应；计算题比对项数、实验题可手动编号）：`python3 tools/check_answers.py 试卷/`；
-> - **单位宏**（`\Uxxx` 是否已在 `PhyUnit.sty` 定义）：`python3 tools/check_units.py 试卷/`；
+> - **单位宏**（`\Uxxx` 是否已在 `PhyUnit.sty` 定义、宏前是否有多余空格）：`python3 tools/check_units.py 试卷/`；
 > - 第 34 条（原生 / 旧版面命令）可用 `python3 tools/check_layout_cmds.py 试卷/`；
 > - 编译日志**缺字**（`\mathrm{汉字}` 丢字）可用 `python3 tools/check_glyphs.py 试卷/`；
 > - **成品跨项复查**（解析引图必在、选择题三处答案一致、与 JSON 一致、重复标签、公式编号悬空）可用

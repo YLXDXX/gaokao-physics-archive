@@ -76,7 +76,7 @@ LaTeX 文档，并为每道题保留**元数据**与**详解**，为后续高质
 │   ├── check_meta.py            # 元数据 ↔ 平台 JSON 逐字段一致
 │   ├── check_answers.py         # 非选择题答案与小问对应
 │   ├── check_formula_numbers.py # 解析公式编号 ①②③… 连续/悬空检查
-│   ├── check_units.py           # PhyUnit 单位宏检查
+│   ├── check_units.py           # PhyUnit 单位宏检查（未定义宏/宏前多余空格；--fix --write）
 │   ├── check_review.py          # 成品跨项复查（答案三处一致/解析引图/引用标签；--ref-audit 查 \ref 间距）
 │   ├── check_glyphs.py          # 编译日志缺字检查
 │   ├── check_layout_cmds.py     # 版面微调命令（禁用原生命令）检查

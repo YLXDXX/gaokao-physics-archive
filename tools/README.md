@@ -13,7 +13,7 @@
 | `check_meta.py` | **元数据 ↔ 平台 JSON 逐字段一致**（防转换漂移，含选择题 `%% answer`；`% pdf-only: true` 的 PDF 补充题跳过比对；合并同号项支持 JSON 末条 `_mergedScore`，`--merged-score` 可审查未标注项并提示各条 score 合计；该提示仅为线索：平台同题 A/B 变体重复项不应简单求和，异题误挂同号（如 2024 北京 Q3/Q4）应拆分而非合并） | `python3 tools/check_meta.py 试卷/2000/上海/上海.tex` |
 | `check_formula_numbers.py` | **解析公式编号检查**：只识别公式编号（过滤 `①过程`、`图象为②`、小问标签），要求 ①–⑳ 从 ① 起连续、无悬空引用 | `python3 tools/check_formula_numbers.py 试卷/` |
 | `check_answers.py` | **非选择题答案对应**：必须有 `\jdanswer`/`\tkanswer`；计算题比对小问数与 `\jdanswer` 项数，实验题（typeId=4）免项数比对（答案可手动编号） | `python3 tools/check_answers.py 试卷/` |
-| `check_units.py` | **PhyUnit 宏检查**：`\Uxxx` 是否均已定义；`--suggest` 给出裸单位建议宏 | `python3 tools/check_units.py 试卷/` |
+| `check_units.py` | **PhyUnit 宏检查**：`\Uxxx` 是否均已定义；**单位宏前是否多余空格**（PhyUnit 已自带空格，`\ `/`\,`/`\quad`/`~` 等会被拦截；`--fix --write` 可批量删除）；`--suggest` 给出裸单位建议宏 | `python3 tools/check_units.py 试卷/`；`--fix --write` 修复多余空格 |
 | `tex_to_json.py` | 由成品 `.tex` **反向抽取档案 JSON**（元数据/题干/答案/详解），`--compare` 与平台 JSON 核对 | `python3 tools/tex_to_json.py 试卷/2000/上海/上海.tex --compare JSON/2000/2000_上海.json` |
 | `check_content.py` | 试卷**内容书写检查**：裸单位（应用 PhyUnit）、图片充当公式；并提示段落未分行 / 中英文间距（见 `LaTeX_format_ReadMe.md`） | `python3 tools/check_content.py 试卷/` |
 | `check_layout_cmds.py` | **版面微调命令检查**：禁止原生 `\newpage`/`\clearpage`/`\vfill`/`\vfil`/`\hfil`，应改用 ChoiceQuestion 仅学生版生效的 `\Snewpage` 等（并报出已移除的旧 `\gk*` 命令；见 `LaTeX_format_ReadMe.md` 第 34 条） | `python3 tools/check_layout_cmds.py 试卷/` |
@@ -236,7 +236,7 @@ make proofread-ocr-batch    # 全量识别（极耗时，最后再启动；ARGS 
 7. `check_meta.py`（元数据逐字段与平台 JSON 一致）；
 8. `check_answers.py`（非选择题答案命令与小问对应）；
 9. `check_formula_numbers.py`（解析公式编号 ①②③… 连续、无悬空引用）；
-10. `check_units.py`（`\Uxxx` 是否已在 `PhyUnit.sty` 定义）。
+10. `check_units.py`（`\Uxxx` 是否已在 `PhyUnit.sty` 定义，以及单位宏前是否有多余空格）。
 
 **根目录** `make check` 在各卷之上再执行：
 
