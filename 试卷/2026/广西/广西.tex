@@ -709,7 +709,7 @@ $S_{1}$、$S_{2}$ 均闭合时，由闭合电路欧姆定律得
 	$v = (BI_{0}l - \mu mg)\sqrt{\frac{h}{BI_{0}lm}}$，$x_{0} = h\left(1 - \frac{\mu mg}{BI_{0}l}\right)$
 
 	\item
-	$W_{\text{安}} = \frac{1}{2}BIlh$，$\frac{\mu mg}{Bl} < I \leq \frac{2\mu mg}{Bl}$
+	$W_{\text{安}} = \frac{2\mu mgh(BIl - \mu mg)}{BIl}$，$\frac{\mu mg}{Bl} < I \leq \frac{2\mu mg}{Bl}$
 
 \end{enumerate}
 }
@@ -734,17 +734,22 @@ $S_{1}$、$S_{2}$ 均闭合时，由闭合电路欧姆定律得
 
 解得 $v = (BI_{0}l - \mu mg) \sqrt{\frac{h}{BI_{0}lm}}$。
 
-（3）若金属棒恰好能到达 $O$ 点，安培力做功与电流的关系为 $W_{\text{安}} = \frac{1}{2} BIlh$，
+（3）导体棒运动距离 $x$ 时，有效长度 $L = l\left(1 - \frac{x}{h}\right)$，安培力做功为
+\[ W_{\text{安}} = \int_{0}^{x} BIl\left(1 - \frac{x'}{h}\right)\mathrm{d}x' = BIlx - \frac{BIlx^{2}}{2h}. \]
 
-根据动能定理，电流 $I$ 的最大值满足 $\frac{1}{2}BI_{\max}l\cdot h-\mu mg\cdot h=0$，
+停止时由动能定理有
+\[ BIlx - \frac{BIlx^{2}}{2h} - \mu mgx = 0, \]
+解得
+\[ x = \frac{2h(BIl - \mu mg)}{BIl}. \]
 
-解得 $I_{\max} = \frac{2\mu mg}{Bl}$。
+代入安培力做功表达式可得
+\[ W_{\text{安}} = \frac{2\mu mgh(BIl - \mu mg)}{BIl}. \]
 
-使金属棒恰好静止时电流满足 $BI_{\min}l = \mu mg$，
+导体棒能运动起来需 $BIl > \mu mg$，即 $I_{\min} = \frac{\mu mg}{Bl}$；
 
-解得 $I_{\min} = \frac{\mu mg}{Bl}$。
+停止时未离开磁场区域需 $x \le h$，即 $2h\left(1 - \frac{\mu mg}{BIl}\right) \le h$，解得 $I_{\max} = \frac{2\mu mg}{Bl}$。
 
-为了使金属棒能运动起来且不离开磁场区域，则电流 $I$ 的取值范围为 $\frac{\mu mg}{Bl} < I \le \frac{2\mu mg}{Bl}$。
+故电流 $I$ 的取值范围为 $\frac{\mu mg}{Bl} < I \le \frac{2\mu mg}{Bl}$。
 }
 \end{enumerate}
 
